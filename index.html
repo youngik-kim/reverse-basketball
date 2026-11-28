@@ -7510,7 +7510,7 @@ function mpPNGOpen() {
   box.innerHTML = MP_PNG_OPTS.map(function (o) {
     return '<label class="pngopt"><input type="checkbox" data-pngopt="' + o.id + '"' +
       (mpPNGPick[o.id] ? ' checked' : '') + '><span class="pngoptn">' +
-      (o.ink ? '🖨' : o.orient === 'v' ? '🪧' : '🖼') + ' ' + o.label + '</span>' +
+      o.label + '</span>' +
       '<span class="pngoptd">' + (o.orient === 'v' ? '명단을 위아래로' : '좌우 2단') + '</span></label>';
   }).join('');
   mpPNGShow();
