@@ -16,3 +16,8 @@ src/verify_live_*.py
 # 로컬 실측 스크립트도 저장소에 올리지 않음
 _measure_*.py
 _diag_*.py
+
+# 임시 검증 스크립트·메모(_t_*.py, tmp_*)
+_t_*.py
+tmp_*.js
+tmp_*.py
