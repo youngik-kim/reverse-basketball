@@ -1139,6 +1139,18 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 .sci:focus{outline:none;border-color:var(--pg-acc);box-shadow:0 0 0 2px rgba(255,179,71,.22)}
 .scc{font-size:11px;font-weight:900;color:var(--pg-tx3)}
 .cum{margin-top:1px;font-size:9px;font-weight:800;color:var(--pg-tx3);min-height:10px;font-variant-numeric:tabular-nums}
+/* 쿼터 칸 아래 초소형 `게임시작` — 쿼터점수 보조 줄과 같은 높이·글씨 크기(.95em)로, 줄 높이를 1px도 늘리지 않습니다.
+   탭 영역은 ::after 로 위아래 5px·좌우 4px 만큼만 넓혀 손가락으로도 누르기 쉽게 합니다(레이아웃 영향 없음). */
+.qs{display:block;width:max-content;max-width:100%;margin:0 auto;padding:0 3px;border:0;border-radius:4px;
+  background:rgba(255,179,71,.18);color:var(--pg-acc);font-family:inherit;font-size:.95em;font-weight:900;
+  line-height:1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.qs::after{content:'';position:absolute;left:-4px;right:-4px;top:-5px;bottom:-5px}
+.qs:active{transform:scale(.96)}
+.qs.on{background:rgba(56,224,139,.18);color:var(--pg-hi)}
+#pg.pg-mid .qs{background:rgba(255,192,105,.2)}
+#pg.pg-light .qs{background:rgba(161,82,10,.13)}
+#pg.pg-light .qs.on{background:rgba(23,113,63,.14)}
 .restl{margin-bottom:2px;font-size:9px;font-weight:900;color:var(--pg-acc);line-height:1.3;font-variant-numeric:tabular-nums}
 .restl.none{color:var(--pg-tx3);font-weight:800}
 .restl .rteam{display:inline-flex;align-items:center;gap:2px;margin-right:3px}
@@ -1717,7 +1729,7 @@ body.tac-open{overflow:hidden}
     background:#fff!important;color:#000!important;zoom:1!important}
   #pg .pgbar{position:static!important;background:#fff!important;border-bottom:1.5px solid #000!important;padding:0 0 4pt!important}
   #pg .pgset,#pg .pgconfirm,#pg .pgbtn,#pg .pgx,#pg .pgnote,#pg .qbtns,#pg .mbtns,#pg .gbtns,
-  #pg .pgasg,#pg .pgdrag,#pg .pgpick,#pg .mpflip,#pg .qrot .qr,#pg .pgatt{display:none!important}
+  #pg .pgasg,#pg .pgdrag,#pg .pgpick,#pg .mpflip,#pg .qrot .qr,#pg .pgatt,#pg .qs{display:none!important}
   #pg .pgbody{display:block!important;overflow:visible!important;padding:0!important;gap:0!important}
   #pg .pgcol{overflow:visible!important;min-height:0!important}
   #pg .pgfit{zoom:1!important}
@@ -3483,6 +3495,15 @@ const UPDATES = [
       '출석 2안 틴트 제거 · 불참 시인성 통일 — 2안 출석은 왼쪽 초록 출석 알약만 남기고 칸 전체 초록 배경 틴트·테두리 하이라이트를 없앴습니다. 불참(1·2·3안 공통)은 무채색 대각선 빗금 · 회색 점선 테두리 · 흐린 이름 · 회색 취소선으로 스텝백과 같은 시인성으로 맞췄고 붉은색은 쓰지 않았습니다',
       '⚙️ 출석·불참 변경 잠금 — 설정에 🔓 잠금 해제 / 🔒 잠금 ON 토글을 넣었습니다(기본 잠금 해제·기기에 저장). 잠그면 명단 이름을 탭해도 출석·불참이 바뀌지 않고 짧은 안내 토스트만 뜨며, 점수·휴식·드래그는 그대로 됩니다',
       '👀 방문자 카운터 — 푸터 첫 줄 오른쪽에 👀 오늘 N · 누적 M을 표시합니다. 팀별 네임스페이스(리버스 reverse-basketball)를 따로 쓰고, 이 기기에서 하루 한 번만 카운트해 새로고침 중복을 막습니다(API 실패 시 숫자 없이 숨김)'
+    ] },
+  { date: '2026-11-29', kind: '기능', title: '경기 진행 — 쿼터별 초소형 `게임시작` 버튼',
+    items: [
+      '점수 입력칸 바로 아래 보조 줄(쿼터점수 자리)에 초소형 [게임시작] — 점수를 억지로 00으로 넣지 않아도 그 쿼터를 출전 집계에 넣을 수 있습니다',
+      '누르면 [진행중]으로 바뀌고 그 경기 두 팀의 출전 N 이 즉시 +1 — 휴식 알약도 바로 누를 수 있습니다(승·무·패·합계·순위는 기존처럼 실제 점수를 넣은 쿼터로만 계산)',
+      '그 쿼터에 점수가 들어가면 [게임시작]은 사라지고 기존처럼 쿼터점수 X : Y 가 표시됩니다 — 점수를 모두 지우면 다시 나타납니다',
+      '[진행중]을 한 번 더 누르면 게임시작이 취소되어 출전 집계에서 빠집니다(실수로 눌러도 바로 되돌릴 수 있음)',
+      '버튼 높이·글씨 크기는 쿼터점수 보조 줄과 같게 맞춰 점수 칸 높이·레이아웃이 1px도 변하지 않습니다(탭 영역만 위아래로 살짝 넓혀 누르기 편하게)',
+      '⇄ 좌우 바꿈·쿼터 ↻·쿼터 수(3/4)·경기 수 변경을 따라가고, 기기에 저장 — 🔄 전체 초기화 · 🧩 매치 프리뷰 초기화 때 함께 리셋됩니다'
     ] },
   { date: '2026-11-28', kind: '기능', title: '경기 진행 명단 — 이름 글씨 확대 · 게스트 배지 밀착 · 5명 이하 팀 `출전` 한 줄',
     items: [
@@ -5799,7 +5820,7 @@ function mpPGSInit(m) {
   MP_DB = db;
   const id = mpId(m);
   let s = db.items[id];
-  if (!s || s.v !== 1) s = { v: 1, quarters: 3, games: 3, qOrder: [], mOrder: [], gameOrder: [], scores: {}, restCount: {}, theme: 'dark', scale: MP_SCALE_DEF, orient: 0, attStyle: 0, attend: {}, lockAtt: false };
+  if (!s || s.v !== 1) s = { v: 1, quarters: 3, games: 3, qOrder: [], mOrder: [], gameOrder: [], scores: {}, started: {}, restCount: {}, theme: 'dark', scale: MP_SCALE_DEF, orient: 0, attStyle: 0, attend: {}, lockAtt: false };
   db.items[id] = s;
   mpSyncPGS(s, m);
   PGS = s;
@@ -5825,6 +5846,15 @@ function mpSyncPGS(s, m) {
   }
   if (!s.scores) s.scores = {};
   if (!s.restCount) s.restCount = {};
+  /* 쿼터 `게임시작` 표시 — 지금 설정에 없는 쿼터·경기의 표시는 정리합니다 */
+  if (!s.started || typeof s.started !== 'object') s.started = {};
+  Object.keys(s.started).forEach(function (k) {
+    const mm = /#(?:g(\d+))?q(\d+)$/.exec(k);
+    if (!mm) { delete s.started[k]; return; }
+    const q = Number(mm[2]), g = mm[1] ? Number(mm[1]) : null;
+    if (q < 1 || q > s.quarters) { delete s.started[k]; return; }
+    if (g != null && m.mode === 2 && (g < 1 || g > s.games)) delete s.started[k];
+  });
   /* 좌우 팀 순서(⇄)·출석 표시 방식·선수 출석 상태 */
   s.orient = s.orient === 1 ? 1 : 0;
   s.attStyle = (s.attStyle === 1 || s.attStyle === 2) ? s.attStyle : 0;
@@ -5915,6 +5945,29 @@ function mpQScoreText(c) {
   if (!c) return '';
   return '쿼터점수 ' + (c.a == null ? '–' : c.a) + ' : ' + (c.b == null ? '–' : c.b);
 }
+/* ---- 쿼터 `게임시작` — 점수를 넣지 않아도 그 쿼터를 출전 집계(N)에 넣습니다. ----
+   started 는 매치업·쿼터(2파전은 경기까지)마다 따로 기억되고, 점수가 입력되면 표시에서 사라집니다.
+   승·무·패·합계·순위는 기존처럼 실제 점수가 들어온 쿼터만으로 계산합니다. */
+function mpQStarted(s, a, b, q, g) {
+  return !!(s && s.started && s.started[mpSK(a, b, q, g)]);
+}
+function mpQSetStarted(s, a, b, q, g, on) {
+  if (!s) return;
+  if (!s.started || typeof s.started !== 'object') s.started = {};
+  const k = mpSK(a, b, q, g);
+  if (on) s.started[k] = 1; else delete s.started[k];
+}
+/* 보조 줄 내용 — 점수가 있으면 `쿼터점수 X : Y`, 없으면 초소형 `게임시작`(누르면 `진행중`) 버튼 */
+function mpCumInner(s, a, b, q, g) {
+  const c = mpQScore(s, a, b, q, g);
+  if (c) return esc(mpQScoreText(c));
+  const on = mpQStarted(s, a, b, q, g);
+  return '<button type="button" class="qs' + (on ? ' on' : '') + '" data-qs="1" data-a="' + esc(a) + '" data-b="' + esc(b) +
+    '" data-q="' + q + '"' + (g ? ' data-g="' + g + '"' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '"' +
+    ' title="' + (on ? '진행중 — 누르면 게임시작을 취소합니다(출전 집계에서 빠짐)'
+      : '게임시작 — 점수를 넣기 전에도 이 쿼터를 출전·휴식 집계에 넣습니다') + '">' +
+    (on ? '진행중' : '게임시작') + '</button>';
+}
 function mpStandings(m, s) {
   const rows = m.teams.map(function (t) { return { team: t.team, w: 0, d: 0, l: 0, diff: 0 }; });
   const by = new Map(rows.map(function (r) { return [r.team, r]; }));
@@ -5995,13 +6048,12 @@ function mpScoreInput(a, b, q, g, team, val, label) {
 }
 function mpCellHtml(m, s, A, B, q, g) {
   const v = mpGetScore(s, A, B, q, g);
-  const c = mpQScore(s, A, B, q, g);
   return '<td class="pgcell">' +
     (m.mode === 2 ? mpRestLine(m, s, (g || 1) - 1, mpQOrder(s).indexOf(q)) : '') +
     '<div class="scin">' + mpScoreInput(A, B, q, g, A, v.a, A + ' ' + q + 'Q 누적 점수') +
     '<span class="scc">:</span>' + mpScoreInput(A, B, q, g, B, v.b, B + ' ' + q + 'Q 누적 점수') + '</div>' +
     '<div class="cum" data-cum="1" data-a="' + esc(A) + '" data-b="' + esc(B) + '" data-q="' + q + '"' + (g ? ' data-g="' + g + '"' : '') + '>' +
-    mpQScoreText(c) + '</div></td>';
+    mpCumInner(s, A, B, q, g) + '</div></td>';
 }
 function mpTotalHtml(T, A, B) {
   if (T.a == null && T.b == null) return '<span class="totv none">—</span>';
@@ -6071,6 +6123,8 @@ function mpTeamN(m, s, team) {
   const qs = mpQOrder(s);
   let n = 0;
   function cnt(a, b, q, g) {
+    /* `게임시작`을 누른 쿼터도 뛴 쿼터로 칩니다 — 점수가 없어도 출전 N 이 바로 올라갑니다 */
+    if (mpQStarted(s, a, b, q, g)) { n++; return; }
     const v = mpGetScore(s, a, b, q, g);
     if ((a === team ? v.a : v.b) != null) n++;
   }
@@ -6225,8 +6279,8 @@ function mpHeaderHtml(m, s) {
 function mpSettingsHtml(m, s) {
   const fsi = mpFsLevel(s);
   const th = s.theme === 'light' ? 'light' : s.theme === 'mid' ? 'mid' : 'dark';
-  const note = '점수 칸을 눌러 <b>누적 점수</b>를 입력하세요(칸 아래는 그 쿼터의 쿼터점수) · 인원 추가·삭제는 <b>매치 프리뷰 수정</b>에서만 가능합니다' +
-    (m.mode === 2 ? ' · 쿼터 위 숫자는 그 쿼터에 <b>쉬는 번호</b>입니다' : ' · 오른쪽 알약은 위 <b>출전</b>·아래 <b>휴식</b> — 점수를 입력하면 출전 쿼터(N)가 자동으로 늘고, 알약을 누르면 휴식이 0→1→…→N으로 올라 출전이 N−M으로 줄어듭니다(길게 누르면 −1)') + '.' +
+  const note = '점수 칸을 눌러 <b>누적 점수</b>를 입력하세요(칸 아래는 그 쿼터의 쿼터점수) · 점수를 넣기 전 쿼터는 칸 아래 <b>게임시작</b>을 누르면 <b>진행중</b>이 되어 출전·휴식 집계에 바로 들어갑니다(승패·합계는 점수를 넣어야 반영, 다시 누르면 취소) · 인원 추가·삭제는 <b>매치 프리뷰 수정</b>에서만 가능합니다' +
+    (m.mode === 2 ? ' · 쿼터 위 숫자는 그 쿼터에 <b>쉬는 번호</b>입니다' : ' · 오른쪽 알약은 위 <b>출전</b>·아래 <b>휴식</b> — 점수를 입력하거나 게임시작을 누르면 출전 쿼터(N)가 자동으로 늘고, 알약을 누르면 휴식이 0→1→…→N으로 올라 출전이 N−M으로 줄어듭니다(길게 누르면 −1)') + '.' +
     ' 선수 <b>이름을 짧게 탭</b>하면 기본 → 출석 → 불참으로 돌아가고(길게 누르거나 끌면 순서 이동), 매치업 헤더 <b>⇄</b> 는 세 경기 좌우 순서를 함께 바꿉니다.';
   return '<div id="pgSettings" class="pgset" role="dialog" aria-label="경기 진행 설정" aria-modal="true"' + (mpSettingsOpen ? '' : ' hidden') + '>' +
     '<div class="pgsetbd" data-pg="setclose"></div>' +
@@ -6592,7 +6646,7 @@ function mpRefreshComputed() {
   if (!m || !s) return;
   $$('#pg [data-cum]').forEach(function (el) {
     const d = el.dataset, g = d.g ? Number(d.g) : null;
-    el.textContent = mpQScoreText(mpQScore(s, d.a, d.b, Number(d.q), g));
+    el.innerHTML = mpCumInner(s, d.a, d.b, Number(d.q), g);
   });
   $$('#pg .pgtot').forEach(function (el) {
     const d = el.dataset, g = d.g ? Number(d.g) : null;
@@ -7177,6 +7231,8 @@ function mpRestoreCanon() {
   mpSettingsOpen = false;        /* 설정 시트를 닫고 복원된 화면을 바로 보게 합니다 */
   MPS = can || mpBlankItem(date);
   mpPGSInit(MPS);
+  PGS.started = {};            /* 매치 프리뷰 초기화 — 게임시작 표시도 함께 리셋 */
+  mpSavePGS();
   mpAssign = { team: null, list: [] };
   mpPaintProgress(true);
   try { renderResult(); } catch (e) { }
@@ -7184,6 +7240,7 @@ function mpRestoreCanon() {
 }
 function mpResetAll() {
   PGS.scores = {};
+  PGS.started = {};
   PGS.restCount = {};
   PGS.attend = {};
   MPS.teams.forEach(function (t) {
@@ -8160,6 +8217,18 @@ function gameClose() {
         mpOpenEditor(mpEditFromMPS(MPS));
         return;
       }
+    }
+    /* 쿼터 아래 초소형 `게임시작` — 누르면 진행중, 다시 누르면 취소(출전 집계에서 빠짐) */
+    const qst = t.closest('[data-qs]');
+    if (qst) {
+      const d = qst.dataset, qg = d.g ? Number(d.g) : null, qq = Number(d.q);
+      const on = mpQStarted(PGS, d.a, d.b, qq, qg);
+      mpQSetStarted(PGS, d.a, d.b, qq, qg, !on);
+      mpSavePGS();
+      mpRefreshComputed();
+      mpToast(on ? '게임시작 취소 — ' + qq + 'Q 가 출전 집계에서 빠졌습니다'
+        : qq + 'Q 게임시작 — 출전·휴식 집계에 넣었습니다 (점수는 그대로 비어 있음)');
+      return;
     }
     const fl = t.closest('[data-mflip]');
     if (fl) {
