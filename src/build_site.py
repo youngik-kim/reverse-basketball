@@ -13,7 +13,7 @@
     REVERSE_CODE=**** python3 src/build_site.py
     python3 src/build_site.py --code **** --reencrypt   # data.json 강제 재암호화
 """
-import argparse, base64, getpass, hashlib, hmac, io, json, os, sys
+import argparse, base64, getpass, gzip, hashlib, hmac, io, json, os, sys
 
 try:
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -45,11 +45,12 @@ def mac_msg(salt, iv, ct, it=ITER):
 def encrypt(plain, code, salt=None, iv=None, it=ITER):
     salt = salt or os.urandom(16)
     iv = iv or os.urandom(16)
+    plain = gzip.compress(plain, 9)          # C) ENC 데이터 gzip 압축(브라우저 DecompressionStream 해제)
     k = derive(code, salt, it)
     enc = Cipher(algorithms.AES(k[:32]), modes.CTR(iv)).encryptor()
     ct = enc.update(plain) + enc.finalize()
     mac = hmac.new(k[32:], mac_msg(salt, iv, ct, it), hashlib.sha256).digest()
-    return {"v": V, "kdf": KDF, "iter": it, "salt": b64(salt), "iv": b64(iv), "ct": b64(ct), "mac": b64(mac)}
+    return {"v": V, "kdf": KDF, "iter": it, "zip": "gzip", "salt": b64(salt), "iv": b64(iv), "ct": b64(ct), "mac": b64(mac)}
 
 
 def decrypt(obj, code):
@@ -106,7 +107,10 @@ def main():
     # 2) 코드로 복호화되는지 검증 + 요약
     enc = json.load(io.open(enc_path, encoding="utf-8"))
     try:
-        data = json.loads(decrypt(enc, code).decode("utf-8"))
+        _raw = decrypt(enc, code)
+        if enc.get("zip") == "gzip":
+            _raw = gzip.decompress(_raw)
+        data = json.loads(_raw.decode("utf-8"))
     except ValueError as e:
         sys.exit(str(e) + "  (기존 암호문은 다른 코드로 만들어졌습니다. --reencrypt 로 새로 암호화하세요)")
 

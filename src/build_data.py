@@ -303,8 +303,20 @@ for _pv in sorted(PREVIEWS, key=lambda x: x["date"]):
 print("프리뷰:", [(p["date"], "이력" if p.get("archived") else "예정") for p in PREVIEWS],
       "· 정회원 총", REGULAR_TOTAL, "명 · 로스터", len(roster_list), "명")
 
+# 연도별 분기 — weeks[].year · weekNo (연도별 보기 기준값, 새 해 자동 추가)
+years = sorted({w["date"][:4] for w in weeks if w.get("date")})
+_wn = {}
+for w in sorted(weeks, key=lambda x: x.get("date") or ""):
+    if not w.get("date"):
+        continue
+    y = w["date"][:4]
+    _wn[y] = _wn.get(y, 0) + 1
+    w["year"], w["weekNo"] = y, _wn[y]
+print("연도:", ", ".join(f"{y} {_wn[y]}주차" for y in years))
+
 data = dict(
     team="리버스", teamEn="REVERSE", venue="부천JW스포츠센터",
+    years=years,
     preview=PENDING,
     roster=roster_list,
     rosterMeta=dict(total=len(roster_list), regular=REGULAR_TOTAL,
