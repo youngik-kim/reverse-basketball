@@ -150,8 +150,9 @@
 
 푸터 첫 줄 오른쪽에 **`👀 오늘 N · 누적 M`** 이 표시됩니다.
 
-- 무료 카운터 API(`abacus.jasoncameron.dev`)를 씁니다. 리버스는 네임스페이스 `reverse-basketball` 로 분리해 스텝백 사이트 숫자와 섞이지 않습니다.
-- 이 기기에서 **하루 한 번만 카운트**하고(`localStorage: reverse-visit-YYYYMMDD`), 새로고침은 `get` 으로 값만 읽어 중복 카운트를 막습니다.
+- 무료 카운터 API(`abacus.jasoncameron.dev`)를 씁니다. 리버스는 팀 이름과 무관한 익명 네임스페이스 `rb-live-261129` 로 분리해 스텝백 사이트 숫자와 섞이지 않습니다(2026-11-29 새 키로 재시작 — 이전 `reverse-basketball` 키의 검증용 숫자는 버렸습니다).
+- **자동화·검증 접속은 세지 않습니다** — `navigator.webdriver`(Playwright 등) 이거나 주소에 `?novc=1` 을 붙이면 `hit` 없이 `get` 으로 숫자만 읽습니다. 페이지를 점검해도 방문자 수가 부풀지 않습니다.
+- 이 기기에서 **하루 한 번만 카운트**하고(`localStorage: reverse-visit-rb-live-261129-YYYYMMDD`, KST), 그 뒤에는 `get` 으로 값만 읽어 새로고침·재방문 중복 카운트를 막습니다.
 - API가 막히거나 느리면 숫자 없이 조용히 숨겨 페이지 동작에 영향을 주지 않습니다.
 
 ## 매주 갱신 방법
