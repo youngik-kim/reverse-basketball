@@ -981,6 +981,15 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
   border:1px solid rgba(74,210,255,.4);background:rgba(74,210,255,.1);color:#9fe6ff;font-size:10px;font-weight:900;
   font-family:inherit;cursor:pointer}
 .pvwbtn:active{transform:translateY(1px)}
+/* ▶ 경기 영상 보기 — 회차별 유튜브 링크(data.json week.youtube) */
+.ytbtn{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 9px;border-radius:999px;
+  border:1px solid rgba(255,64,74,.55);background:rgba(255,45,55,.16);color:#ff8d93;text-decoration:none;
+  font-family:inherit;font-size:10px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle}
+.ytbtn:hover{background:rgba(255,45,55,.26);color:#ffaeb2}
+.ytbtn:active{transform:translateY(1px)}
+.ytbtn .tri{font-size:8px;line-height:1;color:#ff5a62}
+.ytrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.ytrow .ytnote{font-size:10px;color:var(--tx3)}
 /* ---------- 매치 프리뷰 등록 시트 ---------- */
 .mpsheet{max-height:92vh}
 #mpModal .psearch{display:flex;align-items:center;gap:6px;height:34px;border:1px solid var(--line2);
@@ -2598,6 +2607,17 @@ function renderPreview() {
 }
 
 /* ---------------- result card ---------------- */
+/* ▶ 경기 영상 보기 — 회차에 유튜브 링크(data.json `week.youtube`)가 있을 때만 */
+function ytBtnHtml(url) {
+  if (!url) return '';
+  return '<a class="ytbtn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">'
+    + '<span class="tri">▶</span>경기 영상 보기</a>';
+}
+function ytRowHtml(url, note) {
+  if (!url) return '';
+  return '<div class="ytrow">' + ytBtnHtml(url)
+    + (note ? '<span class="ytnote">' + esc(note) + '</span>' : '') + '</div>';
+}
 function renderResult() {
   if (isPreview()) { renderPreview(); return; }
   const w = CHRONO.find(x => x.date === curDate);
@@ -2616,6 +2636,7 @@ function renderResult() {
       <div class="t"><div class="ttl">${esc(w.title)} ${champ ? `<span class="champ">${esc(champText(w))}</span>` : ''}</div>
         <div class="sub">${esc(w.venue)} · ${nP}명${champCapLine(w)}</div></div>
     </div>
+    ${w.youtube ? ytRowHtml(w.youtube, (i + 1) + '주차 경기 영상') : ''}
     <div class="standstrip">${w.standings.slice().sort((a, b) => a.pos - b.pos).map(s => `<div class="sb" data-team="${esc(s.team)}">
         <div class="h"><span class="dot ${esc(s.team)}"></span>${esc(s.team)}<span class="pos">${s.pos}위</span></div>
         <div class="r">${s.w}승 ${s.l}패</div>
@@ -2798,7 +2819,7 @@ function renderWeeks() {
       <summary>
         <div class="dbox"><div class="m">${w.date.slice(5, 7)}월</div><div class="d">${w.date.slice(8, 10)}</div></div>
         <div class="wmeta"><div class="t">${esc(w.title)} ${champ ? `<span class="champ">${esc(champText(w))}</span>` : ''}</div>
-          <div class="s"><span>${idx}주차 · ${esc(w.venue)}</span><span>${nP}명</span>${champCaps(w).length ? `<span class="w">👑 ${esc(champCaps(w).join('·'))}</span>` : ''}${mpPvBadge(w)}</div></div>
+          <div class="s"><span>${idx}주차 · ${esc(w.venue)}</span><span>${nP}명</span>${champCaps(w).length ? `<span class="w">👑 ${esc(champCaps(w).join('·'))}</span>` : ''}${mpPvBadge(w)}</div>${w.youtube ? `<div class="s wky">${ytBtnHtml(w.youtube)}</div>` : ''}</div>
         <span class="chev">▼</span>
       </summary>
       <div class="body">
@@ -3484,6 +3505,11 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
    kind: '기능' | '기록' | '오픈' — 매주 경기 결과·누적 승률 반영은 '기록'으로 남깁니다.
    선수 개인정보(키·넘버·포지션·장단점) 수정 내역은 이 목록에 넣지 않습니다. */
 const UPDATES = [
+  { date: '2026-11-29', kind: '기능', title: '▶ 경기 영상 보기 · 확정 회차 기기 프리뷰 정리',
+    items: [
+      '▶ 경기 영상 보기 — 회차에 유튜브 링크가 등록돼 있으면 경기 결과 카드와 주간 전체 목록에 ▶ 경기 영상 보기 버튼(새 탭 · noopener)이 나옵니다. 링크가 없는 회차에는 버튼이 없습니다',
+      '확정 회차 기기 프리뷰 정리 — 이미 정식 경기 결과가 등록된 회차의 기기 저장 매치 프리뷰는 결과 화면 위에 카드로 올리지 않습니다',
+    ] },
   { date: '2026-11-29', kind: '기능', title: '작전판 자동 그리기 · 사진 저장 다중 선택 · 🎮 게임 · 신발사이즈 · 팀 구성 기준 4종',
     items: [
       '🏀 작전판 제스처 통합 — 그리기/드래그 모드 전환 버튼을 없앴습니다. 농구공·선수 말을 톡 누르면 바로 끌려 이동하고, 빈 코트를 그으면 자동으로 전술 선이 그어집니다(🧽 지우개만 보조 도구로 남고, 다시 누르면 꺼집니다)',

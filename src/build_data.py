@@ -192,7 +192,12 @@ for b in week_blocks:
     nm = re.search(r"\*\*비고\*\*: (.+)", body)
     if nm:
         note = nm.group(1).strip()
-    weeks.append(dict(date=date, title=title, venue=venue, noLeader=no_leader,
+    # 회차별 경기 영상(선택) — `- **유튜브**: https://...` 또는 `- **경기 영상**: https://...`
+    youtube = None
+    ym = re.search(r"\*\*(?:유튜브|경기 영상)\*\*: (\S+)", body)
+    if ym:
+        youtube = ym.group(1).strip()
+    weeks.append(dict(date=date, title=title, venue=venue, noLeader=no_leader, youtube=youtube,
                       standings=standings, games=games, rosters=rosters, note=note))
 
 weeks.sort(key=lambda x: x["date"], reverse=True)
