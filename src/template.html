@@ -3505,6 +3505,12 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
    kind: '기능' | '기록' | '오픈' — 매주 경기 결과·누적 승률 반영은 '기록'으로 남깁니다.
    선수 개인정보(키·넘버·포지션·장단점) 수정 내역은 이 목록에 넣지 않습니다. */
 const UPDATES = [
+  { date: '2026-11-29', kind: '기능', title: '👀 방문자 카운터 정확도 — 자동 검증 접속 제외 · 기기당 하루 1회',
+    items: [
+      '자동화·검증 브라우저(navigator.webdriver)나 주소에 ?novc=1 을 붙인 접속은 방문자 수를 올리지 않고 현재 숫자만 읽어 옵니다 — 페이지를 점검해도 카운터가 부풀지 않습니다',
+      '같은 기기·같은 날짜(KST)에는 하루 한 번만 세고, 그 뒤로는 최신 숫자만 다시 읽어 옵니다(새로고침·재방문 중복 없음)',
+      '카운터를 팀 이름과 무관한 익명 키로 새로 시작했습니다 — 오늘부터 0에서 다시 쌓입니다',
+    ] },
   { date: '2026-11-29', kind: '기능', title: '▶ 경기 영상 보기 · 확정 회차 기기 프리뷰 정리',
     items: [
       '▶ 경기 영상 보기 — 회차에 유튜브 링크가 등록돼 있으면 경기 결과 카드와 주간 전체 목록에 ▶ 경기 영상 보기 버튼(새 탭 · noopener)이 나옵니다. 링크가 없는 회차에는 버튼이 없습니다',
@@ -3520,7 +3526,7 @@ const UPDATES = [
       '⇅ 순서 버튼 — 명단 팀 헤더의 순서를 ⇅ 순서로 바꾸고, 순서 변경 모드에서는 주황색 완료로 바뀝니다(360px·390px 폰에서 줄바꿈·잘림 없음)',
       '출석 2안 틴트 제거 · 불참 시인성 통일 — 2안 출석은 왼쪽 초록 출석 알약만 남기고 칸 전체 초록 배경 틴트·테두리 하이라이트를 없앴습니다. 불참(1·2·3안 공통)은 무채색 대각선 빗금 · 회색 점선 테두리 · 흐린 이름 · 회색 취소선으로 스텝백과 같은 시인성으로 맞췄고 붉은색은 쓰지 않았습니다',
       '⚙️ 출석·불참 변경 잠금 — 설정에 🔓 잠금 해제 / 🔒 잠금 ON 토글을 넣었습니다(기본 잠금 해제·기기에 저장). 잠그면 명단 이름을 탭해도 출석·불참이 바뀌지 않고 짧은 안내 토스트만 뜨며, 점수·휴식·드래그는 그대로 됩니다',
-      '👀 방문자 카운터 — 푸터 첫 줄 오른쪽에 👀 오늘 N · 누적 M을 표시합니다. 팀별 네임스페이스(리버스 reverse-basketball)를 따로 쓰고, 이 기기에서 하루 한 번만 카운트해 새로고침 중복을 막습니다(API 실패 시 숫자 없이 숨김)'
+      '👀 방문자 카운터 — 푸터 첫 줄 오른쪽에 👀 오늘 N · 누적 M을 표시합니다. 팀별 익명 키로 분리하고, 이 기기에서 하루 한 번만 카운트해 새로고침 중복을 막습니다(API 실패 시 숫자 없이 숨김)'
     ] },
   { date: '2026-11-29', kind: '기능', title: '경기 진행 — 쿼터별 초소형 `게임시작` 버튼',
     items: [
@@ -8642,15 +8648,36 @@ gateForm.addEventListener('submit', async e => {
   gateBtn.disabled = false; gateBusy = false;
 });
 
-/* ---------------- 푸터 방문자 카운터 (무료 카운터 API · 팀별 네임스페이스 분리) ----------------
-   · 리버스는 네임스페이스 `reverse-basketball` 을 씁니다(스텝백 사이트는 따로 쓰므로 숫자가 섞이지 않습니다).
-   · 하루에 한 번만 카운트합니다 — 이 기기에서 오늘 이미 셋으면 `get` 으로 값만 읽어 새로고침 중복 카운트를 막습니다.
+/* ---------------- 푸터 방문자 카운터 (무료 카운터 API · 익명 네임스페이스) ----------------
+   · 리버스는 팀 이름과 무관한 익명 네임스페이스 `rb-live-261129` 를 씁니다(스텝백 사이트와 숫자가 섞이지 않습니다).
+   · 자동화·검증 브라우저(`navigator.webdriver`)나 주소에 `?novc=1` 이 붙은 접속은
+     **절대 카운트하지 않고** `get` 으로 숫자만 읽습니다(테스트가 방문자 수를 올리지 않게).
+   · 같은 기기·같은 날짜(KST)에는 하루 한 번만 `hit` 하고, 그 뒤에는 `get` 으로 값만 읽어
+     새로고침·재방문 중복 카운트를 막습니다.
    · API 가 막히거나 느리면 숫자 없이 조용히 숨깁니다(페이지 동작에 영향 없음). */
-const VISIT_NS = 'reverse-basketball';
+const VISIT_NS = 'rb-live-261129';
 const VISIT_API = 'https://abacus.jasoncameron.dev/';
 function visitYmd() {
   const t = new Date(Date.now() + 9 * 3600 * 1000);   /* KST(UTC+9) 기준 날짜 */
   return t.toISOString().slice(0, 10).replace(/-/g, '');
+}
+/* 자동화·검증 접속이면 true — 이런 접속은 `hit` 을 절대 부르지 않습니다. */
+function visitSilent() {
+  try { if (navigator.webdriver) return true; } catch (e) { }
+  try {
+    const v = (new URLSearchParams(location.search).get('novc') || '').toLowerCase();
+    if (v === '1' || v === 'true' || v === 'y' || v === 'on') return true;
+  } catch (e) { }
+  return false;
+}
+function visitSeen(key) {
+  try { if (localStorage.getItem(key)) return true; } catch (e) { }
+  try { if (sessionStorage.getItem(key)) return true; } catch (e) { }
+  return false;
+}
+function visitMark(key) {
+  try { localStorage.setItem(key, '1'); } catch (e) { }
+  try { sessionStorage.setItem(key, '1'); } catch (e) { }
 }
 function visitGet(path) {
   return fetch(VISIT_API + path, { cache: 'no-store', mode: 'cors' })
@@ -8662,15 +8689,14 @@ function visitInit() {
   const el = document.getElementById('vCount');
   if (!el || el.getAttribute('data-on') === '1') return;
   el.setAttribute('data-on', '1');
-  const day = visitYmd(), lsKey = 'reverse-visit-' + day;
-  let counted = false;
-  try { counted = !!localStorage.getItem(lsKey); } catch (e) { }
-  const dayPath = (counted ? 'get/' : 'hit/') + VISIT_NS + '/visit-' + day;
-  const totalPath = (counted ? 'get/' : 'hit/') + VISIT_NS + '/visit-total';
+  const day = visitYmd(), lsKey = 'reverse-visit-' + VISIT_NS + '-' + day;
+  /* 이번 접속이 실제로 셀 차례인가 — 자동화 접속이거나 오늘 이미 셌으면 읽기만 합니다. */
+  const counting = !visitSilent() && !visitSeen(lsKey);
+  const pre = counting ? 'hit/' : 'get/';
+  const dayPath = pre + VISIT_NS + '/visit-' + day;
+  const totalPath = pre + VISIT_NS + '/visit-total';
   Promise.all([visitGet(dayPath), visitGet(totalPath)]).then(function (v) {
-    if (!counted && (v[0] != null || v[1] != null)) {
-      try { localStorage.setItem(lsKey, '1'); } catch (e) { }
-    }
+    if (counting && (v[0] != null || v[1] != null)) visitMark(lsKey);
     const today = v[0], total = v[1];
     if (today == null && total == null) return;
     el.innerHTML = '👀 오늘 <b>' + (today == null ? '–' : today.toLocaleString('ko-KR')) +
