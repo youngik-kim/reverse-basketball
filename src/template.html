@@ -1933,7 +1933,7 @@ body.tb-open{overflow:hidden}
 .tbbtn:active{transform:translateY(1px)}
 .tbx{flex:0 0 auto;width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;
   color:#c8d4e6;font-size:12px;line-height:1;padding:0;cursor:pointer;font-family:inherit}
-.tbtools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px 7px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tbtools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px 7px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
 .tbgrp{display:flex;align-items:center;gap:3px;min-width:0}
 .tbgl{font-size:9px;font-weight:900;letter-spacing:.04em;opacity:.5;margin-right:1px}
 .tbseg{display:flex;gap:2px;padding:2px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
@@ -6844,6 +6844,11 @@ function mpRestStep(btn, dir) {
   box[nm] = next;
   mpSavePGS();
   mpPillPaint(btn, N, next, mpAttGet(s, team, nm));
+  /* 쿼터 트래킹 — 휴식이 바뀌면 이름 아래 칩(휴식 배지)도 즉시 다시 그립니다 */
+  if (s.qTrack) {
+    const row = btn.closest('.pgrow'), box2 = row && row.querySelector('.pgqchips');
+    if (box2) box2.innerHTML = mpQChipsHtml(m, s, team, nm);
+  }
 }
 /* 점수가 바뀌면 모든 알약의 N·출전을 다시 계산합니다 */
 function mpRefreshPills() {
