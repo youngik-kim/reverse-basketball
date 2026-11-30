@@ -106,7 +106,7 @@ roster_list = []          # reverse-roster.md 표 순서 그대로 (로스터 �
 if os.path.isfile(ROSTER_PATH):
     rrows = rows(io.open(ROSTER_PATH, encoding="utf-8").read())
     cols = {"name": 0, "height": 1, "number": 2, "position": 3,
-            "strengths": None, "weaknesses": None}
+            "shoe": None, "strengths": None, "weaknesses": None}
     data_rows = rrows
     for i, r in enumerate(rrows):
         if clean(r[0]) in ("이름", "선수", "성명"):
@@ -116,6 +116,7 @@ if os.path.isfile(ROSTER_PATH):
                 "height": col_index(r, "신장", "키"),
                 "number": col_index(r, "등번호", "번호"),
                 "position": col_index(r, "포지션", "position"),
+                "shoe": col_index(r, "신발", "shoe"),
                 "strengths": col_index(r, "장점", "강점", "strengths"),
                 "weaknesses": col_index(r, "단점", "약점", "weaknesses"),
             }
@@ -143,6 +144,10 @@ if os.path.isfile(ROSTER_PATH):
         pos = parse_position(cell("position"))
         if pos:
             info["position"] = pos
+        # 신발사이즈(mm, 선택) — '280mm' / '280' 모두 숫자만 읽습니다.
+        sm = re.search(r"(\d{3})", cell("shoe"))
+        if sm:
+            info["shoe"] = int(sm.group(1))
         # 장점·단점은 선택 항목: 값이 있을 때만 필드를 넣습니다.
         for key in ("strengths", "weaknesses"):
             v = cell(key)
@@ -197,8 +202,24 @@ for b in week_blocks:
     ym = re.search(r"\*\*(?:유튜브|경기 영상)\*\*: (\S+)", body)
     if ym:
         youtube = ym.group(1).strip()
+    # 쿼터별 점수(선택) — `- **쿼터**: 형광 vs 화이트 — 1Q 13:2 · 2Q 33:8 · 3Q 41:25 / ...`
+    #   원본 기록지에 쿼터 점수가 있는 회차만 들어갑니다(누적 점수 그대로 표기).
+    quarters = []
+    qm = re.search(r"\*\*쿼터\*\*: (.+)", body)
+    if qm:
+        for part in [x.strip() for x in qm.group(1).split(" / ")]:
+            mm = re.match(r"(\S+)\s+vs\s+(\S+)\s+—\s+(.+)", part)
+            if not mm:
+                continue
+            qs = []
+            for seg in [x.strip() for x in mm.group(3).split("·")]:
+                sm2 = re.match(r"(\d)Q\s+(\d+):(\d+)", seg)
+                if sm2:
+                    qs.append([int(sm2.group(1)), int(sm2.group(2)), int(sm2.group(3))])
+            if qs:
+                quarters.append(dict(a=mm.group(1), b=mm.group(2), qs=qs))
     weeks.append(dict(date=date, title=title, venue=venue, noLeader=no_leader, youtube=youtube,
-                      standings=standings, games=games, rosters=rosters, note=note))
+                      standings=standings, games=games, rosters=rosters, note=note, quarters=quarters))
 
 weeks.sort(key=lambda x: x["date"], reverse=True)
 
