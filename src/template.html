@@ -10100,6 +10100,7 @@ function mpPNGRun() {
       S.mode = 'menu';
       stage.innerHTML = '<div class="gxph"><b>🏁 다중접속 레이싱</b><span>100m</span></div>'
         + '<p class="gxlede">방 코드로 <b>같은 기기의 탭·창끼리</b> 실시간 대결하거나, 한 기기에 모여 <b>2~4인 한 화면</b>으로 달릴 수 있습니다. 연타로 달리고, 결승선을 먼저 끊는 사람이 우승입니다.</p>'
+        + (GX.mode === 'team' ? '<p class="gxlede" style="color:var(--gold)">팀전 순위에는 <b>🏁 혼자 타임어택</b> 기록이 들어갑니다. 방 코드·한 화면 대결은 같이 즐기는 이벤트 모드입니다.</p>' : '')
         + '<div class="gxopt2">'
         + '<button type="button" data-racecd="create">🌐 방 만들기</button>'
         + '<button type="button" data-racecd="join">🔑 방 참여</button>'
