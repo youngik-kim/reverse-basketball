@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """리버스 웹페이지용 DATA 생성 + 누적 기록 검증 (원본: basketball/reverse-records.md, reverse-guests.md)"""
-import json, re, sys, io, os, math
+import json, re, sys, io, os, math, datetime
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(SITE)
@@ -77,8 +77,8 @@ for r in rows(gst.split("## 📊 게스트 누적 전적")[1])[1:]:
 
 # ---------- 로스터(등번호·신장·포지션·플레이 장단점) ----------
 # basketball/reverse-roster.md — 「이름 | 신장 | 등번호 | 포지션 | 비고」 표. 계속 추가되는 파일이므로
-# 헤더 이름으로 열을 찾아 읽습니다. 장점·단점(strengths/weaknesses) 열을 나중에 덧붙여도 자동으로 인식되며,
-# 등록된 선수만 height(cm)·number·position·strengths·weaknesses 필드를 붙이고, 미등록 선수는 필드 없이 둡니다.
+# 헤더 이름으로 열을 찾아 읽습니다. 신발사이즈·정회원 가입일·장점·단점(strengths/weaknesses) 열을 나중에 덧붙여도 자동으로 인식되며,
+# 등록된 선수만 height(cm)·number·position·join·strengths·weaknesses 필드를 붙이고, 미등록 선수는 필드 없이 둡니다.
 ROSTER_PATH = ROOT + "/basketball/reverse-roster.md"
 POSITIONS = ("PG", "SG", "SF", "PF", "C")
 EMPTY_VALS = ("", "-", "—", "–", "없음", "n/a", "N/A", "x", "X")
@@ -101,12 +101,30 @@ def col_index(header, *keys):
                 return i
     return None
 
+def parse_joindate(cell):
+    """'2024-03-15' / '2024.03.15' / '24.03.15' → 'YYYY-MM-DD'. 읽을 수 없으면 None.
+    리버스는 2026년 시작 팀이라 두 자리 연도는 20YY로 읽습니다."""
+    s = clean(cell)
+    m = re.search(r"(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})", s)
+    if not m:
+        m2 = re.search(r"(\d{2})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})", s)
+        if not m2:
+            return None
+        y, mo, d = 2000 + int(m2.group(1)), int(m2.group(2)), int(m2.group(3))
+    else:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        dt = datetime.date(y, mo, d)
+    except ValueError:
+        return None
+    return dt.isoformat()
+
 roster = {}
 roster_list = []          # reverse-roster.md 표 순서 그대로 (로스터 탭 표기용 — 정보가 비어 있어도 포함)
 if os.path.isfile(ROSTER_PATH):
     rrows = rows(io.open(ROSTER_PATH, encoding="utf-8").read())
     cols = {"name": 0, "height": 1, "number": 2, "position": 3,
-            "shoe": None, "strengths": None, "weaknesses": None}
+            "shoe": None, "join": None, "strengths": None, "weaknesses": None}
     data_rows = rrows
     for i, r in enumerate(rrows):
         if clean(r[0]) in ("이름", "선수", "성명"):
@@ -117,6 +135,7 @@ if os.path.isfile(ROSTER_PATH):
                 "number": col_index(r, "등번호", "번호"),
                 "position": col_index(r, "포지션", "position"),
                 "shoe": col_index(r, "신발", "shoe"),
+                "join": col_index(r, "가입일", "가입", "join"),
                 "strengths": col_index(r, "장점", "강점", "strengths"),
                 "weaknesses": col_index(r, "단점", "약점", "weaknesses"),
             }
@@ -148,6 +167,10 @@ if os.path.isfile(ROSTER_PATH):
         sm = re.search(r"(\d{3})", cell("shoe"))
         if sm:
             info["shoe"] = int(sm.group(1))
+        # 정회원 가입일(선택, YYYY-MM-DD) — 적혀 있을 때만 필드를 넣습니다.
+        jd = parse_joindate(cell("join"))
+        if jd:
+            info["join"] = jd
         # 장점·단점은 선택 항목: 값이 있을 때만 필드를 넣습니다.
         for key in ("strengths", "weaknesses"):
             v = cell(key)
