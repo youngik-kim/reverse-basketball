@@ -10034,10 +10034,17 @@ function mpPNGRun() {
         setTimeout(() => { if (!S.done) next(); }, 900);
       }
     });
-    window.addEventListener('resize', function onRz() {
-      if (S.done) { window.removeEventListener('resize', onRz); return; }
+    function onRz() {
+      if (S.done || !document.body.contains(cv)) { window.removeEventListener('resize', onRz); return; }
       draw(S.ans);
-    });
+    }
+    window.addEventListener('resize', onRz);
+    /* 게임을 닫거나 다른 화면으로 갈 때 리스너·프레임 정리 */
+    S.stop = function () {
+      S.done = true;
+      try { cancelAnimationFrame(S.raf); } catch (e) { }
+      window.removeEventListener('resize', onRz);
+    };
     S.t0 = performance.now();
     next();
     S.raf = requestAnimationFrame(tick);
