@@ -2299,7 +2299,7 @@ body.tb-open{overflow:hidden}
           <p class="period" id="periodLine"></p>
           <button class="logbtn" id="logBtn" type="button" aria-haspopup="dialog" aria-controls="logModal" title="주요 변경점 보기">📋 주요 변경점</button>
           <button class="logbtn bgmbtn" id="bgmBtn" type="button" aria-pressed="false" title="크리스마스 캐롤 오르골 배경음악 (기본 꺼짐 · 이 기기에 기억)"><span id="bgmIco">🔇</span> BGM</button>
-          <select class="bgmsel" id="bgmSel" aria-label="오르골 곡 선택" title="오르골 곡 · 재생 방식 (순차·랜덤 포함 5곱)">
+          <select class="bgmsel" id="bgmSel" aria-label="오르골 곡 선택" title="오르골 곡 · 재생 방식 (순차·랜덤 포함 5곡)">
             <option value="seq">🎵 순차 재생</option>
             <option value="rand">🎲 랜덤 재생</option>
             <option value="silent">Silent Night</option>
@@ -4144,13 +4144,13 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
    kind: '기능' | '기록' | '오픈' — 매주 경기 결과·누적 승률 반영은 '기록'으로 남깁니다.
    선수 개인정보(키·넘버·포지션·장단점) 수정 내역은 이 목록에 넣지 않습니다. */
 const UPDATES = [
-  { date: '2026-12-02', kind: '기능', title: '인원 드래그 스텝백과 100% 동일 · 비농구 게임 3종 · 가입일 · 오르골 5곱 · 주간 카드 정리', items: [
-      '🏀 경기 진행 인원 드래그를 스텝백과 같은 코드로 다시 이식 — 집어 올린 자리는 점선 빈칸, 손가락을 따라오는 플로팅 카드, 놓을 칸 강조 테두리, 150ms 착지. 2파전 경기 줄·3파전 매치업 머리도 같은 방식으로 끌어 순서를 바꿥니다(데스크톱·터치 공통)',
+  { date: '2026-12-02', kind: '기능', title: '인원 드래그 스텝백과 100% 동일 · 비농구 게임 3종 · 가입일 · 오르골 5곡 · 주간 카드 정리', items: [
+      '🏀 경기 진행 인원 드래그를 스텝백과 같은 코드로 다시 이식 — 집어 올린 자리는 점선 빈칸, 손가락을 따라오는 플로팅 카드, 놓을 칸 강조 테두리, 150ms 착지. 2파전 경기 줄·3파전 매치업 머리도 같은 방식으로 끌어 순서를 바꿉니다(데스크톱·터치 공통)',
       '🌀 매직아이 퀴즈 — Canvas 동적 스테레오그램으로 숨긴 숫자·단어를 45초 타임어택으로 맞힙니다',
       '🏁 다중접속 레이싱 — 방 코드로 같은 기기의 탭·창끼리 경량 동기화 대결, 2~4인 한 화면 대결, 혼자 타임어택. 참가자에게 칩을 걸어 내기 가능',
       '💣 폭탄 돌리기 — 회식·대기시간용. 넘기다가 터지면 탈락, 마지막 한 명이 우승',
-      '📅 개인 상세정보에 <b>정회원 가입일</b>(선택) 추가 — 신발사이즈 → 정회원 가입일 → 장점 → 단점 순서, 카드에 <b>24.03.15 (1년 8개월 경과)</b> 형식과 카톡 복사 문구까지 반영',
-      '🎄 오르골 BGM을 5곱으로 — Silent Night · Jingle Bells · We Wish You a Merry Christmas · Joy to the World · O Christmas Tree(Web Audio·외부 파일 0KB). [🔇 BGM] 옆과 ⚙️ 설정에서 곱 고르기·순차·랜덤 (기본 꺼짐)',
+      '📅 개인 상세정보에 <b>정회원 가입일</b>(선택) 추가 — 신발사이즈 → 정회원 가입일 → 장점 → 단점 순서, 카드에 <b>24.03.15 (2년 8개월 경과)</b> 형식과 카톡 복사 문구까지 반영',
+      '🎄 오르골 BGM을 5곡으로 — Silent Night · Jingle Bells · We Wish You a Merry Christmas · Joy to the World · O Christmas Tree(Web Audio·외부 파일 0KB). [🔇 BGM] 옆과 ⚙️ 설정에서 곡 고르기·순차·랜덤 (기본 꺼짐)',
       '📅 주간 결과 전체 카드 헤드라인 정리 — 메타 정보와 🔮 매치 프리뷰·▶ 영상 버튼이 겹치거나 두 줄로 꺾이지 않게 했습니다(모든 버튼 white-space:nowrap·360px 대응)',
       '🏀 상단 기간 줄에서 `· 3파전` 문구를 뺐습니다 — `2026.10.03 – 11.28 · 9주`'
     ] },
@@ -8644,10 +8644,10 @@ function mpPNGRun() {
   }
   function snowSync() { if (snowOn) snowStart(); else snowStop(); }
 
-  /* ---------- BGM (오르골) — 크리스마스 캐롤 5곱 ----------
+  /* ---------- BGM (오르골) — 크리스마스 캐롤 5곡 ----------
      · 외부 음원·파일 0KB. Web Audio 의 사인파 4개(배음 1·2·3·5)를 짧게 울려 오르골 소리를 냅니다(저작권 프리).
-     · 곱 구성: 🎵 순차(5곱을 이어서) · 🎲 랜덤 · 한 곱 고정. 고른 값은 이 기기에 저장됩니다(기본 순차).
-     · 한 곱이 끝나면 다음 곱을 예약하므로 끄기 전까지 계속 흐릅니다. */
+     · 곡 구성: 🎵 순차(5곡을 이어서) · 🎲 랜덤 · 한 곡 고정. 고른 값은 이 기기에 저장됩니다(기본 순차).
+     · 한 곡이 끝나면 다음 곡을 예약하므로 끄기 전까지 계속 흐릅니다. */
   const F = { 'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.0, 'A4': 440.0, 'B4': 493.88,
               'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99, 'A5': 880.0, 'B5': 987.77, 'C6': 1046.5 };
   /* '音:박' 목록을 [음, 박] 배열로 읽습니다. 박을 생략하면 1박. */
@@ -8735,7 +8735,7 @@ function mpPNGRun() {
       if (F[n[0]]) bell(F[n[0]], t, d);
       t += d;
     }
-    /* 한 곱이 끝나면 다음 곱을 예약 — 순차·랜덤·고정 */
+    /* 한 곡이 끝나면 다음 곡을 예약 — 순차·랜덤·고정 */
     loopT = setTimeout(function () {
       if (!playing) return;
       songNext();
@@ -8782,10 +8782,10 @@ function mpPNGRun() {
       el.setAttribute('aria-pressed', snowOn ? 'true' : 'false');
       el.textContent = snowOn ? '❄️ 눈 효과 ON' : '❄️ 눈 효과 OFF';
     });
-    /* 곱 선택 상자(히어로·⚙️ 설정) — 두 곳이 같은 값을 보여 줌 */
+    /* 곡 선택 상자(히어로·⚙️ 설정) — 두 곳이 같은 값을 보여 줌 */
     $$('#bgmSel,[data-bgmsong]').forEach(function (el) { if (el.value !== songMode) el.value = songMode; });
   }
-  /* 곱/재생 방식 바뀜 — 순차·랜덤은 지금 곱부터 다시 시작, 한 곱 고정은 그 곱부터 */
+  /* 곡/재생 방식 바뀜 — 순차·랜덤은 지금 곡부터 다시 시작, 한 곡 고정은 그 곡부터 */
   function setSong(v) {
     const ok = v === 'seq' || v === 'rand' || SONGS.some(function (s) { return s.id === v; });
     if (!ok) return;
@@ -8839,7 +8839,7 @@ function mpPNGRun() {
 
   const bgmBtn = $('#bgmBtn');
   if (bgmBtn) bgmBtn.addEventListener('click', function () { setBgm(!bgmOn); });
-  /* 오르골 곱 선택 — 히어로 셀렉트와 ⚙️ 설정 셀렉트 모두 여기서 받습니다 */
+  /* 오르골 곡 선택 — 히어로 셀렉트와 ⚙️ 설정 셀렉트 모두 여기서 받습니다 */
   document.addEventListener('change', function (e) {
     const s = e.target.closest('[data-bgmsong],#bgmSel');
     if (s) setSong(s.value);
