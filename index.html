@@ -1035,7 +1035,9 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .tpos{font-size:10px;color:var(--tx3);font-weight:800;margin-top:4px;line-height:1.5}
 .tnames{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .tpn{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;
-  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx);white-space:nowrap}
+  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx);white-space:nowrap;
+  /* 2026-12-04 — 모바일에서 칩을 누르거나 끌 때 텍스트 선택(복사·웹 검색)이 뜨지 않게 */
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tpn b{font-size:10px;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}
 .tpn i{font-style:normal;font-size:8.5px;font-weight:900;color:var(--amber)}
 .tprod{font-size:10px;color:var(--tx2);font-weight:800;margin-top:6px;line-height:1.5;font-variant-numeric:tabular-nums}
@@ -2088,6 +2090,8 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #mpToastEl{position:fixed;left:50%;bottom:22px;z-index:400;transform:translateX(-50%);max-width:88vw;
   background:rgba(8,12,18,.94);border:1px solid rgba(74,210,255,.45);color:#dff5ff;border-radius:11px;
   padding:9px 14px;font-size:12px;font-weight:800;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+/* 2026-12-04 — 작전판 하단 탭 바 위로 올라오게(탭을 가리지 않도록) */
+body.tb-open #mpToastEl{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 #mpToastEl[hidden]{display:none}
 /* 📱 세로 모드 안내 토스트 — 3.5초 뒤 자동 사라짐 · 가로로 돌리면 즉시 숨김 · 화면 높이를 차지하지 않음 */
 #mpRotToastEl{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));z-index:401;transform:translateX(-50%);
@@ -2099,10 +2103,14 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 
 /* ---------- 🏀 작전판 (전술 보드 · 화면 전체 창) ---------- */
 #tbScreen{position:fixed;inset:0;z-index:305;display:none;flex-direction:column;overflow:hidden;
-  height:100vh;height:100dvh;background:#060a11;color:#eef4ff;font-family:inherit;touch-action:none;overscroll-behavior:none}
+  height:100vh;height:100dvh;background:#060a11;color:#eef4ff;font-family:inherit;
+  /* 2026-12-04 — 탭 내용(규칙·전술 목록)은 손가락으로 스크롤할 수 있어야 해서 세로 팬만 허용하고,
+     코트·선수 말·캔버스는 각자 touch-action:none 으로 드로잉을 그대로 지킵니다. */
+  touch-action:pan-y;overscroll-behavior:none}
 #tbScreen.open{display:flex}
 body.tb-open{overflow:hidden}
-.tbbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px;
+/* 2026-12-04 — 상단 도구 줄·하단 범례/탭 바를 화면 가장자리에서 띄웁니다(세이프에어리어 포함) */
+.tbbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:calc(9px + env(safe-area-inset-top,0px)) 12px 9px;
   border-bottom:1px solid rgba(255,255,255,.12);background:rgba(9,14,22,.92)}
 .tbttl{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbttl b{font-weight:900}
@@ -2112,7 +2120,7 @@ body.tb-open{overflow:hidden}
 .tbbtn:active{transform:translateY(1px)}
 .tbx{flex:0 0 auto;width:27px;height:27px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;
   color:#c8d4e6;font-size:12px;line-height:1;padding:0;cursor:pointer;font-family:inherit}
-.tbtools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px 7px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tbtools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
 .tbgrp{display:flex;align-items:center;gap:3px;min-width:0}
 .tbgl{font-size:9px;font-weight:900;letter-spacing:.04em;opacity:.5;margin-right:1px}
 .tbseg{display:flex;gap:2px;padding:2px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
@@ -2141,16 +2149,59 @@ body.tb-open{overflow:hidden}
 .tbtok.t블랙{background:#2b3444;color:#eef4ff;box-shadow:0 0 0 2px #eef4ff,0 3px 10px rgba(0,0,0,.5)}
 .tbtok.t화이트{background:#eef2f8;color:#10151f;box-shadow:0 0 0 2px rgba(8,13,20,.92),0 3px 10px rgba(0,0,0,.5)}
 .tbtok.ball{background:transparent;box-shadow:none;font-size:calc(var(--tb-tok,38px)*1.02);filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
-.tbfoot{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 9px 8px;
+.tbfoot{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 12px 10px;
   border-top:1px solid rgba(255,255,255,.08);font-size:9.5px;font-weight:800;color:#8fa0b8}
 .tbfoot i{font-style:normal;display:inline-flex;align-items:center;gap:3px}
+/* 2026-12-04 — 2파전일 때 숨긴 팀 범례가 display 규칙에 밀려 보이지 않도록 */
+#tbFootTeams i[hidden]{display:none}
 .tbfoot .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .tbfoot .hint{margin-left:auto;font-size:9px;opacity:.75;text-align:right;word-break:keep-all}
 .tbfoot .dot.t형광{background:#c8ff3d;box-shadow:0 0 0 1px rgba(8,13,20,.6)}
 .tbfoot .dot.t화이트{background:#eef2f8;box-shadow:0 0 0 1px rgba(8,13,20,.6)}
 .tbfoot .dot.t블랙{background:#2b3444;box-shadow:0 0 0 1px rgba(238,244,255,.85)}
+/* ---------- 🏀 작전판 4탭 (2026-12-04 · 스텝백 5탭 중 전술·규칙·수비·공격만 이식) ---------- */
+.tbpane{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.tbpane[hidden]{display:none}
+.tbtabs{order:99;margin-top:auto;flex:0 0 auto;display:flex;gap:5px;
+  padding:9px 10px calc(11px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid rgba(255,255,255,.1);background:rgba(9,14,24,.94);backdrop-filter:blur(8px)}
+.tbtabs button{flex:1 1 0;min-width:0;height:54px;padding:4px 2px;border-radius:13px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  color:#a7b5c7;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;
+  line-height:1.1;letter-spacing:-.03em;touch-action:manipulation}
+.tbtabs button .tbti{font-size:18px;line-height:1}
+.tbtabs button .tbtx{font-size:11px;font-weight:900;letter-spacing:-.04em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tbtabs button[aria-pressed="true"]{background:rgba(199,164,255,.2);border-color:rgba(199,164,255,.7);color:#eadcff}
+.tbtabs button:active{transform:translateY(1px)}
+@media (min-width:601px){
+  /* 넓은 화면에서 탭 4칸이 화면 폭을 다 나눠 갖지 않도록 가운데 정렬 + 최대 폭 */
+  #tbTabs{justify-content:center}
+  #tbTabs button{flex:0 1 200px}
+}
+.tbscroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:9px 12px 14px;touch-action:pan-y}
+.tbqbox{display:flex;gap:5px;align-items:center;margin:0 0 8px}
+.tbqbox input{flex:1 1 auto;min-width:0;height:34px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  color:var(--tx);font-family:inherit;font-size:12px;padding:0 10px;outline:none}
+.tbqbox input:focus{border-color:rgba(199,164,255,.6)}
+.tbfilters{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 9px}
+.tbfilters button{height:27px;padding:0 9px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+  color:var(--tx2);font-family:inherit;font-size:10px;font-weight:900;cursor:pointer}
+.tbfilters button[aria-pressed="true"]{background:rgba(91,156,255,.2);border-color:rgba(91,156,255,.6);color:#cfe1ff}
+.tbrule{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;margin:0 0 6px;background:rgba(255,255,255,.035)}
+.tbrule b{display:block;font-size:11.5px;font-weight:900;color:var(--tx)}
+.tbrule em{font-style:normal;font-size:9px;font-weight:900;color:var(--amber);margin-left:4px}
+.tbrule p{margin:3px 0 0;font-size:10.5px;line-height:1.55;color:var(--tx2);font-weight:700;word-break:keep-all}
+.tbset{border:1px solid var(--line2);border-left-width:3px;border-radius:11px;padding:8px 10px;margin:0 0 7px;background:rgba(255,255,255,.035)}
+.tbset .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tbset .h b{font-size:11.5px;font-weight:900}
+.tbset .h em{font-style:normal;font-size:9px;font-weight:900;color:var(--gold)}
+.tbset p{margin:4px 0 0;font-size:10.5px;color:var(--tx2);font-weight:700;line-height:1.55;word-break:keep-all}
+.tbset .go{margin-top:6px;height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(91,156,255,.55);
+  background:rgba(91,156,255,.16);color:#cfe1ff;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer}
 @media (max-width:430px){
-  .tbtools{gap:4px;padding:5px 7px 6px}
+  .tbtools{gap:5px;padding:9px 10px 10px}
+  .tbfoot{gap:5px;padding:10px 10px 9px}
   .tbseg button{height:24px;padding:0 6px;font-size:10px}
   .tbgl{display:none}
 }
@@ -2522,10 +2573,14 @@ body.tb-open{overflow:hidden}
 .gdph button{height:22px;padding:0 7px;border-radius:7px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
   color:var(--tx2);font-size:9.5px;font-weight:900;font-family:inherit;cursor:pointer}
 .gdchips{display:flex;flex-wrap:wrap;gap:4px;max-height:108px;overflow:auto}
-.gdchip{height:26px;padding:0 8px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
-  color:var(--tx2);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
-.gdchip.on{background:rgba(255,157,226,.18);border-color:rgba(255,157,226,.55);color:#ffd6f3}
-.gdchip.gdex{border-style:dashed}
+/* 2026-12-04 — 선택/해제 대비 강화: 선택=포인트 컬러 채움 + ✓, 해제=흐린 무채색 테두리 */
+.gdchip{height:26px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:transparent;
+  color:var(--tx3);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;opacity:.72;
+  transition:background .14s,border-color .14s,color .14s,box-shadow .14s,opacity .14s}
+.gdchip.on{background:linear-gradient(160deg,#ff9de2,#c7a4ff);border-color:#ffe3f7;color:#2a0f22;opacity:1;
+  font-weight:900;box-shadow:0 0 0 1px rgba(255,157,226,.55),0 2px 8px -3px rgba(255,157,226,.75)}
+.gdchip.on::before{content:'✓';margin-right:3px;font-size:9.5px;font-weight:900;opacity:.85}
+.gdchip.gdex{border-style:dashed;border-color:rgba(255,227,247,.9)}
 .gdadd{display:flex;gap:5px;margin-top:6px}
 .gdadd input{flex:1 1 auto;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line2);
   background:rgba(255,255,255,.05);color:var(--tx);font-family:inherit;font-size:11.5px;padding:0 8px}
@@ -3032,15 +3087,16 @@ body.tb-open{overflow:hidden}
 <!-- 🏀 작전판 — 스텝백과 같은 형태(반코트/올코트 · 팀 색 선수 말 · 바로 그리기 · 부분 지우개) -->
 <div id="tbScreen" hidden aria-label="작전판">
   <div class="tbbar">
-    <div class="tbttl">🏀 <b>작전판</b><span id="tbSub">3파전 · 반코트</span></div>
+    <div class="tbttl">🏀 <b>작전판</b><span id="tbSub">2파전 · 반코트</span></div>
     <button type="button" class="tbbtn" id="tbFull" title="전체화면" aria-label="전체화면">⛶</button>
     <button type="button" class="tbx" id="tbClose" aria-label="작전판 닫기">✕</button>
   </div>
+  <div class="tbpane" data-tbpane="board">
   <div class="tbtools">
     <div class="tbgrp"><span class="tbgl">팀</span>
       <div class="tbseg" id="tbMode" role="group" aria-label="경기 방식">
-        <button type="button" data-tbmode="3" aria-pressed="true">3파전</button>
-        <button type="button" data-tbmode="2" aria-pressed="false">2파전</button>
+        <button type="button" data-tbmode="3" aria-pressed="false">3파전</button>
+        <button type="button" data-tbmode="2" aria-pressed="true">2파전</button>
       </div></div>
     <div class="tbgrp"><span class="tbgl">코트</span>
       <div class="tbseg" id="tbCourtSel" role="group" aria-label="코트 종류">
@@ -3071,6 +3127,22 @@ body.tb-open{overflow:hidden}
     <i data-tbteam="형광"><span class="dot t형광"></span>형광 5명</i>
     <i>🏀 공</i>
     <span class="hint">선수 말·공은 그냥 끌어 옮기고, <b>빈 코트를 그으면 바로 선</b>이 그려집니다</span>
+  </div>
+  </div>
+  <!-- 2026-12-04 — 스텝백 작전판의 전술·규칙·수비·공격 4탭 이식(원정·대회 탭은 스텝백 전용) -->
+  <div class="tbpane" data-tbpane="rules" hidden><div class="tbscroll">
+    <div class="tbqbox"><input id="tbRuleQ" type="search" placeholder="판정·규칙 빠른 찾기 (예: 24초, 3초, 파울)" autocomplete="off" aria-label="농구 규칙 검색"></div>
+    <div class="tbfilters" id="tbRuleF" role="group" aria-label="규칙 분류"></div>
+    <div id="tbRuleList"></div>
+    <p class="qbnote" style="font-size:9.5px;color:var(--tx3);font-weight:700;line-height:1.5;margin:6px 0 0">FIBA 정식 규칙과 생활체육(3대3·동호인) 관행을 함께 정리했습니다. 대회는 대회 요강이 우선합니다.</p>
+  </div></div>
+  <div class="tbpane" data-tbpane="def" hidden><div class="tbscroll" id="tbDefList"></div></div>
+  <div class="tbpane" data-tbpane="off" hidden><div class="tbscroll" id="tbOffList"></div></div>
+  <div class="tbtabs" id="tbTabs" role="tablist" aria-label="작전판 탭">
+    <button type="button" role="tab" data-tbtab="board" aria-pressed="true" title="전술 보드" aria-label="전술 보드"><span class="tbti" aria-hidden="true">🎯</span><span class="tbtx">전술</span></button>
+    <button type="button" role="tab" data-tbtab="rules" aria-pressed="false" title="농구 규칙" aria-label="농구 규칙"><span class="tbti" aria-hidden="true">📖</span><span class="tbtx">규칙</span></button>
+    <button type="button" role="tab" data-tbtab="def" aria-pressed="false" title="수비 전술" aria-label="수비 전술"><span class="tbti" aria-hidden="true">🛡️</span><span class="tbtx">수비</span></button>
+    <button type="button" role="tab" data-tbtab="off" aria-pressed="false" title="공격 전술" aria-label="공격 전술"><span class="tbti" aria-hidden="true">⚔️</span><span class="tbtx">공격</span></button>
   </div>
 </div>
 
@@ -3506,7 +3578,9 @@ function paintAttendance() {
     + '<div class="attlegend"><span><i class="attc in">출</i>출석</span><span><i class="attc out">불</i>불참</span>'
     + '<span><i class="attc inj">부</i>부상</span><span><i class="attc none">-</i>최초 가입일 이전</span></div>';
   if (ATT_VIEW === 'base') {
-    const wl = weeks.filter(function (w) { return attBucketKey(w.date) === ATT_BUCKET; });
+    /* 2026-12-04 — 기본 표의 날짜 열을 왼쪽부터 과거 → 최신(11/07 · 11/14 · 11/21 · 11/28) 순으로 보여 줍니다.
+       (DATA.weeks 는 최신주가 앞이라 구간 안에서 뒤집습니다. 합계 계산은 순서와 무관합니다.) */
+    const wl = weeks.filter(function (w) { return attBucketKey(w.date) === ATT_BUCKET; }).slice().reverse();
     h += '<div class="attbar"><select class="attsel" id="attBucket" aria-label="2개월 구간 선택">'
       + keys.slice().reverse().map(function (k) {
         return '<option value="' + k + '"' + (k === ATT_BUCKET ? ' selected' : '') + '>' + attBucketLabel(k) + ' ▼</option>';
@@ -3779,7 +3853,7 @@ function memberRow(p, q, rank) {
   if (p.lead) meta.push(`<span class="cap">팀장 ${p.lead.w}승 ${p.lead.l}패 ${pct(p.lead.rate)}%</span>`);
   return `<button class="rrow ${rank <= 3 ? 'p' + rank : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 개인 전적 보기">
     <span class="rk">${rank}</span>
-    <span class="nm"><span class="nn">${p.captain ? '<span aria-label="팀장">👑</span>' : ''}${hl(p.name, q)}${p.perfect ? '<span aria-label="개근">🔥</span>' : ''}</span>
+    <span class="nm"><span class="nn">${hl(p.name, q)}${p.perfect ? '<span aria-label="개근">🔥</span>' : ''}</span>
       ${meta.length ? `<span class="meta">${meta.join('')}</span>` : ''}</span>
     <span class="wk">${p.weeks}주</span>
     <span class="rec">${p.w}승 ${p.l}패</span>
@@ -3809,7 +3883,7 @@ function renderRank() {
   $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 경기 수 <b>${DATA.criteria.minRate}% 이상</b> 참여자만 정규 순위에 들어갑니다.
       (지금은 <b>${ST.n ? `${ST.n}주 중 ${ST.minWeeks}주 이상` : '기록 없음'}</b>)
       <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 동률 시 다승</span><span class="pill">③ 팀장 승률</span><span class="pill">④ 가나다 순</span></div></div>
-      <div class="legend"><span>👑 팀장 출전 이력</span><span>🔥 전 경기 개근</span><span>이름을 누르면 개인 전적 카드</span></div>`;
+      <div class="legend"><span>팀장 전적은 이름 아래</span><span>🔥 전 경기 개근</span><span>이름을 누르면 개인 전적 카드</span></div>`;
   $('#outRight').textContent = `${ST.minWeeks}주 미만`;
   $('#absentLine').innerHTML = DATA.absent.length ? `미출전 정회원 ${DATA.absent.length}명 · ${DATA.absent.map(esc).join(', ')}` : '';
   // 검색 필터
@@ -3823,7 +3897,7 @@ function renderRank() {
     const soon = p.need === 1;
     return `<button class="otile" data-person="${esc(p.name)}">
       <span class="rk">${ST.outsiders.indexOf(p) + 1}</span>
-      <span><span class="nn">${p.captain ? '👑' : ''}${hl(p.name, Q)}</span>
+      <span><span class="nn">${hl(p.name, Q)}</span>
         <span class="meta">${p.weeks}주 · ${p.w}승 ${p.l}패 · ${pct(p.rate)}%</span>
         <span class="prog"><i style="width:${prog}%"></i></span></span>
       <span class="cond ${soon ? 'soon' : ''}">${p.note}</span></button>`;
@@ -3835,7 +3909,7 @@ function renderRank() {
   $('#leadCards').innerHTML = leads.length ? '<div class="lhead"><span>#</span><span>선수</span><span>팀장</span><span>전적</span><span>승률</span></div>'
     + leads.map((p, i) => `<button class="leadrow ${i === 0 ? 'best' : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 팀장 전적 ${p.lead.w}승 ${p.lead.l}패 ${pct(p.lead.rate)}% — 개인 카드 열기">
       <span class="rk">${i + 1}</span>
-      <span class="nn"><span class="crown">👑</span>${hl(p.name, Q)}</span>
+      <span class="nn">${hl(p.name, Q)}</span>
       <span class="lw">${p.lead.weeks}주</span>
       <span class="rec">${p.lead.w}승 ${p.lead.l}패</span>
       <span class="rt ${rateClass(p.lead.rate)}">${pct(p.lead.rate)}%</span>
@@ -5150,6 +5224,15 @@ const UPDATES = [
       '🏀 팀 로고를 누르면 구장 길찾기(네이버지도 · 카카오맵 · 티맵) — 상단 구장 배지는 정리했습니다',
       '📊 승률·순위 외·쿼터별 득실차 게이지 바를 2px 저채도로 차분하게 낮추고, 최종 승률·순위 외 표의 세로 간격을 줄여 한 화면에 더 많이 들어옵니다',
       '▶ [주간 결과 전체]의 영상 버튼 문구를 [▶ 경기 영상 보기]로 통일했습니다'
+    ] },
+  { date: '2026-12-04', kind: '기능', title: '출석부 날짜순 · 작전판 4탭/2파전 · 제비뽑기 칩 · 팀구성 터치', items: [
+      '🗓 [출석부] 기본 표의 날짜 열을 왼쪽부터 <b>과거 → 최신</b>(11/07 · 11/14 · 11/21 · 11/28) 순으로 바꿨습니다',
+      '🏀 작전판 하단 <b>4탭</b>(🎯 전술 · 📖 규칙 · 🛡️ 수비 · ⚔️ 공격) — 스텝백 작전판과 같은 내용·기능으로, 전술마다 <b>[📍 보드에 배치]</b>를 누르면 코트에 바로 그려집니다(원정·대회 탭은 스텝백 전용)',
+      '🏀 작전판 기본 팀 모드를 <b>2파전</b>으로 — 처음 열 때(저장된 배치 없음)와 <b>[↺ 전체 초기화]</b> 때 2파전부터 보입니다',
+      '🏀 작전판 상단 도구 줄·하단 범례/탭 바를 화면 가장자리에서 띄우고(세이프에어리어 포함) 터치하기 편하게 여백을 늘렸습니다',
+      '🎲 제비뽑기 참가자 칩 — <b>선택된 칩은 포인트 컬러 채움 + ✓</b>, 해제된 칩은 흐린 무채색 테두리로 한눈에 구분됩니다',
+      '⚖️ 팀구성 결과에서 선수 칩을 길게 누르면 <b>텍스트 선택·복사 메뉴</b>가 뜨던 문제를 고쳤습니다(끌어 이동·맞교환은 그대로)',
+      '👑 [최종 승률]·[팀장 전적] 표에서 선수 이름 왼쪽 <b>왕관 아이콘을 삭제</b>해 이름 열을 깔끔하게 정리했습니다(팀장 여부는 이름 아래 팀장 전적·개인 카드로 확인)'
     ] },
   { date: '2026-12-03', kind: '기능', title: '순위 외 컴팩트 · 쿼터별 득실차 카테고리 · 이달의 선수(POTM) 2K 카드', items: [
       '📉 [순위 외] 표를 바로 위 [최종 승률]과 같은 밀도로 — 행 상하 여백·줄 간격·게이지 바 여백을 줄여 한 화면에 더 많이 들어옵니다',
@@ -6765,6 +6848,8 @@ function togglePick(name) {
     if (e.button != null && e.button > 0) return;
     var chip = e.target.closest('#tResult .tpn');
     if (!chip) return;
+    /* 2026-12-04 — 모바일에서 칩을 누를 때 텍스트 선택·길게 눌러 복사 메뉴가 뜨지 않게 기본 동작을 막습니다 */
+    if (e.cancelable) e.preventDefault();
     TD = { el: chip, name: chip.getAttribute('data-tpn'), x: e.clientX, y: e.clientY,
       moved: false, ghost: null, target: null };
     try { chip.setPointerCapture(e.pointerId); } catch (err) { }
@@ -6833,6 +6918,10 @@ function togglePick(name) {
   var tr = $('#tResult');
   if (tr) {
     tr.addEventListener('pointerdown', tDragDown);
+    /* 2026-12-04 — 안드로이드 크롬 길게 누르기 메뉴(복사 · 모두 선택 · 웹 검색) 차단 */
+    tr.addEventListener('contextmenu', function (e) {
+      if (e.target.closest('#tResult .tpn')) e.preventDefault();
+    });
     document.addEventListener('pointermove', tDragMove, { passive: true });
     document.addEventListener('pointerup', tDragUp);
     document.addEventListener('pointercancel', function () {
@@ -8935,7 +9024,9 @@ const TB_PRESET = {
     'ball': [.36, .50]
   }
 };
-const TB = { open: false, mode: 3, court: 'half', tool: 'pen', pos: {}, strokes: [], drag: null, draw: null };
+const TB = { open: false, mode: 2, court: 'half', tool: 'pen', pos: {}, strokes: [], drag: null, draw: null, tab: 'board' };
+/* 2026-12-04 — 처음 열 때(저장된 세션 없음)·전체 초기화 시 기본 팀 배치는 `2파전` 입니다. */
+const TB_MODE_DEFAULT = 2;
 /* 배치·전술 선 기억 — 기기(localStorage)에 저장해 다시 열 때 이어집니다(리버스만 적용). */
 const TB_KEY = 'reverse-tacboard-v2';
 function tbSave() {
@@ -9158,6 +9249,7 @@ function tbClearLines() {
 function tbResetAll() {
   TB.strokes = [];
   TB.tool = 'pen';
+  TB.mode = TB_MODE_DEFAULT;   /* 2026-12-04 — 전체 초기화 후에는 2파전부터 다시 보여 줍니다 */
   tbResetToks();
   tbPlace();
   tbRedraw();
@@ -9200,6 +9292,17 @@ function tbBind() {
   if (!el || el.getAttribute('data-bound') === '1') return;
   el.setAttribute('data-bound', '1');
   el.addEventListener('click', function (e) {
+    const tbt = e.target.closest('[data-tbtab]');
+    if (tbt) { tbTab(tbt.getAttribute('data-tbtab')); return; }
+    const tbrc = e.target.closest('[data-tbrc]');
+    if (tbrc) { TB_RC = tbrc.getAttribute('data-tbrc'); tbRuleHtml(); return; }
+    const tbpl = e.target.closest('[data-tbplace]');
+    if (tbpl) {
+      const v = tbpl.getAttribute('data-tbplace').split(':');
+      const def = (v[0] === 'def' ? TB_DEF : TB_OFF).filter(function (x) { return x.id === v[1]; })[0];
+      if (def) tbApplySet(def);
+      return;
+    }
     if (e.target.closest('#tbClose')) { tbClose(); return; }
     if (e.target.closest('#tbFull')) { mpFsRequest($('#tbScreen')); return; }
     if (e.target.closest('#tbUndo')) { tbUndo(); return; }
@@ -9225,6 +9328,9 @@ function tbBind() {
       tbSync();
       return;
     }
+  });
+  el.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'tbRuleQ') tbRuleHtml();
   });
   /* 선수 말·공 드래그 */
   $('#tbToks').addEventListener('pointerdown', function (e) {
@@ -9288,7 +9394,147 @@ tbBind();
   if (b) b.addEventListener('click', tbOpen);
 })();
 /* 검증용 읽기 전용 접근자 */
-window.__TB = function () { return { open: TB.open, mode: TB.mode, court: TB.court, tool: TB.tool, strokes: TB.strokes.length, toks: Object.keys(TB.pos).length }; };
+window.__TB = function () { return { open: TB.open, mode: TB.mode, court: TB.court, tool: TB.tool, strokes: TB.strokes.length, toks: Object.keys(TB.pos).length, tab: TB.tab }; };
+
+/* ==================== 🏀 작전판 4탭 (2026-12-04 · 스텝백 5탭 동기화) ====================
+   [🎯 전술 보드] 기존 보드 · [📖 농구 규칙] 빠른 찾기 · [🛡️ 수비 전술] · [⚔️ 공격 전술]
+   · 스텝백 `stepback-basketball-site/src/template.html` 의 같은 4탭 내용·기능을 그대로 옮겼습니다(원정·대회 탭은 스텝백 전용).
+   · 앞으로 이 4탭 내용·UI·기능을 고칠 때는 스텝백·리버스 양쪽에 동일하게 반영합니다. */
+const TB_RULES = [
+  { c: '공격', t: '24초', d: '공격팀은 24초 안에 슛을 던져 림을 맞혀야 합니다. 림을 맞히면 리바운드 후 다시 24초(공격 리바운드) 또는 14초.' },
+  { c: '공격', t: '14초 리셋', d: '수비 리바운드·스틸·파울·바이올레이션으로 공격권이 바뀌면 14초부터 시작합니다. 백코트에서 파울로 중단되면 남은 시간이 14초보다 적을 때만 14초.' },
+  { c: '공격', t: '8초 룰', d: '백코트에서 볼을 잡으면 8초 안에 프런트코트로 넘겨야 합니다(넘긴 뒤 백코트로 돌아가면 백코트 바이올레이션).' },
+  { c: '공격', t: '3초 룰', d: '공격 선수는 상대 페인트존(키 영역)에 3초를 넘겨 머물 수 없습니다. 슛 동작·리바운드 상황은 예외.' },
+  { c: '공격', t: '5초 룰', d: '인바운드·자유투는 5초 안에 해야 하고, 볼을 잡은 선수가 밀착 수비에 5초간 막혀 있으면(생활체육 일부 리그) 상대 볼.' },
+  { c: '바이올레이션', t: '트래블링', d: '볼을 잡은 채 2스텝을 넘겨 걷거나, 드리블 없이 발을 옮기면 바이올레이션. 리듬 스텝·스텝백의 0→1→2 스텝 구분이 핵심.' },
+  { c: '바이올레이션', t: '더블 드리블', d: '드리블을 멈춘 뒤 다시 드리블하면 더블 드리블. 캐링(손바닥으로 볼을 잡아 돌리는 것)도 같은 바이올레이션.' },
+  { c: '바이올레이션', t: '백코트 바이올레이션', d: '프런트코트로 넘어간 볼을 다시 백코트로 보내면 상대 볼. 마지막으로 볼을 터치한 팀 기준.' },
+  { c: '바이올레이션', t: '3점 라인', d: '슛할 때 발이 3점 라인 위나 안쪽이면 2점. 라인은 밟아도 안쪽 판정입니다.' },
+  { c: '파울', t: '개인파울 5개', d: 'FIBA는 개인파울 5개에 퇴장(NBA 6개). 생활체육 리그는 대회 요강에 따라 4~5개로 운용하기도 합니다.' },
+  { c: '파울', t: '팀파울', d: '쿼터당 팀파울 4개까지는 사이드 인바운드, 5번째부터는 상대 자유투 2개(FIBA). 슛 동작 파울은 팀파울과 무관하게 자유투.' },
+  { c: '파울', t: '슛 동작 파울', d: '2점 슛 동작 파울 → 자유투 2개, 3점 슛 동작 파울 → 자유투 3개. 슛이 들어가면 앤드원(자유투 1개).' },
+  { c: '파울', t: '언스포츠맨라이크 파울', d: '속공 상황에서 뒤에서 잡는 파울, 볼과 무관한 과도한 파울은 언스포츠맨라이크. 자유투 + 공격권.' },
+  { c: '파울', t: '테크니컬 파울', d: '항의·욕설·지연 행위 등 스포츠맨십 위반. 상대 자유투 1개 + 공격권(리그별 상이).' },
+  { c: '파울', t: '오펜시브 파울', d: '공격자가 밀기·팔꿈치·이동 스크린으로 파울을 범하면 상대 볼. 득점은 취소됩니다.' },
+  { c: '수비', t: '차지 vs 블로킹', d: '수비가 먼저 자리를 잡고 움직이지 않으면 차지(공격자 파울), 늦게 들어와 부딪히면 블로킹. 발이 서 있고 몸이 정면일 때 차지에 유리.' },
+  { c: '수비', t: '정당한 스크린', d: '스크리너는 발을 어깨 너비로 고정하고 접촉 전에 멈춰야 합니다. 움직이면 이동 스크린(공격자 파울).' },
+  { c: '수비', t: '골텐딩·인터피어런스', d: '림으로 내려가는 볼을 건드리거나, 림·백보드를 흔들면 골텐딩(수비) / 오펜시브 인터피어런스(공격). 득점 인정.' },
+  { c: '경기', t: '점프볼·얼터네이팅', d: '경기 시작만 점프볼, 이후 쿼터 시작·홀드 상황은 번갈아 공격권(얼터네이팅 포제션)을 줍니다.' },
+  { c: '경기', t: '교체', d: '데드볼(득점·파울·바이올레이션·타임아웃) 때만 교체. 자유투 슈터 교체는 마지막 자유투 전에만.' },
+  { c: '경기', t: '타임아웃', d: 'FIBA는 전반 2개·후반 3개(연장 1개). 4쿼터 마지막 2분에는 2개까지. 생활체육은 보통 전·후반 1~2개.' },
+  { c: '3대3', t: '3대3 핵심 차이', d: '12초 공격 · 2점/1점(3점 라인 밖 2점) · 21점 선취 또는 10분 · 파울 6개 퇴장 · 팀파울 6개부터 자유투 2개.' },
+  { c: '3대3', t: '체크 볼', d: '수비 리바운드·스틸·득점 후 볼을 3점 라인 밖으로 빼고 상대에게 넘긴 뒤(체크) 공격을 시작합니다.' },
+  { c: '생활체육', t: '원핸드 체크', d: '동호인 리그에서 흔히 쓰는 수비 방식. 손을 대고 방향만 잡아 주며, 잡아당기거나 밀면 파울입니다.' },
+  { c: '생활체육', t: '덩크·림 매달리기', d: '대회에 따라 덩크 금지·림 매달리기 테크니컬이 있습니다. 경기 전 요강을 확인하세요.' },
+  { c: '생활체육', t: '6·7부 리그 운영', d: '쿼터 6~8분·러닝타임·머시 타임 등 운영 규칙이 다릅니다. 점수 차가 크면 시간이 계속 흐르는 러닝타임이 흔합니다.' }
+];
+const TB_RCATS = ['전체', '공격', '수비', '바이올레이션', '파울', '경기', '3대3', '생활체육'];
+let TB_RC = '전체';
+function tbRuleHtml() {
+  const q = (($('#tbRuleQ') || {}).value || '').trim();
+  const list = TB_RULES.filter(function (r) {
+    if (TB_RC !== '전체' && r.c !== TB_RC) return false;
+    if (!q) return true;
+    return (r.t + ' ' + r.d + ' ' + r.c).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+  });
+  const f = $('#tbRuleF');
+  if (f) f.innerHTML = TB_RCATS.map(function (c) {
+    return '<button type="button" data-tbrc="' + esc(c) + '" aria-pressed="' + (TB_RC === c) + '">' + esc(c) + '</button>';
+  }).join('');
+  const box = $('#tbRuleList');
+  if (box) box.innerHTML = list.length ? list.map(function (r) {
+    return '<div class="tbrule"><b>' + esc(r.t) + '<em>' + esc(r.c) + '</em></b><p>' + esc(r.d) + '</p></div>';
+  }).join('') : '<div class="tbrule"><b>검색 결과가 없습니다</b><p>다른 낱말로 찾아 보세요.</p></div>';
+}
+/* 수비·공격 전술 프리셋 — 반코트(공격 골대 위쪽) 기준 좌표 0~1 */
+const TB_DEF = [
+  { id: 'z23', n: '2-3 존', tag: '기본 존', d: '가드 2명이 엘보 부근에서 볼을 압박하고, 포워드·센터 3명이 골밑을 가로로 막습니다. 외곽 3점이 약하고 골밑이 강합니다.',
+    pos: [[.36, .30], [.64, .30], [.26, .52], [.50, .56], [.74, .52]], ball: [.50, .20],
+    lines: [[[.36, .30], [.30, .44]], [[.64, .30], [.70, .44]], [[.26, .52], [.50, .56], [.74, .52]]] },
+  { id: 'z32', n: '3-2 존', tag: '외곽 압박', d: '가드·윙 3명이 3점 라인을 넓게 막고, 빅맨 2명이 골밑을 지킵니다. 외곽슛이 좋은 상대에게, 대신 하이포스트가 비기 쉽습니다.',
+    pos: [[.28, .28], [.50, .24], [.72, .28], [.38, .56], [.62, .56]], ball: [.50, .12],
+    lines: [[[.28, .28], [.50, .24], [.72, .28]], [[.38, .56], [.62, .56]]] },
+  { id: 'z131', n: '1-3-1 존', tag: '가로 압박', d: '맨 앞 1명이 볼을 유도하고 가운데 3명이 패스 길을 끊습니다. 리바운드가 약하니 수비 리바운드 자리를 먼저 정하세요.',
+    pos: [[.50, .22], [.24, .40], [.50, .40], [.76, .40], [.50, .64]], ball: [.40, .14],
+    lines: [[[.50, .22], [.30, .34]], [[.24, .40], [.50, .40], [.76, .40]], [[.50, .40], [.50, .64]]] },
+  { id: 'box1', n: '박스 앤 원', tag: '에이스 전담', d: '4명이 박스(골밑 사각) 존을 만들고 1명이 상대 에이스를 맨투맨으로 따라다닙니다. 에이스 볼 차단이 목적입니다.',
+    pos: [[.34, .36], [.66, .36], [.34, .58], [.66, .58], [.50, .16]], ball: [.74, .18],
+    lines: [[[.34, .36], [.66, .36], [.66, .58], [.34, .58], [.34, .36]]] },
+  { id: 'switch', n: '스위치', tag: '맨투맨', d: '스크린이 오면 그대로 자리를 바꿔 막습니다. 커뮤니케이션이 전부 — 미스매치가 생기면 골밑으로 몰아 넣으세요.',
+    pos: [[.50, .26], [.28, .34], [.72, .34], [.36, .52], [.64, .52]], ball: [.62, .22],
+    lines: [[[.50, .26], [.36, .52]], [[.62, .22], [.72, .34]]] },
+  { id: 'press', n: '올코트 프레스', tag: '전면 압박', d: '전원이 자기 진영부터 볼을 압박해 8초·24초를 갉아먹습니다. 체력 소모가 커서 짧게 쓰고 빠지세요.',
+    pos: [[.30, .70], [.50, .82], [.70, .70], [.42, .52], [.50, .26]], ball: [.50, .62],
+    lines: [[[.42, .52], [.50, .62], [.70, .70]], [[.30, .70], [.40, .58]]] }
+];
+const TB_OFF = [
+  { id: 'o5out', n: '5-Out', tag: '간격', d: '5명이 모두 3점 라인 밖에 서서 골밑을 비웁니다. 1대1 돌파와 컷인이 살아나고, 공격 리바운드는 포기하는 셈입니다.',
+    pos: [[.50, .16], [.20, .30], [.80, .30], [.26, .58], [.74, .58]], ball: [.50, .16],
+    lines: [[[.50, .16], [.20, .30]], [[.80, .30], [.74, .58]], [[.26, .58], [.50, .40]]] },
+  { id: 'opnr', n: 'PnR (픽앤롤)', tag: '2인', d: '볼핸들러 옆에 스크린을 세우고, 스크리너가 골밑으로 굴러 들어갑니다. 수비가 스위치하면 롤맨에게, 빠지면 볼핸들러가 공략합니다.',
+    pos: [[.50, .26], [.64, .34], [.22, .34], [.34, .60], [.70, .60]], ball: [.50, .26],
+    lines: [[[.50, .26], [.34, .44], [.34, .60]], [[.64, .34], [.62, .28]]] },
+  { id: 'o23', n: '2-3 존 공략', tag: '존 공략', d: '존의 이음새(프리 스로우 라인 연장)에 하이포스트를 세우고, 숏 코너와 코너 3점을 번갈아 노립니다. 가운데를 먼저 깨세요.',
+    pos: [[.50, .30], [.30, .22], [.70, .22], [.20, .62], [.80, .62]], ball: [.50, .30],
+    lines: [[[.50, .30], [.20, .62]], [[.50, .30], [.80, .62]], [[.30, .22], [.50, .44]]] },
+  { id: 'o41', n: '4-Out 1-In', tag: '빅맨 활용', d: '빅맨 1명이 골밑을 차지하고 나머지 4명이 외곽에 섭니다. 안쪽 1대1과 킥아웃 3점이 동시에 나옵니다.',
+    pos: [[.50, .20], [.22, .34], [.78, .34], [.30, .58], [.50, .52]], ball: [.50, .20],
+    lines: [[[.50, .20], [.30, .40]], [[.50, .52], [.78, .34]]] },
+  { id: 'ohorns', n: 'Horns', tag: '세트', d: '두 빅맨이 자유투 라인 양옆에 서고 가드가 가운데에서 시작합니다. PnR·핸드오프·포스트업을 한 번에 만들 수 있습니다.',
+    pos: [[.50, .30], [.30, .30], [.70, .30], [.22, .58], [.78, .58]], ball: [.50, .30],
+    lines: [[[.50, .30], [.30, .30]], [[.50, .30], [.70, .30]], [[.50, .30], [.50, .48]]] },
+  { id: 'ospain', n: '스페인 PnR', tag: '백스크린', d: 'PnR 스크리너 뒤에 한 명 더 서서(백스크린) 롤맨 수비를 묶습니다. 롤맨이 비거나 코너 3점이 열립니다.',
+    pos: [[.50, .26], [.62, .32], [.44, .40], [.22, .58], [.80, .58]], ball: [.50, .26],
+    lines: [[[.62, .32], [.60, .52]], [[.44, .40], [.34, .52]], [[.50, .26], [.30, .40]]] },
+  { id: 'oblob', n: 'BLOB / SLOB', tag: '인바운드', d: '베이스라인(BLOB)·사이드(SLOB) 인바운드. 스택(2명 나란히) 후 첫 번째가 스크린, 두 번째가 컷인, 나머지는 코너로 벌립니다.',
+    pos: [[.50, .06], [.44, .18], [.56, .18], [.22, .34], [.78, .34]], ball: [.50, .06],
+    lines: [[[.44, .18], [.40, .36]], [[.56, .18], [.70, .28]], [[.50, .06], [.24, .22]]] }
+];
+function tbApplySet(def) {
+  const team = TB_TN[TB.mode][0];
+  const pre = TB_PRESET[TB.court] ? TB_PRESET[TB.court][team] : null;
+  TB.pos = {};
+  /* 반코트 좌표는 그대로, 올코트일 때는 오른쪽 절반으로 옮겨 그립니다 */
+  const map = TB.court === 'full'
+    ? function (p) { return [0.5 + p[0] * 0.5, p[1]]; }
+    : function (p) { return [p[0], p[1]]; };
+  def.pos.forEach(function (p, i) {
+    const q = map(p);
+    TB.pos[team + ':' + (i + 1)] = { x: q[0], y: q[1] };
+  });
+  if (pre) { for (let i = def.pos.length + 1; i <= 5; i++) { TB.pos[team + ':' + i] = { x: pre[i - 1][0], y: pre[i - 1][1] }; } }
+  const b = map(def.ball);
+  TB.pos['ball'] = { x: b[0], y: b[1] };
+  TB.strokes = (def.lines || []).map(function (line) {
+    return { pts: line.map(function (p) { const q = map(p); return [q[0], q[1]]; }), color: '#ffd166' };
+  });
+  tbToks(); tbPlace(); tbRedraw(); tbSync();
+  tbTab('board');
+  const sub = $('#tbSub');
+  if (sub) sub.textContent = def.n + ' · ' + TB.mode + '파전 · ' + (TB.court === 'full' ? '올코트' : '반코트') + ' · ' + team + ' 팀 말 배치';
+  tbSave();
+  setTimeout(function () { tbFit(); tbPlace(); tbRedraw(); }, 30);
+  try { mpToast('📍 ' + def.n + ' — 보드에 배치했습니다(말을 끌어 조정하세요)'); } catch (e) { }
+}
+function tbSetListHtml() {
+  return function (arr, kind) {
+    return arr.map(function (x) {
+      return '<div class="tbset"><div class="h"><b>' + (kind === 'def' ? '🛡️ ' : '⚔️ ') + esc(x.n) + '</b><em>' + esc(x.tag) + '</em></div>'
+        + '<p>' + esc(x.d) + '</p>'
+        + '<button type="button" class="go" data-tbplace="' + kind + ':' + x.id + '">📍 보드에 배치</button></div>';
+    }).join('');
+  };
+}
+function tbTab(t) {
+  TB.tab = t;
+  $$('#tbTabs [data-tbtab]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tbtab') === t ? 'true' : 'false'); });
+  $$('#tbScreen .tbpane').forEach(function (p) { p.hidden = p.getAttribute('data-tbpane') !== t; });
+  if (t === 'rules') tbRuleHtml();
+  if (t === 'def') { const el = $('#tbDefList'); if (el) el.innerHTML = tbSetListHtml()(TB_DEF, 'def'); }
+  if (t === 'off') { const el = $('#tbOffList'); if (el) el.innerHTML = tbSetListHtml()(TB_OFF, 'off'); }
+  if (t === 'board') setTimeout(function () { tbFit(); tbPlace(); tbRedraw(); }, 20);
+}
+tbTab('board');
 
 /* ---------------- 전체 초기화 ---------------- */
 function mpConfirmOpen(open) {
