@@ -2651,6 +2651,73 @@ body.tb-open{overflow:hidden}
 .tdragtip{font-size:9.5px;color:var(--tx3);font-weight:700;margin:5px 1px 0;line-height:1.5}
 .tdragtip b{color:var(--tx2)}
 
+/* ================= 2026-12-05 아침 — 브리핑 예약 5·6·10·11·12번 ================= */
+/* ① 승률 게이지 바 한층 더 톤다운 — 채도를 거의 뺀 회갈색·회청색 (최종 승률·순위 외·팀장 전적·쿼터별 득실차 공통) */
+.bar{background:rgba(255,255,255,.045)}
+.bar i{background:linear-gradient(90deg,rgba(148,140,126,.30),rgba(160,158,148,.17))}
+.leadrow .bar i{background:linear-gradient(90deg,rgba(148,140,126,.26),rgba(160,158,148,.14))}
+.prog{background:rgba(255,255,255,.045)}
+.prog i{background:linear-gradient(90deg,rgba(122,136,142,.28),rgba(140,150,136,.17))}
+.qbar{background:rgba(255,255,255,.045)}
+.qbar i.pos{background:linear-gradient(90deg,rgba(108,146,132,.15),rgba(126,154,142,.28))}
+.qbar i.neg{background:linear-gradient(90deg,rgba(158,130,126,.28),rgba(158,130,126,.12))}
+.qbar::after{background:rgba(255,255,255,.11)}
+
+/* ② POTM — 산정 기준 한 줄 · 항목별 반영 점수(승률 기여 + 득실 기여) */
+.potmBasis{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;margin:-3px 1px 6px;font-size:9.5px;
+  line-height:1.4;color:var(--tx3);font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.potmBasis b{color:#e4d5b1;font-weight:900}
+.potmBasis span{color:rgba(255,255,255,.30);font-weight:800}
+.potmWin .pts{flex:0 0 auto;font-size:8.5px;font-weight:800;color:rgba(255,255,255,.32);
+  white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:right;line-height:1.2}
+.potmWin .pts em{font-style:normal;display:block;font-size:7.5px;color:rgba(255,255,255,.22);letter-spacing:.02em}
+.potmR{grid-template-columns:16px minmax(0,auto) minmax(0,1fr) auto;gap:5px}
+.potmR .pt{min-width:0;font-size:8.5px;font-weight:800;color:rgba(255,255,255,.30);
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+@media (max-width:360px){.potmR{gap:4px}.potmR .pt{font-size:8px}.potmWin .pts{font-size:8px}}
+
+/* ③④ 팀 구성 추천 · 매치 프리뷰 등록 모달 — 버튼·칩 전체 컴팩트 */
+.tsec{margin:0 0 8px}
+.tsecT{margin:0 0 4px}
+.tseg{gap:4px}
+.tseg button{height:30px;border-radius:9px;font-size:11.5px;padding:0 6px}
+.tnote{margin:4px 0 0;line-height:1.5}
+.tpresets{margin:0 0 5px}
+.tpresets button{height:25px;padding:0 8px}
+.mpreg{min-height:33px;padding:5px 10px;border-radius:10px;font-size:11.5px}
+.mpreg.inres{margin-top:8px}
+.pchips{gap:4px}
+.pchip{height:29px;padding:0 4px;gap:2px;border-radius:8px;font-size:10.5px;letter-spacing:-.02em}
+.pchip .pn{flex:1 1 auto;min-width:0}
+.pchip .pb{flex:0 0 auto;font-size:7.5px;padding:1px 3px;white-space:nowrap}
+.pchip .mpeIn{white-space:nowrap}
+.mpeIn{font-size:7.5px;padding:0 3px;white-space:nowrap}
+@media (max-width:400px){
+  .pchip{font-size:10px;padding:0 3px;gap:2px}
+  .pchip .pb{font-size:7px;padding:0 2px}
+  .mpeIn{font-size:7px;padding:0 2px}
+}
+.mpeT{height:28px;font-size:11px}
+.mpeDate,.mpDateRow .mpeDate{height:34px;font-size:12px}
+.mpHistBox{padding:6px 7px;margin:0 0 8px}
+.mpHistSel,.mpHistAll{height:29px;font-size:10.5px}
+#mpModal .psearch{height:30px;margin:0 0 5px}
+#mpModal .psearch input{height:27px;font-size:11.5px}
+.pfilter{margin:0 0 7px}
+.pfilter button{height:24px;padding:0 8px}
+.mpeBtns{gap:5px;margin-top:9px}
+.mpeSave,.mpeGo{height:39px;border-radius:11px;font-size:13px}
+.mpeCancel{height:32px;border-radius:10px;font-size:11.5px}
+.mpeDel{height:30px;border-radius:9px;font-size:11px}
+.mpeCanon{height:30px;border-radius:9px;font-size:11px}
+.mpenote{margin:8px 0 0;padding:7px 9px;font-size:10.5px}
+
+/* ⑤ 미니게임 — 화면 위끝까지 가득 차게 (바텀 시트 여백 제거 · 세로로 긴 폰·태블릿) */
+@media (max-width:759px){
+  .gmsheet{height:100dvh;max-height:100dvh;border-radius:0;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+  @supports not (height:100dvh){.gmsheet{height:100vh;max-height:100vh}}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -2807,6 +2874,7 @@ body.tb-open{overflow:hidden}
         <label class="sr" for="potmMonth">기준 월</label>
         <select class="msel" id="potmMonth"></select>
       </div>
+      <p class="potmBasis" id="potmBasis"><b>승률 60%</b> + <b>평균 득실 40%</b> <span>(출전 50%↑)</span></p>
       <div id="potmBody"></div>
       <p class="potmhint" id="potmHint"></p>
     </div>
@@ -3853,7 +3921,7 @@ function memberRow(p, q, rank) {
   if (p.lead) meta.push(`<span class="cap">팀장 ${p.lead.w}승 ${p.lead.l}패 ${pct(p.lead.rate)}%</span>`);
   return `<button class="rrow ${rank <= 3 ? 'p' + rank : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 개인 전적 보기">
     <span class="rk">${rank}</span>
-    <span class="nm"><span class="nn">${hl(p.name, q)}${p.perfect ? '<span aria-label="개근">🔥</span>' : ''}</span>
+    <span class="nm"><span class="nn">${hl(p.name, q)}</span>
       ${meta.length ? `<span class="meta">${meta.join('')}</span>` : ''}</span>
     <span class="wk">${p.weeks}주</span>
     <span class="rec">${p.w}승 ${p.l}패</span>
@@ -3883,7 +3951,7 @@ function renderRank() {
   $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 경기 수 <b>${DATA.criteria.minRate}% 이상</b> 참여자만 정규 순위에 들어갑니다.
       (지금은 <b>${ST.n ? `${ST.n}주 중 ${ST.minWeeks}주 이상` : '기록 없음'}</b>)
       <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 동률 시 다승</span><span class="pill">③ 팀장 승률</span><span class="pill">④ 가나다 순</span></div></div>
-      <div class="legend"><span>팀장 전적은 이름 아래</span><span>🔥 전 경기 개근</span><span>이름을 누르면 개인 전적 카드</span></div>`;
+      <div class="legend"><span>팀장 전적은 이름 아래</span><span>🔥 개근 표시는 개인 카드에서</span><span>이름을 누르면 개인 전적 카드</span></div>`;
   $('#outRight').textContent = `${ST.minWeeks}주 미만`;
   $('#absentLine').innerHTML = DATA.absent.length ? `미출전 정회원 ${DATA.absent.length}명 · ${DATA.absent.map(esc).join(', ')}` : '';
   // 검색 필터
@@ -4522,7 +4590,7 @@ function potmCalc(month) {
     /* 득실차 환산 — -20~+20점을 0~100점으로 절대 환산(쿼터 기록이 없는 경기는 중립 50) */
     const mScore = margin == null ? 50 : Math.max(0, Math.min(100, 50 + margin * 2.5));
     rows.push({ name: a.name, w: a.w, l: a.l, games: g, weeks: a.weeks, rate: rate,
-      margin: margin, qn: q ? q.tot.n : 0, score: rate * 0.6 + mScore * 0.4 });
+      margin: margin, ms: mScore, qn: q ? q.tot.n : 0, score: rate * 0.6 + mScore * 0.4 });
   });
   /* 동점 기준 — 종합점수 → 출전 경기 수 → 승률 → 평균 득실차 → 이름순 */
   rows.sort(function (a, b) {
@@ -4553,6 +4621,10 @@ let POTM_MORE = false;
 function potmLine(p) {
   return pct(p.rate) + '% \u00b7 ' + (p.margin == null ? '\u2014' : sgn(p.margin)) + ' \u00b7 ' + p.score.toFixed(1);
 }
+/* 항목별 반영 점수 — 승률 60% 기여 + 평균 득실 40% 기여 (합 = 종합 점수) */
+function potmPts(p) {
+  return (p.rate * 0.6).toFixed(1) + '+' + (p.ms * 0.4).toFixed(1);
+}
 function renderPotm() {
   const r = potmCalc(POTM_MONTH);
   POTM_TOP = r.qual[0] || null;
@@ -4568,6 +4640,7 @@ function renderPotm() {
     return '<button class="potmR" type="button" data-person="' + esc(p.name) + '" aria-label="' + esc(p.name) +
       ' 이달의 선수 ' + p.pos + '\uc704 \u2014 \uac1c\uc778 \uce74\ub4dc \uc5f4\uae30">' +
       '<span class="r">' + p.pos + '</span><span class="nmv">' + esc(p.name) + '</span>' +
+      '<span class="pt">' + potmPts(p) + '</span>' +
       '<span class="v">' + potmLine(p) + '</span></button>';
   }).join('');
   const more = r.list.slice(top3.length);
@@ -4576,6 +4649,7 @@ function renderPotm() {
       esc(p.name) + ' \uc774\ub2ec\uc758 \uc120\uc218 ' + p.pos + '\uc704 \u2014 \uac1c\uc778 \uce74\ub4dc \uc5f4\uae30">' +
       '<span class="r">' + p.pos + '</span><span class="nmv">' + esc(p.name) +
       (p.qual ? '' : '<em class="lowb">\ucd9c\uc804 ' + p.games + '/' + r.minGames + '</em>') + '</span>' +
+      '<span class="pt">' + potmPts(p) + '</span>' +
       '<span class="v">' + potmLine(p) + '</span></button>';
   }).join('');
   body.innerHTML =
@@ -4584,6 +4658,7 @@ function renderPotm() {
       '<span class="medal">1</span><span class="nmz"><b>' + esc(w1.name) + '</b>' +
       '<i>\uc2b9\ub960 ' + pct(w1.rate) + '% \u00b7 \ud3c9\uade0 ' + (w1.margin == null ? '\u2014' : sgn(w1.margin)) +
       ' \u00b7 \uc885\ud569 ' + w1.score.toFixed(1) + ' \u00b7 ' + w1.games + '\uacbd\uae30</i></span>' +
+      '<span class="pts">' + potmPts(w1) + '</span>' +
       '<span class="cnt">2K \uce74\ub4dc \u203a</span></button>'
       : '<div class="potmEmpty">' + monthLabel(POTM_MONTH) + ' \u2014 \ucd9c\uc804 \uae30\uc900\uc744 \ucc44\uc6b4 \uc120\uc218\uac00 \uc544\uc9c1 \uc5c6\uc2b5\ub2c8\ub2e4.</div>') +
     (restHtml ? '<div class="potmRows">' + restHtml + '</div>' : '') +
@@ -5216,6 +5291,14 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
    kind: '기능' | '기록' | '오픈' — 매주 경기 결과·누적 승률 반영은 '기록'으로 남깁니다.
    선수 개인정보(키·넘버·포지션·장단점) 수정 내역은 이 목록에 넣지 않습니다. */
 const UPDATES = [
+  { date: '2026-12-05', kind: '기능', title: '개근 불꽃 제거 · 게이지 더 차분 · POTM 항목별 점수 · 모달 버튼 컴팩트 · 미니게임 꽉 채우기', items: [
+      '🔥 [최종 승률]·[순위 외]·[팀장 전적] 표에서 선수 이름 오른쪽 <b>개근 불꽃(🔥)을 없앴습니다</b> — 개근 여부는 이름을 눌러 여는 개인 카드에서 확인합니다',
+      '📊 승률·득실 게이지 바를 한 단계 더 낮춰 <b>회색에 가까운 저채도</b>로 — 표가 조용해지고 숫자에 눈이 먼저 갑니다',
+      '🌟 [이달의 선수 POTM] 카드 상단에 산정 기준 <b>승률 60% + 평균 득실 40% (출전 50%↑)</b> 한 줄 — 1위 카드와 각 순위 행 이름·수치 사이에 <b>항목별 반영 점수(45.0+24.8)</b>를 작고 흐린 보조 수치로 표시합니다(앞이 승률 기여, 뒤가 득실 기여, 합이 종합 점수)',
+      '⚖️ [팀 구성 추천] — 이번 주 방식·밸런스 기준 버튼, 참석 선수 칩, [📝 매치 프리뷰 등록하기] 버튼을 컴팩트하게 줄여 한 화면에 더 많이 들어옵니다',
+      '📝 [매치 프리뷰 등록] — 경기 방식·쿼터 수·선수 추가 버튼과 하단 4버튼(등록 완료·경기 진행·취소·초기화)을 슬림하게, <b>팀 배지(화이트·형광·블랙)가 두 줄로 깨지거나 선수 이름이 잘리지 않게</b> 정리했습니다',
+      '🎮 [미니게임] — 폰·세로 화면에서 시트 위쪽 여백 없이 <b>화면 끝까지 꽉 차게</b> 열립니다'
+    ] },
   { date: '2026-12-04', kind: '개편', title: '출석부 · 이달의 선수 · 제비뽑기 4종 · 팀구성 드래그', items: [
       '📅 히어로 첫 칸을 [출석부]로 — 정회원 24명의 주차별 출석·불참·부상을 2개월 표로, 연간 보기에서 구간별 출석 횟수·출석률(최초 가입일 이전은 -)',
       '🌟 이달의 선수(POTM) — 정회원 · 최다 출전의 50% 이상(최소 2경기) 후보를 월간 승률 60% + 평균 득실차 40%(±20점 → 0~100 환산)로 정하고, 1~3위 카드 + [전체 순위 보기]로 4위 이하·출전 부족 인원까지 확인',
