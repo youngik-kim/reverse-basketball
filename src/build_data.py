@@ -61,8 +61,8 @@ for r in rows(out_block)[1:]:
     outsiders.append(dict(rank=clean(r[0]), name=name, weeks=weeks, att=att, w=w, l=l,
                           rate=rate, lead=lead, captain=cap, perfect=perf, note=note))
 
-absent = re.findall(r"미출전 정회원 \(2명\): (.+)", rec)[0].split(",")
-absent = [a.strip() for a in absent]
+_am = re.search(r"미출전 정회원 \(\d+명\): (.+)", rec)
+absent = [a.strip() for a in _am.group(1).split(",")] if _am else []
 
 # ---------- 게스트 ----------
 guests = []
