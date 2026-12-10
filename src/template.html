@@ -3925,7 +3925,7 @@ function renderPreview() {
   const nP = (pv.teams || []).reduce((s, t) => s + (t.roster || []).length, 0);
   $('#resultCard').innerHTML = `<div class="pvcard">
     <div class="pvhead"><span class="pvbadge">🔮 ${esc(pv.date)} (${wd(pv.date)}) ${esc(pv.title)}</span></div>
-    <div class="pvsub">${esc(venueText(pv.venue || ''))} · 3파전(팀당 2경기) · ${nP}명 — 아직 치르지 않은 경기입니다.
+    <div class="pvsub">${esc(venueText(pv.venue || ''))} · ${(pv.teams || []).length === 2 ? '2파전(3경기)' : '3파전(팀당 2경기)'} · ${nP}명 — 아직 치르지 않은 경기입니다.
       아래 <b>최종 승률·순위·누적</b>은 <b>${LATEST.date} ${weekNo(LATEST.date)}주 확정</b> 기준 그대로입니다.</div>
     ${teams}
     ${pv.note ? `<div class="note" style="margin-top:11px"><b>NOTE</b> ${esc(pv.note)}</div>` : ''}
@@ -5586,6 +5586,11 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
    kind: '기능' | '기록' | '오픈' — 매주 경기 결과·누적 승률 반영은 '기록'으로 남깁니다.
    선수 개인정보(키·넘버·포지션·장단점) 수정 내역은 이 목록에 넣지 않습니다. */
 const UPDATES = [
+  { date: '2026-12-10', kind: '기록', title: '2026-12-12 11주차 매치 프리뷰 등록 — 2파전 14명', items: [
+      '🔮 2026-12-12(토) 부천JW스포츠센터 2파전 — 블랙 7명 · 화이트 7명(팀당 팀장 1명), 전원 정회원',
+      '예상 순위 <b>블랙(평균 53.5%) → 화이트(49.3%)</b> — 2026-12-05(10주차) 확정 개인 승률 단순 평균 기준(14명 전원 기록 보유)',
+      '메인 카드에서 [🏀 경기 진행하기]·[✏️ 수정하기]로 바로 연결됩니다 — 2파전이라 경기 진행 화면이 2팀(블랙·화이트) · 3경기 기준으로 열립니다'
+    ] },
   { date: '2026-12-06', kind: '기능', title: '주간 카드 버튼 규격 통일 · POTM 공동 순위·2K 카드 고도화 · 쿼터 트래킹 4×2 · 출석 표시 6~8안', items: [
       '🔮 [주간 결과 전체] 카드의 <b>[🔮 매치 프리뷰]</b>와 <b>[▶ 경기 영상 보기]</b> 버튼을 같은 높이·같은 폭(98×21)으로 통일 — 두 버튼이 한 짝으로 보입니다',
       '🧩 [매치 프리뷰 초기화] 뒤에는 <b>🔮 정본 매치 프리뷰 카드 하나</b>만 남습니다 — 기기 등록분이 지워지면 📝 등록 카드나 빈칸 카드가 따라붙지 않습니다',
@@ -7603,7 +7608,7 @@ function pvStaticHtml(pv) {
       '<div class="exp">예상 <b>' + esc(t.expected) + '</b>' + (t.note ? ' · ' + esc(t.note) : '') + '</div></div>';
   }).join('');
   const nP = (pv.teams || []).reduce(function (s, t) { return s + (t.roster || []).length; }, 0);
-  return '<div class="pvsub">' + esc(pv.venue || '') + ' · 3파전(팀당 2경기) · ' + nP + '명</div>' + teams +
+  return '<div class="pvsub">' + esc(pv.venue || '') + ' · ' + ((pv.teams || []).length === 2 ? '2파전(3경기)' : '3파전(팀당 2경기)') + ' · ' + nP + '명</div>' + teams +
     (pv.note ? '<div class="note" style="margin-top:11px"><b>NOTE</b> ' + esc(pv.note) + '</div>' : '');
 }
 function mpPvBadge(w) {
