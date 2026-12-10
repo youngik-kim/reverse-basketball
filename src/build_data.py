@@ -252,6 +252,44 @@ TOTAL_WEEKS = len(weeks)
 PERIOD_END = weeks[0]["date"] if weeks else "2026-11-28"
 MIN_WEEKS = max(1, math.ceil(TOTAL_WEEKS * 40 / 100))
 
+# ---------- 출석부 예외 (부상) ----------
+# `모든 이름: 시작일` — 시작일 주차부터 "경기 결과지에 그 이름이 다시 나오기 전까지" 출석부에 '부'(부상)로
+# 표시하고 구간 합계도 '불' 대신 '부'로 셉니다. 다시 나온 주차부터는 자동으로 해제됩니다.
+# 원본은 basketball/reverse-records.md 의 `## 🚑 부상 명단` 한 곳입니다.
+#   `- **이름** — **2026-11-28 주차부터 부상** ...` 형식의 줄에서 이름·시작일을 읽습니다.
+#   (빌드 스크립트에 선수 실명을 적지 않기 위해 기록지에서 파싱합니다)
+ATT_INJ_FROM = {}
+_ib = rec.split("## 🚑 부상 명단")[1].split("\n## ")[0] if "## 🚑 부상 명단" in rec else ""
+for _line in _ib.splitlines():
+    _m = re.match(r"-\s*\*\*(.+?)\*\*.*?(\d{4}-\d{2}-\d{2})\s*주차부터", _line)
+    if _m:
+        ATT_INJ_FROM[_m.group(1).strip()] = _m.group(2)
+ATT_STATUS = [
+    {"id": "in", "label": "출석", "short": "출"},
+    {"id": "out", "label": "불참", "short": "불"},
+    {"id": "inj", "label": "부상", "short": "부"},
+]
+ATT_OVERRIDE = {}
+
+
+def _att_played(name, wk):
+    return any(name in (names or []) for names in (wk.get("rosters") or {}).values())
+
+
+for _nm, _from in ATT_INJ_FROM.items():
+    _ret = next((w["date"] for w in sorted(weeks, key=lambda x: x["date"])
+                 if w["date"] >= _from and _att_played(_nm, w)), None)
+    for w in weeks:
+        if w["date"] < _from:
+            continue
+        if _ret and w["date"] >= _ret:
+            continue
+        if _att_played(_nm, w):
+            continue
+        ATT_OVERRIDE.setdefault(w["date"], {})[_nm] = "inj"
+if ATT_OVERRIDE:
+    print("출석부 부상 표기:", ATT_OVERRIDE)
+
 # ---------- 검증: 주차별 로스터로 개인 전적 재계산 ----------
 def label(d):
     return d[5:7] + "/" + d[8:10]
@@ -398,6 +436,7 @@ data = dict(
                   tiebreak=["다승", "팀장 승률", "가나다 순"],
                   text=f"전체 경기 수 40% 이상 참여자 정규 순위 집계 ({TOTAL_WEEKS}주 중 {MIN_WEEKS}주 이상)"),
     members=members, outsiders=outsiders, absent=absent, guests=guests, weeks=weeks,
+    attendance=dict(status=ATT_STATUS, override=ATT_OVERRIDE),
     leaders=[dict(name=p["name"], **p["lead"]) for p in members + outsiders if p["lead"]],
 )
 json_text = json.dumps(data, ensure_ascii=False, indent=1)
