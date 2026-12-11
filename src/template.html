@@ -2640,6 +2640,9 @@ body.tb-open{overflow:hidden}
 .attc.tot i{font-style:normal;display:block;font-size:7.5px;color:var(--tx3);line-height:1.15}
 .attnote{font-size:9.5px;color:var(--tx3);font-weight:700;margin:6px 0 0;line-height:1.55;word-break:keep-all}
 .attnote b{color:var(--tx2)}
+.attnote.attpend{color:#ffd9a0;background:rgba(255,179,71,.10);border:1px solid rgba(255,179,71,.28);
+  border-radius:8px;padding:5px 7px;margin-top:7px}
+.attnote.attpend b{color:#ffe9c4}
 
 /* ---------- 🎲 제비뽑기 (2026-12-03 밤) ---------- */
 .gxtabs button[data-gxmode="draw"]{flex:0 0 auto;padding:0 9px}
@@ -3794,6 +3797,27 @@ function attCount(list, name, joined) {
   list.forEach(function (w) { const st = attStatusOf(name, w, joined); if (st) c[st] += 1; });
   return c;
 }
+/* 2026-12-12 — 아직 결과지가 없어 출석부에 열이 없는 주차의 출석 예외(참석) 안내.
+   `attendance.override` 에는 끝난 주차의 부상·참석 예외가 함께 들어 있습니다.
+   그중 아직 출석부 열이 없는(결과지 미등록) 날짜만 골라 표 아래에 한 줄로 보여 줍니다.
+   결과지가 등록되면 그 날짜의 열이 생기므로 이 안내는 자동으로 사라집니다. */
+function attPending() {
+  const ov = attOverride(), has = {};
+  (DATA.weeks || []).forEach(function (w) { has[w.date] = 1; });
+  const out = [];
+  Object.keys(ov || {}).forEach(function (d) {
+    if (has[d] || d.slice(0, 4) !== ATT_YEAR) return;
+    const names = Object.keys(ov[d] || {}).filter(function (n) { return ov[d][n] === 'in'; });
+    if (names.length) out.push({ date: d, names: names });
+  });
+  return out.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+}
+function attPendingHtml() {
+  return attPending().map(function (x) {
+    return '<p class="attnote attpend">🔮 <b>' + x.date.slice(5, 7) + '/' + x.date.slice(8, 10) + '</b> (' + wd(x.date) +
+      ') 예정 — ' + x.names.map(esc).join(' · ') + ' <b>참석</b> · 경기 출전 명단에는 없지만 출석부에 <b>출</b>로 기록합니다.</p>';
+  }).join('');
+}
 function paintAttendance() {
   const box = document.getElementById('attBox');
   if (!box) return;
@@ -3853,6 +3877,7 @@ function paintAttendance() {
     });
     h += '</div><p class="attnote">' + esc(ATT_YEAR) + '년 <b>' + weeks.length + '주</b> · 2개월 구간별 출석·불참 요약과 연간 총계 · <b>출석률 = 출석 ÷ (출석+불참)</b>(부상 제외) · 최초 가입일 이전은 <b>-</b>.</p>';
   }
+  h += attPendingHtml();
   box.innerHTML = h;
 }
 function openAttendance() {
@@ -5699,6 +5724,11 @@ const UPDATES = [
       '⚫⚪ [경기 진행] 블랙·화이트 팀 구분 — 우측 명단 머리글·좌측 상단 팀 칩·하단 팀 순위 막대를 모두 블랙과 같은 <b>어두운 톤</b>으로 두고, <b>화이트 팀은 `○화이트` 이름만 밝은 슬레이트 알약</b>(border-radius:999px · #EDF2F7~#E2E8F0 + #0F172A 글씨)으로 감쌌습니다 — 태블릿 어두운 화면에서 넓은 순백 면이 눈부시지 않고, <b>테마 5종(어두운·중간·밝은·코트·페이퍼)</b> 모두에서 구분이 유지됩니다',
       '🔠 [경기 진행] <b>블랙·화이트 팀 명칭</b>을 더 굵고 크게 — 폰 세로 9.9→13px, 하단 팀 순위 이름도 9.8→13px 이상으로 키우고 칸이 모자라면 자동으로 줄입니다',
       '🚑 [출석부] 부상으로 빠진 정회원 1명을 <b>11/28 주차부터 부(부상)</b>로 표시 — 실제 경기 결과지에 다시 나오기 전까지 부상으로 유지하고 구간 합계도 불 대신 부로 셉니다'
+    ] },
+  { date: '2026-12-11', kind: '기록', title: '2026-12-12 매치 프리뷰 명단 변경 — 화이트 1명 교체 · 출석부 참석 예외', items: [
+      '🔮 2026-12-12(토) 2파전 프리뷰 — 화이트 7명 중 1명을 리버스 첫 출전 선수로 교체했습니다(블랙 7명 그대로, 팀장은 팀당 1명)',
+      '예상 순위 <b>블랙(평균 53.5%) → 화이트(51.7%)</b> — 화이트는 리버스 기록이 없는 1명을 빼고 6명의 10주 확정 개인 승률 단순 평균입니다(블랙은 7명 전원)',
+      '🗓 [출석부] 경기 출전 명단에는 없지만 현장에 나오는 정회원 1명을 <b>12/12 참석(출)</b>으로 기록 — 결과지가 등록되어 12/12 열이 생기면 합계에도 출로 들어갑니다'
     ] },
   { date: '2026-12-10', kind: '기록', title: '2026-12-12 11주차 매치 프리뷰 등록 — 2파전 14명', items: [
       '🔮 2026-12-12(토) 부천JW스포츠센터 2파전 — 블랙 7명 · 화이트 7명(팀당 팀장 1명), 전원 정회원',
@@ -7751,8 +7781,10 @@ function mpCardHtml(pv) {
       (r.cap ? '<span class="cap">👑 ' + esc(r.cap) + '</span>' : '') +
       '<span class="avg">예상 ' + r.predPos + '위 · 평균 ' + (r.avg == null ? '–' : pct(r.avg) + '%') + '</span></div>' +
       '<div class="roster">' + r.roster.map(function (n) {
+        const rt = mpRate(n);
+        const lbl = rt != null ? pct(rt) + '%' : (mpKindOf(n) === '게스트' ? '첫 출전' : '무출전');
         return '<span class="chip mpn">' + (n === r.cap ? '<span class="st">👑</span>' : '') + esc(n) +
-          '<i class="mprt">' + (mpRate(n) == null ? '무출전' : pct(mpRate(n)) + '%') + '</i></span>';
+          '<i class="mprt">' + lbl + '</i></span>';
       }).join('') + '</div></div>';
   }).join('');
   return '<div class="pvcard mpcard">' +
@@ -8817,6 +8849,10 @@ function mpKindOf(name) {
   if (REGULAR.has(name)) return '회원';
   if (GUEST.has(name)) return '게스트';
   try { if (FAKES.some(function (f) { return f.name === name; })) return '첫출전'; } catch (e) { }
+  /* 2026-12-12 — 정본 매치 프리뷰에만 있는 이름(리버스 첫 출전)은 게스트로 표시 */
+  try {
+    if (PREVIEW && (PREVIEW.teams || []).some(function (t) { return (t.roster || []).indexOf(name) >= 0; })) return '게스트';
+  } catch (e) { }
   return '';
 }
 /* 팀이 점수를 입력한 쿼터 수 N — 출전 + 휴식의 기준값입니다.
