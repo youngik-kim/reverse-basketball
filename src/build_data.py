@@ -206,7 +206,7 @@ for b in week_blocks:
     no_leader = "(팀장 없음)" in title
     standings = []
     for part in [p.strip() for p in re.search(r"\*\*최종 순위\*\*: (.+)", body).group(1).split(" / ")]:
-        sm = re.match(r"(\d)위\s*(\S+?)\((\d+)승\s*(\d+)패(?:,\s*`?\*([^)`]+)`?)?\)", part)
+        sm = re.match(r"(\d)위\s*(\S+?)\((\d+)승(?:\s*\d+무)?\s*(\d+)패(?:,\s*`?\*([^)`]+)`?)?\)", part)
         standings.append(dict(pos=int(sm.group(1)), team=sm.group(2), w=int(sm.group(3)),
                               l=int(sm.group(4)), cap=(sm.group(5) or "").strip()))
     games = []
