@@ -1725,7 +1725,7 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg .pgtbl th.mh::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;border-radius:7px 7px 0 0;
   background:linear-gradient(90deg,var(--ca,var(--pg-line2)) 0 50%,var(--cb,var(--pg-line2)) 50% 100%)}
 #pg .pgtbl .mpair{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap}
-#pg .pgtbl .mpair .tm{padding:0 4px}
+#pg .pgtbl .mpair .tm{padding:.13em var(--tnb-px)}
 #pg .pgtbl .mpair .dot{width:8px;height:8px;flex:0 0 auto}
 #pg.pg-h .pgtbl .mpair .dot{width:9px;height:9px}
 /* 매치업 헤더 ⇄ — 3경기 좌우 팀 순서를 함께 바꿉니다(꼬리물기 A:B→B:C→C:A ↔ B:A→A:C→C:B 유지) */
@@ -1778,14 +1778,32 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg.pg-paper{--tb-bg:#15100a;--tb-bg2:#251d13;--tb-bd:rgba(105,82,56,.90);--tw-tx:#fff6e6;
     --tw-bg:#2b241b;--tw-bg2:#383026;--tw-bd:rgba(240,230,210,.66);--tw-tx:#fff8ea;
     --tw-pill:#f0f2f6;--tw-pill2:#e3e8ef;--tw-pill-bd:rgba(40,32,20,.38)}
-/* ○화이트 이름 알약 — 글씨 부분만 컴팩트하게 감싸 눈부심 없이 팀을 구분 */
-#pg .twpill{display:inline-flex;align-items:center;gap:.30em;min-width:0;max-width:100%;
-  padding:.10em .52em;border-radius:999px;background:linear-gradient(180deg,var(--tw-pill),var(--tw-pill2));
-  color:var(--tw-pill-tx);font-weight:900;line-height:1.16;letter-spacing:-.01em;white-space:nowrap;
-  box-shadow:inset 0 0 0 1px var(--tw-pill-bd),0 1px 2px rgba(0,0,0,.30)}
-#pg .twpill b{color:inherit;font-weight:900}
-#pg .twpill .pgsn{color:inherit}
-#pg .twpill .dot{flex:0 0 auto}
+/* ○화이트·●블랙 이름 배지 — 2026-12-12: 알약(border-radius:999px) → 둥근 모서리 사각 박스(7px)
+   · 우측 명단 머리글(.pgth) · 상단 팀 칩(.tm) · 하단 팀 순위(.pgs) 세 곳 모두 같은 규격
+     (--tnb-r 7px · 좌우 패딩 .52em · 최소 높이 1.6em)을 씁니다.
+   · 블랙 = 진한 차콜 그라데이션 + 흰 글씨 + 은은한 테두리 /
+     화이트 = #EDF2F7→#E2E8F0 톤다운 배경 + #0F172A 글씨 (테마 5종 공통) */
+#pg{--tnb-r:7px;--tnb-px:.52em;--tnb-h:1.6em;
+    --tnb-b1:#2e3849;--tnb-b2:#12181f;--tnb-btx:#f2f7ff;--tnb-bbd:rgba(203,213,225,.42);
+    --tnb-ltx:#eaffb8;--tnb-lbd:rgba(200,255,61,.48)}
+#pg .tnb{display:inline-flex;align-items:center;gap:.30em;box-sizing:border-box;min-width:0;max-width:100%;
+  min-height:var(--tnb-h);padding:.13em var(--tnb-px);border-radius:var(--tnb-r);
+  font-weight:900;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
+#pg .tnb-b{background:linear-gradient(180deg,var(--tnb-b1),var(--tnb-b2));color:var(--tnb-btx);
+  box-shadow:inset 0 0 0 1px var(--tnb-bbd),0 1px 2px rgba(0,0,0,.28)}
+#pg .tnb-w{background:linear-gradient(180deg,var(--tw-pill),var(--tw-pill2));color:var(--tw-pill-tx);
+  box-shadow:inset 0 0 0 1px var(--tw-pill-bd),0 1px 2px rgba(0,0,0,.28)}
+#pg .tnb-l{background:linear-gradient(180deg,rgba(200,255,61,.26),rgba(200,255,61,.10));color:var(--tnb-ltx);
+  box-shadow:inset 0 0 0 1px var(--tnb-lbd),0 1px 2px rgba(0,0,0,.22)}
+#pg .tnb b{color:inherit;font-weight:900}
+#pg .tnb .pgsn{color:inherit;font-size:1em}
+#pg .tnb .dot{flex:0 0 auto}
+#pg .pgth .tnb{font-size:12.5px;flex:0 0 auto}
+/* 3파전 폰 세로 — 세 칸으로 나뉘어 머리글이 좁을 때는 색 점을 빼고 팀명 폭을 확보(잘림 방지) */
+@media (max-width:480px){
+  #pg .pgrshead.n3 .pgth .tnb{gap:0}
+  #pg .pgrshead.n3 .pgth .tnb .dot{display:none}
+}
 /* 우측 명단 팀 머리글 */
 #pg .pgth.ton-b{background:linear-gradient(180deg,var(--tb-bg2),var(--tb-bg));
   border-color:var(--tb-bd);border-top-color:var(--tb-bd);box-shadow:0 1px 0 rgba(0,0,0,.35)}
@@ -1797,14 +1815,20 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg .pgth.ton-w .pgtn{color:var(--tw-tx);opacity:.78}
 #pg .pgth.ton-w .pgasg{color:var(--tw-tx);border-color:var(--tw-bd);background:rgba(255,255,255,.10)}
 #pg .pgth.ton-b b,#pg .pgth.ton-w b{font-size:12.5px;font-weight:900;letter-spacing:-.01em}
-/* 좌측 상단 팀 칩 — 화이트 칩은 칩 자체가 알약(글씨만 감싸는 컴팩트 배지) */
-#pg .tm.ton-b{background:var(--tb-bg);box-shadow:inset 0 0 0 1.5px var(--tb-bd);color:var(--tb-tx)}
-#pg .tm.ton-w{background:linear-gradient(180deg,var(--tw-pill),var(--tw-pill2));border-radius:999px;
-  box-shadow:inset 0 0 0 1.5px var(--tw-pill-bd),0 1px 2px rgba(0,0,0,.30);color:var(--tw-pill-tx)}
-#pg .pggh2 .tm.ton-b,#pg .pggh2 .tm.ton-w{font-size:12.5px;font-weight:900}
-#pg .pggh2 .tm.ton-w{padding:.08em .52em;border-radius:999px}
-#pg .pgtbl .mpair .tm.ton-w{padding:.06em .55em}
-#pg.pg-full .pggh2 .tm.ton-b,#pg.pg-full .pggh2 .tm.ton-w{font-size:1em}
+/* 좌측 상단 팀 칩 — 이름 배지(.tnb)와 같은 사각 박스 규격(패딩·높이·라운드 공통) */
+#pg .tm{display:inline-flex;align-items:center;gap:.30em;box-sizing:border-box;
+  min-height:var(--tnb-h);padding:.13em var(--tnb-px);border-radius:var(--tnb-r);
+  font-weight:900;line-height:1.12;white-space:nowrap;background:var(--pg-card);
+  box-shadow:inset 0 0 0 1px var(--c,var(--pg-line2))}
+#pg .tm.ton-b{background:linear-gradient(180deg,var(--tnb-b1),var(--tnb-b2));color:var(--tnb-btx);
+  box-shadow:inset 0 0 0 1px var(--tnb-bbd),0 1px 2px rgba(0,0,0,.28)}
+#pg .tm.ton-w{background:linear-gradient(180deg,var(--tw-pill),var(--tw-pill2));color:var(--tw-pill-tx);
+  box-shadow:inset 0 0 0 1px var(--tw-pill-bd),0 1px 2px rgba(0,0,0,.28)}
+#pg .tm.ton-l{background:linear-gradient(180deg,rgba(200,255,61,.26),rgba(200,255,61,.10));color:var(--tnb-ltx);
+  box-shadow:inset 0 0 0 1px var(--tnb-lbd),0 1px 2px rgba(0,0,0,.22)}
+#pg .pggh2 .tm{font-size:12.5px;font-weight:900}
+#pg .pgtbl .mpair .tm{padding:.13em var(--tnb-px)}
+#pg.pg-full .pggh2 .tm{font-size:1em}
 /* 좌측 하단 팀 순위 막대 */
 #pg .pgs.ton-b{background:linear-gradient(180deg,var(--tb-bg2),var(--tb-bg));
   border-color:var(--tb-bd);border-top-color:var(--tb-bd)}
@@ -1821,7 +1845,8 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg .pgs.ton-w .pgsd.up{color:#5ce8a2;opacity:1} #pg .pgs.ton-w .pgsd.dn{color:#ff8b7d;opacity:1}
 #pg .pgs.ton-w .pgsr,#pg .pgs.ton-w .pgsrank{background:rgba(255,255,255,.14);color:var(--tw-tx);
   box-shadow:inset 0 0 0 1px var(--tw-bd)}
-#pg .pggh2 .tm{padding:0 4px;margin:0 1px;font-size:11.5px;font-weight:900}
+#pg .pggh2 .tm{margin:0 1px}
+#pg .pgs .tnb{font-size:max(1.5em,13px)}
 /* 명단 — 종이 기록지형 표 (번호 열 + 팀 열) */
 .pgrosters{display:flex;flex-direction:column;gap:3px;min-height:0}
 .pgrshead,.pgrsbody{display:grid;grid-template-columns:var(--pgnr) repeat(var(--nt),minmax(0,1fr));gap:3px}
@@ -2053,7 +2078,7 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg.pg-full .pgtbl.g2 .qh2 .ql{font-size:var(--pg-fs-q)}
 /* 매치업 헤더(● 형광 | ● 화이트) — 한 줄 유지 · 칸 안에 꽉 차게. 넘치면 JS 가 --pg-fs-mpair 를 줄입니다. */
 #pg.pg-full .pgtbl .mpair{flex-wrap:nowrap;gap:.28em;font-size:var(--pg-fs-mpair);letter-spacing:-.02em}
-#pg.pg-full .pgtbl .mpair .tm{padding:0 .28em;gap:.24em;border-radius:.34em}
+#pg.pg-full .pgtbl .mpair .tm{padding:0 .28em;gap:.24em;border-radius:7px}
 #pg.pg-full .pgtbl .mpair i{font-size:0;flex:0 0 auto;width:1px;height:1.1em;background:currentColor;opacity:.45;border-radius:1px}
 #pg.pg-full .pgtbl .mpair .dot{width:.5em;height:.5em}
 #pg.pg-full .pgtbl th.mh{overflow:hidden;padding-top:.34em}
@@ -2594,9 +2619,11 @@ body.tb-open{overflow:hidden}
 #resultCard .ytrow .ytbtn{flex:0 0 auto;width:auto;min-width:0;max-width:none}
 #resultCard .ytrow .ytnote{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* ⑥ 히어로 — 로고 버튼(길찾기 진입) · 출석부 카드 */
-.heroBrand{display:flex;align-items:center;gap:9px;min-width:0}
+/* ⑥ 히어로 — 로고·팀명 묶음 전체가 길찾기 진입(2026-12-12: 클릭 범위를 로고+팀명 전체로) */
+.heroBrand{display:flex;align-items:center;gap:9px;min-width:0;max-width:100%;width:fit-content;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
 .heroBrand h1{margin:0;min-width:0}
+.heroBrand:hover .logobtn{box-shadow:0 0 0 3px rgba(255,122,24,.22)}
 .logobtn{flex:0 0 auto;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;
   cursor:pointer;line-height:0;transition:transform .1s,box-shadow .16s}
 .logobtn img{width:100%;height:100%;border-radius:50%;display:block;
@@ -2912,9 +2939,9 @@ body.tb-open{overflow:hidden}
   <header class="hero">
     <div class="heroTop">
       <div class="heroId">
-        <div class="heroBrand">
+        <div class="heroBrand" id="heroBrand" title="구장 위치 · 길찾기 열기">
           <button class="logobtn" id="venueBtn" type="button" aria-haspopup="dialog" aria-controls="venueModal"
-                  aria-label="리버스 팀 로고 — 구장 위치·길찾기 열기" title="구장 위치 · 길찾기 열기">
+                  aria-label="리버스 로고·팀명 — 구장 위치·길찾기 열기" title="구장 위치 · 길찾기 열기">
             <img src="assets/reverse-logo.png" alt="" width="40" height="40" decoding="async">
           </button>
           <h1>리버스 <span class="en">REVERSE</span><span class="xmaspt" id="xmasPt" hidden aria-hidden="true">🎄</span></h1>
@@ -5701,7 +5728,7 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
   }
 
   document.addEventListener('click', function (e) {
-    if (e.target.closest('#venueBtn')) { e.preventDefault(); openVenue(); return; }
+    if (e.target.closest('#venueBtn, #heroBrand')) { e.preventDefault(); openVenue(); return; }
     if (e.target.closest('[data-vclose]')) { closeVenue(); return; }
     if (e.target.closest('[data-vcopy]')) { copyAddress(); return; }
     const a = e.target.closest('[data-nav]');
@@ -5717,6 +5744,12 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
    kind: '기능' | '기록' | '오픈' — 매주 경기 결과·누적 승률 반영은 '기록'으로 남깁니다.
    선수 개인정보(키·넘버·포지션·장단점) 수정 내역은 이 목록에 넣지 않습니다. */
 const UPDATES = [
+  { date: '2026-12-12', kind: '기능', title: '상단 로고·팀명 클릭 범위 확대 · 경기 진행 ●블랙·○화이트 사각 박스 배지', items: [
+      '🖱 [상단] 로고만 누르면 되던 <b>구장 안내(길찾기) 팝업</b>을 <b>`[로고] 리버스 REVERSE 🎄` 묶음 전체</b>에서 열립니다 — 글씨·영문·트리 어느 곳을 눌러도 같은 팝업이 뜨고, 오른쪽 유튜브 아이콘과 헤더의 빈 여백은 그대로입니다',
+      '⚫⚪ [경기 진행] <b>`●블랙` · `○화이트`</b> 배지를 알약(border-radius:999px)에서 <b>둥근 모서리 사각 박스(7px)</b>로 통일 — 우측 명단 머리글 · 좌측 상단 팀 칩 · 하단 팀 전적 박스 <b>세 곳 모두 같은 패딩(좌우 .52em) · 높이(1.6em) · 라운드(7px)</b> 규격입니다',
+      '🎨 <b>블랙 = 진한 차콜 배경 + 흰 글씨 + 은은한 테두리</b>, <b>화이트 = #EDF2F7→#E2E8F0 배경 + #0F172A 글씨</b> — 테마 5종(어두운·중간·밝은·코트·페이퍼)에서 블랙↔화이트 대비를 유지합니다',
+      '🏀 3파전도 같은 규격 — 형광 배지를 더해 세 팀이 같은 사각 박스로 보이고, 폰 세로 3열처럼 머리글이 좁을 때는 색 점을 빼 팀명이 잘리지 않습니다'
+    ] },
   { date: '2026-12-11', kind: '기능', title: '승률 3탭(개인·팀장·쿼터) · 시즌 하이라이트 3카드 · 경기 진행 블랙/화이트 구분 · 부상 결장 표기', items: [
       '🏆 [최종 승률]을 <b>[개인승률] [팀장승률] [쿼터별 득실차]</b> 3탭으로 — 페이지 아래 따로 있던 <b>👑 팀장 전적</b> 섹션을 <b>팀장승률</b> 탭으로 옮겨 같은 목록이 두 번 나오지 않습니다',
       '🧹 [개인승률] 탭은 선수 이름 아래 <b>팀장 N승 M패</b> 보조 줄을 없애 한 줄로 깔끔하게 — 팀장 기록은 팀장승률 탭에서 한 번에 봅니다',
@@ -7667,8 +7700,11 @@ function mpCls(team) { return team === '화이트' ? 't-white' : team === '블�
 function mpTeamVar(team) { return team === '화이트' ? 'var(--c-white)' : team === '블랙' ? 'var(--c-black)' : 'var(--c-lime)'; }
 /* 2026-12-11 — 블랙/화이트 팀 표면 톤 클래스(팀 머리글·팀 칩·팀 순위 막대 공통) */
 function mpToneCls(team) { return team === '블랙' ? 'ton-b' : team === '화이트' ? 'ton-w' : 'ton-l'; }
-/* 2026-12-11(2차) — 화이트 팀은 넓은 순백 면 대신 이름(○화이트)만 밝은 알약으로 감쌉니다 */
-function mpNamePill(team, inner) { return team === '화이트' ? '<span class="twpill">' + inner + '</span>' : inner; }
+/* 2026-12-11(3차)·12-12 — 블랙·화이트·형광 팀 이름을 같은 사각 박스 배지(.tnb)로 감쌉니다 */
+function mpNamePill(team, inner) {
+  const c = team === '화이트' ? 'tnb-w' : team === '블랙' ? 'tnb-b' : 'tnb-l';
+  return '<span class="tnb ' + c + '">' + inner + '</span>';
+}
 /* 팀 이름 배지 — 색 테두리를 두른 칩 */
 function mpTeamChip(team) {
   return '<span class="tm ' + mpToneCls(team) + '" style="--c:' + mpTeamVar(team) + '"><span class="dot ' + mpCls(team) + '"></span>' + esc(team) + '</span>';
@@ -8952,7 +8988,7 @@ function mpRostersHtml(m, s) {
   const nT = m.teams.length;
   let maxN = 0;
   m.teams.forEach(function (t) { if (t.roster.length > maxN) maxN = t.roster.length; });
-  const head = '<div class="pgrshead"><span class="pgnrh">번</span>' + m.teams.map(function (t) {
+  const head = '<div class="pgrshead' + (nT === 3 ? ' n3' : '') + '"><span class="pgnrh">번</span>' + m.teams.map(function (t) {
     const tone = MP_TONE[t.team] || MP_TONE['블랙'];
     const on = mpAssign.team === t.team;
     return '<div class="pgth ' + mpToneCls(t.team) + '" style="--tone:' + tone[2] + '">' + mpNamePill(t.team, '<span class="dot ' + mpCls(t.team) + '"></span><b>' + esc(t.team) + '</b>') +
