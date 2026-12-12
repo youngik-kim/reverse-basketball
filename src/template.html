@@ -1022,13 +1022,20 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 #tResult:empty{display:none}
 .tcard{border:1px solid var(--line2);border-left-width:4px;border-radius:12px;padding:9px 10px;margin:0 0 7px;
   background:rgba(255,255,255,.035)}
-/* 🔄 다른 조합 보기 — 같은 기준의 후보 조합 순환 */
-.tcyc{display:flex;align-items:center;gap:7px;margin:0 0 7px}
-.tcycn{font-size:10px;font-weight:800;color:var(--tx3)}
+/* 🔄 다른 조합 보기 + 🎨 팀색상 변경 — 2026-12-12: 한 줄 2:1 (2fr / 1fr) */
+.tcyc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:6px;align-items:center;margin:0 0 7px}
+.tcycn{grid-column:1/-1;font-size:10px;font-weight:800;color:var(--tx3);line-height:1.2}
 .tcycn b{font-size:11.5px;color:var(--tx)}
-.tcycb{margin-left:auto;flex:0 0 auto;height:29px;padding:0 10px;border-radius:8px;font-family:inherit;cursor:pointer;
-  border:1px solid rgba(110,168,255,.55);background:rgba(110,168,255,.14);color:#bcd7ff;font-size:11px;font-weight:900;white-space:nowrap}
+.tcycb{width:100%;min-width:0;height:29px;padding:0 8px;border-radius:8px;font-family:inherit;cursor:pointer;box-sizing:border-box;
+  border:1px solid rgba(110,168,255,.55);background:rgba(110,168,255,.14);color:#bcd7ff;font-size:11px;font-weight:900;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcycb[disabled]{opacity:.42;cursor:default}
 .tcycb:active{transform:translateY(1px)}
+.tcycb.tcolorb{border-color:rgba(255,179,71,.55);background:rgba(255,179,71,.14);color:#ffd9a0}
+@media (max-width:420px){
+  .tcyc{gap:5px}
+  .tcycb{height:28px;padding:0 5px;font-size:10px}
+}
 .tchd{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .tbadge{font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:6px;border:1px solid;letter-spacing:-.01em}
 .tn{font-size:10.5px;font-weight:800;color:var(--tx3)}
@@ -1544,6 +1551,10 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
   color:var(--tx);font-size:12.5px;font-weight:900;font-family:inherit;cursor:pointer}
 .mpcfb button.danger{background:rgba(255,92,92,.16);border-color:rgba(255,92,92,.55);color:#ff9a9a}
 .pchip.on{border-color:rgba(255,179,71,.75);background:rgba(255,179,71,.16)}
+/* 2026-12-12 — 공동 순위 등수: 숫자 아래 짧은 밑줄로 같은 등수임을 표시(폭은 그대로) */
+.rk.tie,.leadrow .rk.tie,.qrow .rk.tie,.grow .rk.tie{position:relative}
+.rk.tie::after{content:'';position:absolute;left:18%;right:18%;bottom:-1px;height:1.5px;border-radius:2px;
+  background:currentColor;opacity:.45}
 
 /* ---------- 🏀 경기 진행 (전체 화면) ---------- */
 #pg{position:fixed;inset:0;z-index:300;display:none;overflow:hidden;height:100vh;height:100dvh;
@@ -1557,17 +1568,17 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg.pg-mid{--pg-bg:#28303d;--pg-card:#323c4c;--pg-card2:#3b4657;--pg-line:rgba(255,255,255,.13);--pg-line2:rgba(255,255,255,.26);
   --pg-tx:#eef2f8;--pg-tx2:#b9c5d4;--pg-tx3:#8c9aad;--pg-acc:#ffc069;--pg-hi:#4fe08f;--pg-red:#ff8181;--pg-in:#232b36;
   --pg-row:rgba(255,255,255,.05)}
-/* 밝은 테마 — 쨍한 순백색 대신 따뜻한 오프화이트·웜 그레이(진한 차콜 글씨) */
-/* 🏀 코트 테마(2026-11-30) — 다크 월넛 마룻바닥 + 농구공 오렌지/골드 포인트 */
-#pg.pg-court{--pg-bg:#1b120c;--pg-card:#2a1c13;--pg-card2:#34241a;--pg-line:rgba(255,196,128,.16);--pg-line2:rgba(255,196,128,.30);
-  --pg-tx:#ffeede;--pg-tx2:#dcc3ac;--pg-tx3:#a98d76;--pg-acc:#ff9d3c;--pg-hi:#5fd98a;--pg-red:#ff7a5c;--pg-in:#241811;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 2px,rgba(0,0,0,.03) 2px 64px),var(--pg-bg)}
-#pg.pg-court .pgbar{background:#231710;border-bottom-color:rgba(255,196,128,.22)}
-/* 📄 페이퍼 테마(2026-11-30) — 눈부심 적은 따뜻한 아이보리 종이 노트 + 먹색 글씨(pg-light 규칙 공유) */
-#pg.pg-paper{--pg-bg:#f2ead8;--pg-card:#fbf5e6;--pg-card2:#f4ebd6;--pg-line:rgba(74,60,38,.20);--pg-line2:rgba(74,60,38,.34);
-  --pg-tx:#2b2317;--pg-tx2:#54452f;--pg-tx3:#7a6a51;--pg-acc:#9a5f10;--pg-hi:#1b6b3f;--pg-red:#a83a2c;--pg-in:#fffdf4;
-  background:linear-gradient(rgba(160,130,80,.055) 1px,transparent 1px) 0 0/100% 22px,var(--pg-bg)}
-#pg.pg-paper .pgbar{background:#f6efdd;border-bottom-color:rgba(74,60,38,.24)}
+/* 2026-12-12 — 밝은·🏀 코트·📄 페이퍼 테마를 빼고, 중간과 비슷한 눈부심 적은 중명도 다크 톤 3종을 넣었습니다.
+   최종 5종: 어두운(dark) · 중간(mid) · 네이비(navy) · 차콜(charcoal) · 포레스트(forest) */
+#pg.pg-navy{--pg-bg:#1b2740;--pg-card:#243352;--pg-card2:#2c3e60;--pg-line:rgba(168,198,255,.15);--pg-line2:rgba(168,198,255,.28);
+  --pg-tx:#e9f0fb;--pg-tx2:#b6c6df;--pg-tx3:#8798b6;--pg-acc:#ffc069;--pg-hi:#4fe08f;--pg-red:#ff8181;--pg-in:#16203a;
+  --pg-row:rgba(255,255,255,.05)}
+#pg.pg-charcoal{--pg-bg:#26292c;--pg-card:#31353a;--pg-card2:#3a3f45;--pg-line:rgba(255,255,255,.14);--pg-line2:rgba(255,255,255,.27);
+  --pg-tx:#eef1f4;--pg-tx2:#bcc3cb;--pg-tx3:#8f979f;--pg-acc:#ffc069;--pg-hi:#54dd94;--pg-red:#ff8585;--pg-in:#202326;
+  --pg-row:rgba(255,255,255,.05)}
+#pg.pg-forest{--pg-bg:#1b2a24;--pg-card:#243630;--pg-card2:#2d423a;--pg-line:rgba(180,240,210,.15);--pg-line2:rgba(180,240,210,.28);
+  --pg-tx:#e9f5ee;--pg-tx2:#b3cbbf;--pg-tx3:#879f93;--pg-acc:#ffcf70;--pg-hi:#5fe3a0;--pg-red:#ff8383;--pg-in:#15231d;
+  --pg-row:rgba(255,255,255,.05)}
 #pg.pg-tight .pgbody{gap:2px;padding:2px}
 #pg.pg-tight .pgbar{padding:2px 4px}
 #pg.pg-light{--pg-bg:#e7e3da;--pg-card:#f3f0e8;--pg-card2:#eae4d8;--pg-line:rgba(62,52,36,.16);--pg-line2:rgba(62,52,36,.30);
@@ -1708,7 +1719,7 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 /* 팀 색상 가독성 — 점·컬러 상단선·배지 (어두운/중간/밝은 테마 공통, 화이트도 선명하게) */
 #pg{--c-white:#eef3fa;--c-black:#6f7f96;--c-lime:#c8ff3d}
 #pg.pg-mid{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d}
-#pg.pg-light{--c-white:#7b8b9f;--c-black:#1f2937;--c-lime:#4b7400}
+#pg.pg-navy,#pg.pg-charcoal,#pg.pg-forest{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d}
 #pg .dot.t-white{background:#f7faff;box-shadow:0 0 0 1.5px rgba(6,12,22,.9),inset 0 0 0 1px rgba(255,255,255,.65)}
 #pg .dot.t-black{background:#63738c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 #pg .dot.t-lime{background:#c8ff3d;box-shadow:0 0 0 1px rgba(70,105,0,.55),0 0 7px rgba(200,255,61,.5)}
@@ -1772,12 +1783,15 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg.pg-light{--tb-bg:#12161d;--tb-bg2:#242b36;--tb-bd:rgba(12,20,36,.82);--tb-tx:#f8fbff;
     --tw-bg:#28323f;--tw-bg2:#35414f;--tw-bd:rgba(226,232,240,.70);--tw-tx:#f4f8fd;
     --tw-pill:#eef2f8;--tw-pill2:#e2e8ee;--tw-pill-bd:rgba(15,23,42,.36)}
-#pg.pg-court{--tb-bg:#0e0905;--tb-bg2:#1d140c;--tb-bd:rgba(216,160,108,.66);--tb-tx:#ffeedd;
-    --tw-bg:#1d1711;--tw-bg2:#28201a;--tw-bd:rgba(226,210,190,.60);--tw-tx:#fff2e4;
-    --tw-pill:#f0f2f6;--tw-pill2:#e3e8ef;--tw-pill-bd:rgba(40,28,16,.36)}
-#pg.pg-paper{--tb-bg:#15100a;--tb-bg2:#251d13;--tb-bd:rgba(105,82,56,.90);--tw-tx:#fff6e6;
-    --tw-bg:#2b241b;--tw-bg2:#383026;--tw-bd:rgba(240,230,210,.66);--tw-tx:#fff8ea;
-    --tw-pill:#f0f2f6;--tw-pill2:#e3e8ef;--tw-pill-bd:rgba(40,32,20,.38)}
+#pg.pg-navy{--tb-bg:#0d1626;--tb-bg2:#18243c;--tb-bd:rgba(168,198,255,.66);--tb-tx:#eef4ff;
+    --tw-bg:#1e2b45;--tw-bg2:#2a3a5b;--tw-bd:rgba(203,213,225,.62);--tw-tx:#eef3fa;
+    --tw-pill:#edf2f7;--tw-pill2:#e2e8f0;--tw-pill-tx:#0f172a;--tw-pill-bd:rgba(15,23,42,.32)}
+#pg.pg-charcoal{--tb-bg:#131516;--tb-bg2:#202427;--tb-bd:rgba(226,232,240,.58);--tb-tx:#f4f6f8;
+    --tw-bg:#2a2e32;--tw-bg2:#363b40;--tw-bd:rgba(203,213,225,.58);--tw-tx:#eef1f4;
+    --tw-pill:#edf2f7;--tw-pill2:#e2e8f0;--tw-pill-tx:#0f172a;--tw-pill-bd:rgba(15,23,42,.32)}
+#pg.pg-forest{--tb-bg:#0c1512;--tb-bg2:#182520;--tb-bd:rgba(180,240,210,.60);--tb-tx:#eaf7f0;
+    --tw-bg:#1e2f28;--tw-bg2:#2a3e35;--tw-bd:rgba(203,213,225,.58);--tw-tx:#e9f5ee;
+    --tw-pill:#edf2f7;--tw-pill2:#e2e8f0;--tw-pill-tx:#0f172a;--tw-pill-bd:rgba(15,23,42,.32)}
 /* ○화이트·●블랙 이름 배지 — 2026-12-12: 알약(border-radius:999px) → 둥근 모서리 사각 박스(7px)
    · 우측 명단 머리글(.pgth) · 상단 팀 칩(.tm) · 하단 팀 순위(.pgs) 세 곳 모두 같은 규격
      (--tnb-r 7px · 좌우 패딩 .52em · 최소 높이 1.6em)을 씁니다.
@@ -2457,7 +2471,8 @@ body.tb-open{overflow:hidden}
   #pg .pgs{border-top:1px solid #000!important}
   #pg .pgs .pgsr,#pg .pgs .pgsrank{background:transparent!important;box-shadow:none!important}
   #pg .dot{background:#fff!important;box-shadow:none!important;outline:1px solid #000!important;outline-offset:-1px!important}
-  #pg.pg-light,#pg.pg-mid,#pg.pg-dark{background:#fff!important}
+  /* 2026-12-12 — 테마 5종(어두운·중간·네이비·차콜·포레스트) 모두 흰 배경으로 인쇄 */
+  #pg.pg-light,#pg.pg-mid,#pg.pg-dark,#pg.pg-navy,#pg.pg-charcoal,#pg.pg-forest{background:#fff!important}
 }
 
 /* ====================================================================
@@ -2841,9 +2856,14 @@ body.tb-open{overflow:hidden}
 /* ② 게스트·게스트(첫출전) 배지 — 이름 흐름에서 빼고 카드 아래 여백에 겹쳐 띄웁니다.
    이름은 늘 카드 세로 정중앙에 고정되고, 배지가 붙어도 옆 열과 정렬이 어긋나지 않습니다. */
 .pgnmwrap>.pgnm{width:100%}
-.pgkind{position:absolute;left:0;right:0;bottom:1px;margin:0;line-height:1;font-size:calc(var(--pg-fs-kind,8px)*.92);
-  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-#pg.pg-tab .pgkind{font-size:calc(var(--pg-fs-kind,8px)*1.05)}
+/* 2026-12-12 — 게스트 배지를 칸 아래 모서리(절대 위치)에서 **이름 바로 아래(2px)** 로 옮겼습니다.
+   이름+배지는 한 덩어리로 세로 가운데 정렬되고, 게스트가 없는 줄에도 같은 높이의 빈 자리(.ph)를 두어
+   모든 선수 이름이 같은 높이에 섭니다. 배지는 이름 칸 안에만 있어 출전·휴식 알약과 겹치지 않습니다. */
+.pgkind{position:static;left:auto;right:auto;top:auto;bottom:auto;flex:0 0 auto;margin:2px 0 0;line-height:1;
+  font-size:calc(var(--pg-fs-kind,8px)*.92);height:calc(var(--pg-fs-kind,8px)*.92);
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;max-width:100%}
+.pgkind.ph{visibility:hidden}
+#pg.pg-tab .pgkind{font-size:calc(var(--pg-fs-kind,8px)*1.05);height:calc(var(--pg-fs-kind,8px)*1.05)}
 
 /* ③ 쿼터 트래킹 — 4칸 × 2줄 그리드 (3파전 8쿼터 전부 표시)
    출전=밝은 채움 · 휴식=어두운 빈칸 · 지금 쿼터=테두리 강조 */
@@ -2866,11 +2886,11 @@ body.tb-open{overflow:hidden}
 #pg.pg-light .pgqcell.play{color:#06301c;background:linear-gradient(180deg,#7ae8ae,#2fbe78)}
 #pg.pg-light .pgqcell.rest{color:#8a4a00;background:rgba(255,150,60,.20);box-shadow:inset 0 0 0 1px rgba(154,74,0,.28)}
 /* 켜졌을 때만 — 이름 영역 아래에 그리드 전용 여백을 늘 확보(이름은 그 위에서 세로 정중앙) */
-#pg.pg-qt .pgnmwrap{padding:8px 0 var(--pg-qpad,20px);box-sizing:border-box}
+#pg.pg-qt .pgnmwrap{padding:0 0 var(--pg-qpad,20px);box-sizing:border-box}
 /* 2파전은 명단 칸이 넓어 그리드가 과하게 늘어나지 않도록 가운데로 묶습니다 */
 #pg.pg-m2.pg-qt .pgqgrid{left:50%;right:auto;transform:translateX(-50%);width:min(78%,260px)}
 /* 트래킹이 켜지면 배지는 위 모서리로 — 이름(가운데 띠)과 그리드(아래 띠) 사이에 겹치지 않게 높이를 고정합니다 */
-#pg.pg-qt .pgkind{bottom:auto;top:0;height:7px;line-height:7px;font-size:6.4px}
+#pg.pg-qt .pgkind{margin:1px 0 0;height:7px;line-height:7px;font-size:6.4px}
 /* 꽉 채우기(pg-full)는 행 높이를 1fr 로 나눠 쓰므로 min-height 를 주지 않습니다(주면 행이 겹침) */
 #pg.pg-qt:not(.pg-full) .pgrow{min-height:calc(var(--pgrh) + 12px)}
 #pg.pg-qt .pgrows{gap:3px}
@@ -3728,13 +3748,9 @@ function computeAsOf(date) {
       kind: GUEST.has(s.name) ? 'guest' : (REGULAR.has(s.name) ? 'regular' : 'guest'),
     });
   }
-  const cmp = (a, b) => {
-    if (b.rate !== a.rate) return b.rate - a.rate;
-    if (b.w !== a.w) return b.w - a.w;
-    const ar = a.lead ? a.lead.rate : -1, br = b.lead ? b.lead.rate : -1;
-    if (br !== ar) return br - ar;
-    return NAME_ORDER(a.name, b.name);
-  };
+  /* 2026-12-12 순위 규칙 — ① 승률 내림차순 ② 같은 승률이면 그 기간에 더 많이 출전한(주수가 많은) 선수 우선
+     ③ 1·2차까지 모두 같으면 공동 순위(다음 순위는 건너뜀). 이름순은 표시 순서만 정합니다. */
+  const cmp = (a, b) => (b.rate - a.rate) || (b.weeks - a.weeks) || NAME_ORDER(a.name, b.name);
   const regs = all.filter(p => p.kind === 'regular' && p.weeks > 0).sort(cmp);
   const guests = all.filter(p => p.kind === 'guest' && p.weeks > 0).sort(cmp);
   const byName = new Map(all.map(p => [p.name, p]));
@@ -4137,10 +4153,24 @@ function renderResult() {
 }
 
 /* ---------------- rank ---------------- */
+/* 공동 순위(2026-12-12) — 정렬된 목록에서 keyFn 값이 같은 줄은 같은 등수를 주고,
+   그다음 등수는 건너뜁니다(예: 1·1·1·4). 이름순은 표시 순서일 뿐 등수를 나누지 않습니다. */
+function assignRanks(list, keyFn) {
+  for (let i = 0; i < list.length; i++) {
+    const k = keyFn(list[i]);
+    list[i].rank = (i > 0 && keyFn(list[i - 1]) === k) ? list[i - 1].rank : i + 1;
+  }
+  const cnt = {};
+  list.forEach(function (p) { cnt[p.rank] = (cnt[p.rank] || 0) + 1; });
+  list.forEach(function (p) { p.tieN = cnt[p.rank]; p.joint = p.tieN > 1; });
+  return list;
+}
+/* 승률·출전 주수가 모두 같은지 — 표시 승률(소수 1자리)과 출전 주수로 비교합니다. */
+const rateTieKey = function (p) { return pct(p.rate) + '|' + p.weeks; };
 function memberRow(p, q, rank) {
   /* 2026-12-11 — 이름 아래 `팀장 N승 N패` 보조 줄은 뻤습니다(팀장 전적은 `팀장승률` 탭에서 한 번에). */
-  return `<button class="rrow ${rank <= 3 ? 'p' + rank : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 개인 전적 보기">
-    <span class="rk">${rank}</span>
+  return `<button class="rrow ${rank <= 3 ? 'p' + rank : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} ${p.joint ? '공동 ' : ''}${rank}위 개인 전적 보기"${p.joint ? ` title="공동 ${rank}위 — 승률·출전 주수가 같습니다(같은 등수 ${p.tieN}명)"` : ''}>
+    <span class="rk${p.joint ? ' tie' : ''}">${rank}</span>
     <span class="nm"><span class="nn">${hl(p.name, q)}</span></span>
     <span class="wk">${p.weeks}주</span>
     <span class="rec">${p.w}승 ${p.l}패</span>
@@ -4172,21 +4202,25 @@ function renderRank() {
     : (bd === LATEST.date ? '최종 승률' : (ST.n ? `${ST.n}주차까지 승률` : '기록 없음'));
   $('#critInner').innerHTML = `<div class="crit"><b>정규 순위 산정</b> — 전체 경기 수 <b>${DATA.criteria.minRate}% 이상</b> 참여자만 정규 순위에 들어갑니다.
       (지금은 <b>${ST.n ? `${ST.n}주 중 ${ST.minWeeks}주 이상` : '기록 없음'}</b>)
-      <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 동률 시 다승</span><span class="pill">③ 팀장 승률</span><span class="pill">④ 가나다 순</span></div></div>
+      <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 같은 승률이면 출전 주수 많은 선수</span><span class="pill">③ 그래도 같으면 공동 순위</span></div>
+      <div class="legend"><span>승률이 같으면 <b>그 기간에 더 많이 나온 선수</b>가 위, 출전 주수까지 같으면 <b>같은 등수(공동)</b>로 적고 다음 등수를 건너뜁니다(예: 1·1·1·4).</span></div></div>
       <div class="legend"><span>팀장 전적은 <b>팀장승률</b> 탭</span><span>🔥 개근 표시는 개인 카드에서</span><span>이름을 누르면 개인 전적 카드</span></div>`;
   $('#outRight').textContent = `${ST.minWeeks}주 미만`;
   $('#absentLine').innerHTML = DATA.absent.length ? `미출전 정회원 ${DATA.absent.length}명 · ${DATA.absent.map(esc).join(', ')}` : '';
   // 검색 필터
   const f = p => !Q || p.name.includes(Q);
-  const regs = ST.regular.filter(f), outs = ST.outsiders.filter(f), gs = ST.guests.filter(f);
-  $('#memberRows').innerHTML = regs.length ? regs.map((p, i) => memberRow(p, Q, ST.regular.indexOf(p) + 1)).join('')
+  /* 등수는 검색으로 걸러지기 전 전체 목록에 먼저 매깁니다(검색해도 원래 등수가 보이도록). */
+  const regs = assignRanks(ST.regular, rateTieKey).filter(f);
+  const outs = assignRanks(ST.outsiders, rateTieKey).filter(f);
+  const gs = assignRanks(ST.guests, rateTieKey).filter(f);
+  $('#memberRows').innerHTML = regs.length ? regs.map(p => memberRow(p, Q, p.rank)).join('')
     : `<div class="nores">${Q ? '해당 이름의 정규 순위 선수가 없습니다.' : `아직 ${ST.minWeeks}주를 채운 선수가 없습니다.`}</div>`;
   $('#q').placeholder = `이름 검색 · ${bd === LATEST.date ? '정규' : '순위권'} ${ST.regular.length} · 순위 외 ${ST.outsiders.length} · 게스트 ${ST.guests.length}`;
   $('#outRows').innerHTML = outs.length ? outs.map(p => {
     const prog = Math.round(p.weeks / ST.minWeeks * 100);
     const soon = p.need === 1;
     return `<button class="otile" data-person="${esc(p.name)}">
-      <span class="rk">${ST.outsiders.indexOf(p) + 1}</span>
+      <span class="rk${p.joint ? ' tie' : ''}">${p.rank}</span>
       <span><span class="nn">${hl(p.name, Q)}</span>
         <span class="meta">${p.weeks}주 · ${p.w}승 ${p.l}패 · ${pct(p.rate)}%</span>
         <span class="prog"><i style="width:${prog}%"></i></span></span>
@@ -4194,11 +4228,13 @@ function renderRank() {
   }).join('') : `<div class="nores">${Q ? '해당 이름의 순위 외 선수가 없습니다.' : '순위 외 선수가 없습니다.'}</div>`;
   $('#cntOut').textContent = `${outs.length}/${ST.outsiders.length}명`;
   // 팀장 전적 — 컴팩트 리스트 (2026-12-11 `팀장승률` 탭)
-  const leads = ST.regular.concat(ST.outsiders).filter(p => p.lead && f(p))
-    .sort((a, b) => b.lead.rate - a.lead.rate || b.lead.w - a.lead.w || NAME_ORDER(a.name, b.name));
+  /* 2026-12-12 — ① 팀장 승률 내림차순 ② 같은 승률이면 팀장으로 더 많이 나온(주수가 많은) 선수 우선 ③ 공동 순위 */
+  const leads = assignRanks(ST.regular.concat(ST.outsiders).filter(p => p.lead && f(p))
+    .sort((a, b) => b.lead.rate - a.lead.rate || b.lead.weeks - a.lead.weeks || NAME_ORDER(a.name, b.name)),
+    p => pct(p.lead.rate) + '|' + p.lead.weeks);
   $('#leadCards').innerHTML = leads.length ? '<div class="lhead"><span>#</span><span>선수</span><span>팀장</span><span>전적</span><span>승률</span></div>'
-    + leads.map((p, i) => `<button class="leadrow ${i === 0 ? 'best' : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 팀장 전적 ${p.lead.w}승 ${p.lead.l}패 ${pct(p.lead.rate)}% — 개인 카드 열기">
-      <span class="rk">${i + 1}</span>
+    + leads.map(p => `<button class="leadrow ${p.rank === 1 ? 'best' : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} ${p.joint ? '공동 ' : ''}팀장 전적 ${p.lead.w}승 ${p.lead.l}패 ${pct(p.lead.rate)}% — 개인 카드 열기"${p.joint ? ` title="공동 ${p.rank}위 — 팀장 승률·팀장 출전 주수가 같습니다(같은 등수 ${p.tieN}명)"` : ''}>
+      <span class="rk${p.joint ? ' tie' : ''}">${p.rank}</span>
       <span class="nn">${hl(p.name, Q)}</span>
       <span class="lw">${p.lead.weeks}주</span>
       <span class="rec">${p.lead.w}승 ${p.lead.l}패</span>
@@ -4206,10 +4242,11 @@ function renderRank() {
       <span class="bar"><i style="width:${Math.max(2, Math.min(100, p.lead.rate))}%"></i></span></button>`).join('')
     : '<div class="nores">팀장 기록이 없습니다.</div>';
   $('#leadScope').innerHTML = (bd === LATEST.date ? '최종' : short(bd) + ' 기준')
-    + ` · 팀장 ${leads.length}명 · 팀장으로 출전한 경기만`;
+    + ` · 팀장 ${leads.length}명 · 팀장으로 출전한 경기만`
+    + (leads.some(p => p.joint) ? ' · 같은 승률이면 팀장 출전 주수가 많은 선수 우선' : '');
   // 게스트
-  $('#guestRows').innerHTML = gs.length ? gs.map((p, i) => `<button class="grow" data-person="${esc(p.name)}">
-      <span class="rk" style="font-size:11.5px">${i + 1}</span>
+  $('#guestRows').innerHTML = gs.length ? gs.map(p => `<button class="grow" data-person="${esc(p.name)}">
+      <span class="rk${p.joint ? ' tie' : ''}" style="font-size:11.5px">${p.rank}</span>
       <span><span class="nn">${hl(p.name, Q)}</span>
         <span class="d">${personDates(p.name, basisDate()).join(', ')}</span></span>
       <span class="rec">${p.w}승 ${p.l}패</span>
@@ -4725,9 +4762,11 @@ function renderQm(date) {
     rows.push({ name: r.name, v: v, n: (QSORT === 'all' ? r.tot.n : (r.per[+QSORT] || { n: 0 }).n),
       r: r, rate: s ? s.rate : null, w: s ? s.w : 0, l: s ? s.l : 0 });
   });
+  /* 2026-12-12 — ① 평균 득실 내림차순 ② 같은 값이면 표본 경기 수가 많은 선수 우선 ③ 공동 순위 */
   rows.sort(function (a, b) {
-    return (b.v - a.v) || (b.n - a.n) || (b.rate - a.rate) || NAME_ORDER(a.name, b.name);
+    return (b.v - a.v) || (b.n - a.n) || NAME_ORDER(a.name, b.name);
   });
+  assignRanks(rows, function (r) { return (Math.round(r.v * 10) / 10).toFixed(1) + '|' + r.n; });
   const qWeeks = ws.filter(function (w) { return (w.quarters || []).length; });
   $('#hRank').textContent = '쿼터별 득실차';
   $('#rankScope').textContent = (date === LATEST.date ? '최종' : short(date) + ' 기준') +
@@ -4739,16 +4778,17 @@ function renderQm(date) {
       lab + (QSORT === k ? ' <span class="c">▼</span>' : '') + '</button>';
   }).join('');
   const maxAbs = rows.reduce(function (m, r) { return Math.max(m, Math.abs(r.v)); }, 0) || 1;
-  $('#qmRows').innerHTML = rows.length ? rows.map(function (r, i) {
+  $('#qmRows').innerHTML = rows.length ? rows.map(function (r) {
     const qs = avail.map(function (q) {
       const v = qVal(r.r, String(q));
       return q + 'Q ' + (v == null ? '—' : sgn(v));
     }).join(' · ');
     const all = qVal(r.r, 'all');
     const barW = Math.max(2, Math.min(50, Math.abs(r.v) / maxAbs * 50));
-    return '<button class="qrow' + (i < 3 ? ' p' + (i + 1) : '') + '" data-person="' + esc(r.name) + '" ' +
-      'aria-label="' + esc(r.name) + ' 쿼터별 평균 득실 ' + sgn(r.v) + ' — 개인 카드 열기">' +
-      '<span class="rk">' + (i + 1) + '</span>' +
+    return '<button class="qrow' + (r.rank <= 3 ? ' p' + r.rank : '') + '" data-person="' + esc(r.name) + '" ' +
+      'aria-label="' + esc(r.name) + ' ' + (r.joint ? '공동 ' : '') + r.rank + '위 쿼터별 평균 득실 ' + sgn(r.v) + ' — 개인 카드 열기"' +
+      (r.joint ? ' title="공동 ' + r.rank + '위 — 평균 득실·표본 경기 수가 같습니다(같은 등수 ' + r.tieN + '명)"' : '') + '>' +
+      '<span class="rk' + (r.joint ? ' tie' : '') + '">' + r.rank + '</span>' +
       '<span class="nn">' + (r.r.captain ? '👑' : '') + esc(r.name) + '</span>' +
       '<span class="qn">' + r.n + '경기</span>' +
       '<span class="qv ' + qCls(r.v) + '">' + sgn(r.v) + '</span>' +
@@ -4826,7 +4866,7 @@ function potmCalc(month) {
       margin: margin, ms: mScore, qn: q ? q.tot.n : 0, score: rate * 0.6 + mScore * 0.4,
       team: team, cap: a.caps > 0 });
   });
-  /* 동점 기준 — 종합점수 → 출전 경기 수 → 승률 → 평균 득실차 → 이름순(표시 순서만) */
+  /* 동점 기준(2026-12-12) — 종합점수 → 출전 경기 수 → 공동 순위. 아래 승률·평균 득실차·이름은 표시 순서만 정합니다. */
   rows.sort(function (a, b) {
     return (b.score - a.score) || (b.games - a.games) || (b.rate - a.rate)
       || ((b.margin == null ? -1e9 : b.margin) - (a.margin == null ? -1e9 : a.margin))
@@ -4854,12 +4894,10 @@ function potmCalc(month) {
   return { list: list, qual: qual, games: diff.games, weeks: ws.length,
     minGames: minGames, maxGames: maxGames };
 }
-/* 두 선수의 순위 기준이 완전히 같은가 — 종합점수·출전·승률·평균 득실차 */
+/* 두 선수의 순위 기준이 완전히 같은가 — 2026-12-12: 종합 점수(표시 소수 1자리) → 그 달 출전 경기 수.
+   승률·평균 득실차는 종합 점수에 이미 반영되므로 등수를 가르는 기준에서 뺐습니다. */
 function potmSameRank(a, b) {
-  const eq = function (x, y) { return Math.abs(x - y) < 1e-9; };
-  if (!eq(a.score, b.score) || a.games !== b.games || !eq(a.rate, b.rate)) return false;
-  if (a.margin == null || b.margin == null) return a.margin == b.margin;
-  return eq(a.margin, b.margin);
+  return a.score.toFixed(1) === b.score.toFixed(1) && a.games === b.games;
 }
 function potmNum(p) {
   const pf = effProfile(p.name) || {};
@@ -4936,7 +4974,7 @@ function renderPotm() {
     '경기 이상</b> ' + r.qual.length + '명이 후보입니다. 종합 = ' +
     '월간 <b>승률 60% + 평균 득실차 40%</b>(±20점 → 0~100 환산 · ' +
     '쿼터 기록이 없는 경기는 중립 50). ' +
-    '<b>종합·출전·승률·평균 득실차가 모두 같으면 등수를 나누지 않고 공동 순위</b>(예: 공동 1위 1 · 공동 6위 6)로 표시하며, ' +
+    '<b>종합 점수와 그 달 출전 경기 수가 같으면 등수를 나누지 않고 공동 순위</b>(예: 공동 1위 1 · 공동 6위 6)로 표시하며, ' +
     '이름순은 표시 순서일 뿐입니다. 공동 1위는 이름 버튼으로 각 선수의 2K 카드를 열 수 있습니다.';
 }
 function renderHigh(date) {
@@ -5744,17 +5782,24 @@ function clearBits() { try { localStorage.removeItem(LSKEY); } catch (e) { } }
    kind: '기능' | '기록' | '오픈' — 매주 경기 결과·누적 승률 반영은 '기록'으로 남깁니다.
    선수 개인정보(키·넘버·포지션·장단점) 수정 내역은 이 목록에 넣지 않습니다. */
 const UPDATES = [
+  { date: '2026-12-12', kind: '기능', title: '동순위·참석 수 우선 정렬 · 팀 구성 🎨 팀색상 변경 · 게스트 배지 위치 · 테마 5종 개편 · 12/12 경기영상', items: [
+      '🏅 [최종 승률] 순위 규칙을 통일했습니다 — ① 해당 지표(개인승률·팀장승률·쿼터별 득실차·이달의 선수 종합점수) 내림차순 → ② 그 기간에 <b>더 많이 출전한(주수가 많은)</b> 선수 우선 → ③ 1·2차까지 같으면 <b>공동 순위</b>로 적고 다음 순위를 건너뜁니다(예: 1·1·1·4). 공동 등수 숫자에는 짧은 밑줄을 그었습니다',
+      '⚖️ [팀 구성 추천] 결과 화면 위에 <b>🔄 다른 조합 보기(2/3) + 🎨 팀색상 변경(1/3)</b>을 한 줄 2:1로 나란히 — 팀색상은 <b>팀 인원 구성은 그대로 두고</b> 팀별 색(화이트·블랙·형광)만 다음 조합으로 바꾸며, 카드 배지·왼쪽 테두리·<b>왜 이렇게 나눴나</b> 요약 문구까지 바로 함께 바뀝니다',
+      '🏷 [경기 진행] <b>게스트·게스트(첫출전)</b> 배지를 칸 위/아래 모서리에서 <b>선수 이름 바로 아래(2px)</b>로 옮겼습니다 — 게스트가 없는 줄에도 같은 높이의 빈 자리를 두어 모든 선수 <b>이름이 같은 높이</b>에 서고, 배지는 이름 칸 안에만 있어 <b>출전·휴식 알약과 겹치지 않습니다</b>',
+      '🎨 [경기 진행 설정 → 테마] <b>밝은·🏀 코트·📄 페이퍼</b>를 빼고, 중간과 비슷한 눈부심 적은 중명도 다크 톤 <b>네이비·차콜·포레스트</b>를 넣었습니다 — 테마는 <b>어두운 · 중간 · 네이비 · 차콜 · 포레스트 5종</b>. 예전에 저장된 밝은·코트·페이퍼는 <b>중간</b>으로 자동 폴백합니다',
+      '▶ [12/12 11주차] 유튜브 <b>`2026.12.12` 재생목록</b>(1·2·3경기)을 연결해 경기 결과 카드의 <b>경기 영상 보기</b>로 바로 볼 수 있습니다'
+    ] },
   { date: '2026-12-12', kind: '기능', title: '상단 로고·팀명 클릭 범위 확대 · 경기 진행 ●블랙·○화이트 사각 박스 배지', items: [
       '🖱 [상단] 로고만 누르면 되던 <b>구장 안내(길찾기) 팝업</b>을 <b>`[로고] 리버스 REVERSE 🎄` 묶음 전체</b>에서 열립니다 — 글씨·영문·트리 어느 곳을 눌러도 같은 팝업이 뜨고, 오른쪽 유튜브 아이콘과 헤더의 빈 여백은 그대로입니다',
       '⚫⚪ [경기 진행] <b>`●블랙` · `○화이트`</b> 배지를 알약(border-radius:999px)에서 <b>둥근 모서리 사각 박스(7px)</b>로 통일 — 우측 명단 머리글 · 좌측 상단 팀 칩 · 하단 팀 전적 박스 <b>세 곳 모두 같은 패딩(좌우 .52em) · 높이(1.6em) · 라운드(7px)</b> 규격입니다',
-      '🎨 <b>블랙 = 진한 차콜 배경 + 흰 글씨 + 은은한 테두리</b>, <b>화이트 = #EDF2F7→#E2E8F0 배경 + #0F172A 글씨</b> — 테마 5종(어두운·중간·밝은·코트·페이퍼)에서 블랙↔화이트 대비를 유지합니다',
+      '🎨 <b>블랙 = 진한 차콜 배경 + 흰 글씨 + 은은한 테두리</b>, <b>화이트 = #EDF2F7→#E2E8F0 배경 + #0F172A 글씨</b> — 테마 5종 전부에서 블랙↔화이트 대비를 유지합니다',
       '🏀 3파전도 같은 규격 — 형광 배지를 더해 세 팀이 같은 사각 박스로 보이고, 폰 세로 3열처럼 머리글이 좁을 때는 색 점을 빼 팀명이 잘리지 않습니다'
     ] },
   { date: '2026-12-11', kind: '기능', title: '승률 3탭(개인·팀장·쿼터) · 시즌 하이라이트 3카드 · 경기 진행 블랙/화이트 구분 · 부상 결장 표기', items: [
       '🏆 [최종 승률]을 <b>[개인승률] [팀장승률] [쿼터별 득실차]</b> 3탭으로 — 페이지 아래 따로 있던 <b>👑 팀장 전적</b> 섹션을 <b>팀장승률</b> 탭으로 옮겨 같은 목록이 두 번 나오지 않습니다',
       '🧹 [개인승률] 탭은 선수 이름 아래 <b>팀장 N승 M패</b> 보조 줄을 없애 한 줄로 깔끔하게 — 팀장 기록은 팀장승률 탭에서 한 번에 봅니다',
       '🎖️ [시즌 하이라이트]를 <b>개인승률 · 팀장승률 · 쿼터별 득실차</b> 3카드로 — 개인승률 카드에 <b>최다승</b>을, 쿼터 카드에 <b>2위</b>를 작은 보조 줄로 넣어 375px 폰에서도 글자가 꺾이지 않습니다',
-      '⚫⚪ [경기 진행] 블랙·화이트 팀 구분 — 우측 명단 머리글·좌측 상단 팀 칩·하단 팀 순위 막대를 모두 블랙과 같은 <b>어두운 톤</b>으로 두고, <b>화이트 팀은 `○화이트` 이름만 밝은 슬레이트 알약</b>(border-radius:999px · #EDF2F7~#E2E8F0 + #0F172A 글씨)으로 감쌌습니다 — 태블릿 어두운 화면에서 넓은 순백 면이 눈부시지 않고, <b>테마 5종(어두운·중간·밝은·코트·페이퍼)</b> 모두에서 구분이 유지됩니다',
+      '⚫⚪ [경기 진행] 블랙·화이트 팀 구분 — 우측 명단 머리글·좌측 상단 팀 칩·하단 팀 순위 막대를 모두 블랙과 같은 <b>어두운 톤</b>으로 두고, <b>화이트 팀은 `○화이트` 이름만 밝은 슬레이트 알약</b>(border-radius:999px · #EDF2F7~#E2E8F0 + #0F172A 글씨)으로 감쌌습니다 — 태블릿 어두운 화면에서 넓은 순백 면이 눈부시지 않고, <b>테마 5종 전부</b>에서 구분이 유지됩니다',
       '🔠 [경기 진행] <b>블랙·화이트 팀 명칭</b>을 더 굵고 크게 — 폰 세로 9.9→13px, 하단 팀 순위 이름도 9.8→13px 이상으로 키우고 칸이 모자라면 자동으로 줄입니다',
       '🚑 [출석부] 부상으로 빠진 정회원 1명을 <b>11/28 주차부터 부(부상)</b>로 표시 — 실제 경기 결과지에 다시 나오기 전까지 부상으로 유지하고 구간 합계도 불 대신 부로 셉니다'
     ] },
@@ -6654,7 +6699,15 @@ function togglePick(name) {
    짝꿍(동반) 승률까지 함께 점수화해 가장 대등한 조합을 찾습니다.
    계산은 브라우저 안에서만 하며 결과를 외부로 보내지 않습니다. */
 (function () {
+  /* 2026-12-12 — `🎨 팀색상 변경`: 팀 인원 구성은 그대로 두고 팀별 색(이름)만 다음 조합으로 바꿉니다.
+     경기 진행·매치 프리뷰가 아는 리버스 팀 색(화이트·블랙·형광) 안에서만 순환합니다. */
   var T_TEAMS = { 3: ['화이트', '블랙', '형광'], 2: ['화이트', '블랙'] };
+  var T_SETS = {
+    3: [['화이트', '블랙', '형광'], ['블랙', '형광', '화이트'], ['형광', '화이트', '블랙'], ['블랙', '화이트', '형광']],
+    2: [['화이트', '블랙'], ['블랙', '화이트'], ['형광', '블랙'], ['화이트', '형광']]
+  };
+  var T_SETI = { 3: 0, 2: 0 };
+  function tTeamNames(m) { var sets = T_SETS[m] || T_SETS[3]; return sets[(T_SETI[m] || 0) % sets.length]; }
   var T_TONE = {
     '블랙': ['#141922', '#eef2f8', '#4a5468'],
     '레드': ['#3a1116', '#ffd9dc', '#a3323c'],
@@ -6990,7 +7043,7 @@ function togglePick(name) {
 
   /* ---- 결과 화면 ---- */
   function tTeamCard(list, ti, info, a, statOn) {
-    var names = T_TEAMS[TMODE], nm = names[ti] || ('팀' + (ti + 1));
+    var names = tTeamNames(TMODE), nm = names[ti] || ('팀' + (ti + 1));
     var tone = T_TONE[nm] || T_TONE['블랙'];
     var sorted = list.slice().sort(function (x, y) {
       var sx = info[x].score, sy = info[y].score;
@@ -7040,7 +7093,7 @@ function togglePick(name) {
       + '</div>';
   }
   function tWhyHtml(r, statOn) {
-    var ag = r.ag, names = T_TEAMS[TMODE], m = TMODE;
+    var ag = r.ag, names = tTeamNames(TMODE), m = TMODE;
     var avgs = [], lines = [];
     ag.forEach(function (a) { if (a.avg != null) avgs.push(a.avg); });
     var spread = avgs.length > 1 ? Math.max.apply(null, avgs) - Math.min.apply(null, avgs) : 0;
@@ -7130,7 +7183,7 @@ function togglePick(name) {
       return '<div class="pcard warn"><div class="prow1"><span class="plabel">인원 부족</span><b class="pval none">' + n + '명</b></div>'
         + '<div class="pmeta">최소 <b>' + minN + '명</b> 이상 선택해야 ' + m + '파전 팀 구성이 가능합니다 (현재 ' + n + '명 · ' + (minN - n) + '명 더 필요)</div></div>';
     }
-    var r = tCompute(), statOn = tStatOn(), names = T_TEAMS[m];
+    var r = tCompute(), statOn = tStatOn(), names = tTeamNames(m);
     var ag = r.ag, avgs = [];
     ag.forEach(function (a) { if (a.avg != null) avgs.push(a.avg); });
     var spread = avgs.length > 1 ? Math.max.apply(null, avgs) - Math.min.apply(null, avgs) : 0;
@@ -7142,10 +7195,13 @@ function togglePick(name) {
       + '<span class="tn">' + n + '명 · ' + T_BASIS_LABEL[tBasisNow()] + ' 기준</span>'
       + (r.manual ? '<span class="pbadge low" style="margin-left:6px" title="선수를 직접 옮긴 구성입니다">수동 조정</span>' : '')
       + '<span class="pbadge ' + grade[1] + '" style="margin-left:auto">' + grade[0] + '</span></div>'
+      /* 2026-12-12 — 한 줄 2:1 — 🔄 다른 조합 보기(2fr) + 🎨 팀색상 변경(1fr).
+         팀색상은 인원 구성을 그대로 두고 팀별 색만 순환합니다(카드 배지·왼쪽 테두리·`왜 이렇게 나눴나` 문구까지 함께). */
       + '<div class="tcyc"><span class="tcycn">후보 <b>' + ((r.idx || 0) + 1) + '</b>/' + (r.list ? r.list.length : 1) + '</span>'
-      + (r.list && r.list.length > 1
-        ? '<button type="button" class="tcycb" data-tnext="1" title="같은 기준에서 다음으로 균형이 좋은 조합을 보여 줍니다">🔄 다른 조합 보기</button>'
-        : '') + '</div>';
+      + '<button type="button" class="tcycb" data-tnext="1" title="같은 기준에서 다음으로 균형이 좋은 조합을 보여 줍니다"'
+      + ((r.list && r.list.length > 1) ? '' : ' disabled') + '>🔄 다른 조합 보기</button>'
+      + '<button type="button" class="tcycb tcolorb" data-tcolor="1" title="팀 인원 구성은 그대로 두고 팀 색(화이트·블랙·형광)만 바꿉니다">🎨 팀색상 변경</button>'
+      + '</div>';
     var cards = r.teams.map(function (t6, i) {
       return tTeamCard(t6, i, r.info, ag[i], statOn);
     }).join('');
@@ -7161,7 +7217,7 @@ function togglePick(name) {
     if (TSEL === null) TSEL = tRegular();
     var m = TMODE, n = TSEL.length;
     if (n < m * 5) return null;
-    var r = tCompute(), names = T_TEAMS[m], teams = [];
+    var r = tCompute(), names = tTeamNames(m), teams = [];
     for (var i = 0; i < m; i++) teams.push({ team: names[i], roster: r.teams[i].slice(), cap: '' });
     return { mode: m, teams: teams };
   };
@@ -7291,7 +7347,7 @@ function togglePick(name) {
     var cnt = $('#tCount');
     if (cnt) cnt.innerHTML = '<b>' + n + '</b>/' + T_MAX + '명';
     var mn = $('#tModeNote');
-    if (mn) mn.innerHTML = m + '파전 → <b>' + T_TEAMS[m].join(' · ') + '</b>'
+    if (mn) mn.innerHTML = m + '파전 → <b>' + tTeamNames(m).join(' · ') + '</b>'
       + (n >= m * 5 ? ' · 팀 인원 <b>' + tSizes(n, m).join(' · ') + '</b>명' : '')
       + ' · 최소 ' + (m * 5) + '명(' + m + '팀 × 5명)';
     var bn = $('#tBasisNote');
@@ -7573,6 +7629,14 @@ function togglePick(name) {
       }
       return;
     }
+    /* 🎨 팀색상 변경 — 인원 구성(누가 어느 팀인지)은 그대로, 팀별 색만 다음 조합으로 */
+    if (e.target.closest('[data-tcolor]')) {
+      var sets = T_SETS[TMODE] || T_SETS[3];
+      T_SETI[TMODE] = ((T_SETI[TMODE] || 0) + 1) % sets.length;
+      tPaint();
+      tMsg('팀 색상을 ' + tTeamNames(TMODE).join(' · ') + '로 바꿨습니다 — 인원 구성은 그대로입니다.');
+      return;
+    }
     var pf = e.target.closest('[data-tposf]');
     if (pf) {
       TPOSF = pf.getAttribute('data-tposf') || '';
@@ -7622,8 +7686,9 @@ const MP_FS = ['작게', '보통', '크게', '꽉차게'];
 const MP_SCALE_DEF = 2;                 /* 글씨 크기 기본값 — 크게(작게·보통·크게·꽉차게 4단계) */
 /* 글씨 크기 배율 — 화면에 꽉 차는 크기(크게)를 기준으로 보통 82% · 작게 64% */
 const MP_FS_MULT = [0.78, 1, 1.22, 1.46];
-const MP_THEMES = [['dark', '🌙', '어두운'], ['mid', '🌤', '중간'], ['light', '☀️', '밝은'],
-  ['court', '🏀', '코트'], ['paper', '📄', '페이퍼']];
+const MP_THEMES = [['dark', '🌙', '어두운'], ['mid', '🌤', '중간'], ['navy', '🌊', '네이비'],
+  ['charcoal', '🌑', '차콜'], ['forest', '🌲', '포레스트']];
+const MP_THEME_IDS = MP_THEMES.map(function (t) { return t[0]; });
 /* 태블릿(넓은 화면) 판정 — 이 폭 이상 + 짧은 변 560px 이상이면 화면 꽉 채우기 모드 */
 const MP_TAB_MIN_W = 700;
 const MP_TAB_MIN_SIDE = 560;            /* 폰을 가로로 돌린 화면(짧은 변 ~390px)은 이 모드를 타지 않습니다 — 기존 그대로 */
@@ -8436,7 +8501,8 @@ function mpPGSInit(m) {
 function mpSyncPGS(s, m) {
   /* 글씨 크기·테마 — 저장값이 없으면 기본 크게, 잘못된 값은 보통 테마로 정리 */
   if (s.scale == null || s.scale < 0 || s.scale > 3) s.scale = MP_SCALE_DEF;
-  if (['dark', 'mid', 'light', 'court', 'paper'].indexOf(s.theme) < 0) s.theme = 'dark';
+  /* 2026-12-12 — 없어진 밝은(light)·코트(court)·페이퍼(paper) 저장값은 중간(mid)으로 폴백 */
+  if (MP_THEME_IDS.indexOf(s.theme) < 0) s.theme = 'mid';
   s.quarters = s.quarters === 4 ? 4 : 3;
   if (m.mode === 3) s.games = 3;
   else s.games = Math.min(5, Math.max(1, s.games || 3));
@@ -9010,8 +9076,10 @@ function mpRostersHtml(m, s) {
       const pick = on ? (mpAssign.list.indexOf(n) + 1) : 0;
       const att = at[n] === 1 || at[n] === 2 ? at[n] : 0;
       const kind = mpKindOf(n);
+      /* 2026-12-12 — 게스트가 아닌 줄에도 같은 높이의 빈 자리를 두어 이름 높이가 흔들리지 않습니다. */
       const kb = kind === '첫출전' ? '<span class="pgkind f">게스트(첫출전)</span>'
-        : kind === '게스트' ? '<span class="pgkind g">게스트</span>' : '';
+        : kind === '게스트' ? '<span class="pgkind g">게스트</span>'
+        : '<span class="pgkind ph" aria-hidden="true"></span>';
       const M = (att === 2 || noRest) ? 0 : Math.min(rc[n] || 0, nQ);
       return '<div class="pgrow' + (att ? ' att' + att : '') + '" data-row-team="' + esc(t.team) + '" data-row-name="' + esc(n) + '"' +
         (att ? ' data-att="' + att + '"' : '') + '>' +
@@ -9060,7 +9128,7 @@ function mpHeaderHtml(m, s) {
 /* ⚙️ 설정 시트 — 상단 바에 늘어서 있던 옵션 버튼을 모두 여기에 모았습니다. */
 function mpSettingsHtml(m, s) {
   const fsi = mpFsLevel(s);
-  const th = ['dark', 'mid', 'light', 'court', 'paper'].indexOf(s.theme) >= 0 ? s.theme : 'dark';
+  const th = MP_THEME_IDS.indexOf(s.theme) >= 0 ? s.theme : 'mid';
   const note = '점수 칸을 눌러 <b>누적 점수</b>를 입력하세요(칸 아래는 그 쿼터의 쿼터점수) · 점수를 넣기 전 쿼터는 칸 아래 <b>게임시작</b>을 누르면 <b>진행중</b>이 되어 출전·휴식 집계에 바로 들어갑니다(승패·합계는 점수를 넣어야 반영, 다시 누르면 취소) · 인원 추가·삭제는 <b>매치 프리뷰 수정</b>에서만 가능합니다' +
     (m.mode === 2 ? ' · 쿼터 위 숫자는 그 쿼터에 <b>쉬는 번호</b>입니다' : ' · 오른쪽 알약은 위 <b>출전</b>·아래 <b>휴식</b> — 점수를 입력하거나 게임시작을 누르면 출전 쿼터(N)가 자동으로 늘고, 알약을 누르면 휴식이 0→1→…→N으로 올라 출전이 N−M으로 줄어듭니다(길게 누르면 −1)') + '.' +
     ' 선수 <b>이름을 짧게 탭</b>하면 기본 → 출석 → 불참으로 돌아가고(길게 누르거나 끌면 순서 이동), 매치업 헤더 <b>⇄</b> 는 세 경기 좌우 순서를 함께 바꿉니다.';
@@ -9302,11 +9370,9 @@ function mpTabFit(pg, body, s) {
     const h = q.getBoundingClientRect().height; if (h > chipH) chipH = h;
   });
   if (rh) {
-    /* 쿼터 트래킹이 켜지면 배지는 위·그리드는 아래 모서리에 겹쳐 뜨므로(absolute) 이름은
-       그리드 높이만 뺀 만큼만 쓰고, 배지 높이는 이름 자리에서 빼지 않습니다(2026-12-06). */
-    const extra = pg.classList.contains('pg-qt')
-      ? (chipH ? chipH + 3 : 0)
-      : ((kindH ? kindH + 2 : 0) + (chipH ? chipH + 1 : 0));
+    /* 2026-12-12 — 게스트 배지가 이름 아래 흐름에 들어와 이름·배지·쿼터칸이 세로로 쌓입니다.
+       셋이 다 들어갈 만큼만 이름 글씨를 줄입니다(잘림 방지). */
+    const extra = (kindH ? kindH + 2 : 0) + (chipH ? chipH + 1 : 0);
     vFit = Math.max(5, (rh - 3 - extra) / 1.18);
   }
   let wFit = 999;
@@ -9528,8 +9594,7 @@ function mpPaintProgress(keepScroll) {
   const pg = $('#pg'), m = MPS, s = PGS;
   if (!pg || !m || !s) return;
   /* 📄 페이퍼는 밝은 테마의 대비 보정 규칙을 함께 씁니다(light + paper) */
-  pg.className = 'open pg-' + (s.theme === 'paper' ? 'light pg-paper' : s.theme === 'light' ? 'light'
-    : s.theme === 'mid' ? 'mid' : s.theme === 'court' ? 'court' : 'dark') + ' pg-m' + m.mode;
+  pg.className = 'open pg-' + (MP_THEME_IDS.indexOf(s.theme) >= 0 ? s.theme : 'mid') + ' pg-m' + m.mode;
   pg.setAttribute('data-attstyle', String(mpAttStyle(s)));
   pg.classList.toggle('pg-tight', mpFsLevel(s) === 3);
   pg.classList.toggle('pg-qt', !!s.qTrack);
@@ -10302,11 +10367,15 @@ function mpPrint() {
 function mpPNGPalette(ink, theme) {
   if (ink) return { bg: '#ffffff', card: '#ffffff', card2: '#ffffff', line: '#000000',
     tx: '#000000', tx2: '#000000', tx3: '#000000', acc: '#000000', hi: '#000000', red: '#000000' };
-  return theme === 'light'
-    ? { bg: '#e7e3da', card: '#f3f0e8', card2: '#eae4d8', line: '#cfc7b6', tx: '#26221c', tx2: '#4a443a', tx3: '#6f675a', acc: '#a1520a', hi: '#17713f', red: '#b3261e' }
-    : theme === 'mid'
-    ? { bg: '#28303d', card: '#323c4c', card2: '#3b4657', line: '#4c586b', tx: '#eef2f8', tx2: '#b9c5d4', tx3: '#8c9aad', acc: '#ffc069', hi: '#4fe08f', red: '#ff8181' }
-    : { bg: '#0b1220', card: '#1b2534', card2: '#121b28', line: '#33415a', tx: '#f8fafc', tx2: '#a3b2c6', tx3: '#6b7c93', acc: '#fbbf24', hi: '#4ade80', red: '#f87171' };
+  /* 2026-12-12 — 테마 5종(어두운·중간·네이비·차콜·포레스트) 팔레트. 모르는 값은 어두운으로. */
+  const T = {
+    dark: { bg: '#0b1220', card: '#1b2534', card2: '#121b28', line: '#33415a', tx: '#f8fafc', tx2: '#a3b2c6', tx3: '#6b7c93', acc: '#fbbf24', hi: '#4ade80', red: '#f87171' },
+    mid: { bg: '#28303d', card: '#323c4c', card2: '#3b4657', line: '#4c586b', tx: '#eef2f8', tx2: '#b9c5d4', tx3: '#8c9aad', acc: '#ffc069', hi: '#4fe08f', red: '#ff8181' },
+    navy: { bg: '#1b2740', card: '#243352', card2: '#2c3e60', line: '#3b4f72', tx: '#e9f0fb', tx2: '#b6c6df', tx3: '#8798b6', acc: '#ffc069', hi: '#4fe08f', red: '#ff8181' },
+    charcoal: { bg: '#26292c', card: '#31353a', card2: '#3a3f45', line: '#4a5057', tx: '#eef1f4', tx2: '#bcc3cb', tx3: '#8f979f', acc: '#ffc069', hi: '#54dd94', red: '#ff8585' },
+    forest: { bg: '#1b2a24', card: '#243630', card2: '#2d423a', line: '#3a5449', tx: '#e9f5ee', tx2: '#b3cbbf', tx3: '#879f93', acc: '#ffcf70', hi: '#5fe3a0', red: '#ff8383' }
+  };
+  return T[theme] || T.dark;
 }
 const MP_PNG_TEAM = { '화이트': '#e8edf5', '블랙': '#8b98ad', '형광': '#c8ff3d' };
 /* 팀 점 — 원본은 팀 색, 잉크절약은 빈 원/검은 원/이중 원으로 구분 */
@@ -10352,9 +10421,10 @@ function mpPNGTotalRow(g, x0, cy, T, A, B, C, ink, F, tx, center, right) {
 }
 function mpPNGBuild(m, s, ink, themeOpt, orient) {
   const portrait = orient === 'v';
-  const light = (themeOpt === 'light' || themeOpt === 'mid') ? themeOpt
-    : (s.theme === 'light' ? 'light' : s.theme === 'mid' ? 'mid' : 'dark');
-  const C = mpPNGPalette(ink, light);
+  /* 2026-12-12 — 고른 사진 테마가 있으면 그 테마, 없으면 지금 화면 테마(삭제된 값은 중간)로 그립니다. */
+  const tone = (themeOpt && themeOpt !== 'auto') ? themeOpt
+    : (MP_THEME_IDS.indexOf(s.theme) >= 0 ? s.theme : 'mid');
+  const C = mpPNGPalette(ink, tone);
   const W = portrait ? 880 : 1240, PAD = portrait ? 28 : 36;
   const Q = s.quarters, mode = m.mode;
   const rosterMax = Math.max.apply(null, m.teams.map(function (t) { return t.roster.length; }));
@@ -10497,7 +10567,7 @@ function mpPNGBuild(m, s, ink, themeOpt, orient) {
     /* 세로 사진 — 팀 명단을 위아래로 펼쳐 이름을 크고 읽기 쉽게 둘니다. */
     m.teams.forEach(function (t) {
       const tone = MP_TONE[t.team] || MP_TONE['블랙'];
-      const tcol = ink ? C.tx : ((light !== 'dark' && t.team === '화이트') ? C.tx2 : tone[2]);
+      const tcol = ink ? C.tx : ((tone === 'mid' && t.team === '화이트') ? C.tx2 : tone[2]);
       tx(t.team, PAD + 2, y + 14, 15, tcol, 'left', 900);
       tx(t.roster.length + '명', W - PAD - 4, y + 14, 11, C.tx3, 'right', 700);
       let yy = y + 28;
@@ -10516,7 +10586,7 @@ function mpPNGBuild(m, s, ink, themeOpt, orient) {
   m.teams.forEach(function (t, ti) {
     const x = PAD + ti * (colW + 8), tone = MP_TONE[t.team] || MP_TONE['블랙'];
     /* 밝은 배경(중간·밝은)에서는 '화이트' 팀 이름이 묻히지 않도록 진한 색으로 */
-    const tcol = ink ? C.tx : ((light !== 'dark' && t.team === '화이트') ? C.tx2 : tone[2]);
+    const tcol = ink ? C.tx : ((tone === 'mid' && t.team === '화이트') ? C.tx2 : tone[2]);
     tx(t.team, x + 2, y + 14, 13, tcol, 'left', 900);
     tx(t.roster.length + '명', x + colW - 4, y + 14, 11, C.tx3, 'right', 700);
     let yy = y + 30;
@@ -13364,7 +13434,7 @@ function mpPNGRun() {
     const thb = t.closest('[data-pgtheme]');
     if (thb) {
       const v = thb.getAttribute('data-pgtheme');
-      if (['dark', 'mid', 'light', 'court', 'paper'].indexOf(v) < 0) return;
+      if (MP_THEME_IDS.indexOf(v) < 0) return;
       if (PGS.theme !== v) { PGS.theme = v; mpSavePGS(); mpPaintProgress(true); }
       return;
     }

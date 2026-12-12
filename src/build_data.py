@@ -350,9 +350,20 @@ print("플레이 장점·단점 포함 선수:", [p["name"] for p in members + o
                                 if "strengths" in p or "weaknesses" in p] or "없음")
 print("검증 오류:", errors if errors else "없음")
 
-# 순위 검증: 승률 desc, 다승 desc
-sorted_check = sorted(members, key=lambda p: (-p["rate"], -p["w"]))
-print("순위 일치:", [p["rank"] for p in sorted_check] == list(range(1, len(members) + 1)))
+# 순위 검증 (2026-12-12 규칙): ① 승률 내림차순 ② 같은 승률이면 그 기간에 더 많이 출전한(주수가 많은) 선수 우선
+#  ③ 1·2차까지 같으면 공동 순위로 적고 다음 순위를 건너뜁니다(예: 1·1·1·4). 이름순은 표시 순서만 정합니다.
+sorted_check = sorted(members, key=lambda p: (-p["rate"], -p["weeks"], p["name"]))
+_ranks, _prev, _prev_rank = [], None, 0
+for _i, _p in enumerate(sorted_check, 1):
+    _k = (round(_p["rate"], 1), _p["weeks"])
+    _r = _prev_rank if _prev == _k else _i
+    _ranks.append(_r)
+    _prev, _prev_rank = _k, _r
+_rank_ok = _ranks == [p["rank"] for p in sorted_check]
+print("순위 규칙(승률→출전 주수→공동 순위) 일치:", _rank_ok)
+if not _rank_ok:
+    print("  표:", [(p["name"], p["rank"]) for p in sorted_check])
+    print("  계산:", list(zip([p["name"] for p in sorted_check], _ranks)))
 
 # 예정 경기 프리뷰 — 주차별로 하나씩 쌓아 두는 목록입니다(PREVIEWS).
 #  · 결과지가 없는(=아직 치르지 않은) 가장 마지막 날짜 → data.preview 로 화면 '경기 결과' 자리에 표시
@@ -443,8 +454,8 @@ data = dict(
                     ranked=len(members), outsiders=len(outsiders), absent=len(absent)),
     period=dict(start="2026-10-03", end=PERIOD_END, weeks=TOTAL_WEEKS),
     criteria=dict(minRate=40, minWeeks=MIN_WEEKS, totalWeeks=TOTAL_WEEKS,
-                  tiebreak=["다승", "팀장 승률", "가나다 순"],
-                  text=f"전체 경기 수 40% 이상 참여자 정규 순위 집계 ({TOTAL_WEEKS}주 중 {MIN_WEEKS}주 이상)"),
+                  tiebreak=["참석(출전) 주수", "공동 순위"],
+                  text=f"전체 경기 수 40% 이상 참여자 정규 순위 집계 ({TOTAL_WEEKS}주 중 {MIN_WEEKS}주 이상) · 동률이면 더 많이 출전한 선수 우선, 그것까지 같으면 공동 순위"),
     members=members, outsiders=outsiders, absent=absent, guests=guests, weeks=weeks,
     attendance=dict(status=ATT_STATUS, override=ATT_OVERRIDE),
     leaders=[dict(name=p["name"], **p["lead"]) for p in members + outsiders if p["lead"]],
