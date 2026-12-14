@@ -48,7 +48,7 @@ button,select{font-family:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- hero (compact) ---------- */
-.hero{padding:18px 0 8px}
+.hero{padding:12px 0 4px}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.13em;
   text-transform:uppercase;color:var(--amber);font-weight:800;word-break:keep-all;
   background:rgba(255,122,24,.10);border:1px solid rgba(255,122,24,.28);
@@ -182,7 +182,7 @@ button,select{font-family:inherit;color:inherit}
 #secResult,#secRank,#secHigh,#secRoster,#secWeeks,#guestBox{scroll-margin-top:66px}
 
 /* ---------- 바로가기 탭 ---------- */
-.jump{display:flex;gap:5px;overflow-x:auto;margin:11px -14px 0;padding:0 14px 2px;
+.jump{display:flex;gap:5px;overflow-x:auto;margin:7px -14px 0;padding:0 14px 1px;
   scrollbar-width:none;-ms-overflow-style:none}
 .jump::-webkit-scrollbar{display:none}
 .jump a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:11.5px;font-weight:800;
@@ -194,20 +194,20 @@ button,select{font-family:inherit;color:inherit}
 
 /* ---------- week selector (sticky) ---------- */
 .selbar{position:sticky;top:0;z-index:50;display:flex;gap:7px;align-items:center;
-  margin:10px -14px 0;padding:8px 14px;
+  margin:6px -14px 0;padding:5px 14px;
   background:rgba(8,11,16,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)}
-.navbtn{flex:0 0 auto;width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);
+.navbtn{flex:0 0 auto;width:36px;height:34px;border-radius:10px;border:1px solid var(--line2);
   background:var(--card);color:var(--tx);font-weight:900;font-size:15px;cursor:pointer;line-height:1}
 .navbtn:disabled{opacity:.3;cursor:default}
 .selwrap{flex:1;position:relative;min-width:0}
 .selwrap select{width:100%;appearance:none;-webkit-appearance:none;background:var(--card);
   border:1px solid var(--line2);border-radius:11px;color:var(--tx);font-size:13px;font-weight:800;
-  padding:10px 30px 10px 11px;text-align:center;text-align-last:center;cursor:pointer}
+  padding:7px 26px 7px 10px;text-align:center;text-align-last:center;cursor:pointer}
 .selwrap select:focus{outline:none;border-color:rgba(255,122,24,.65);box-shadow:0 0 0 3px rgba(255,122,24,.14)}
 .selwrap::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);
   pointer-events:none;color:var(--tx3);font-size:11px}
-.latestbtn{flex:0 0 auto;height:40px;padding:0 11px;border-radius:11px;font-size:11.5px;font-weight:900;
+.latestbtn{flex:0 0 auto;height:34px;padding:0 10px;border-radius:10px;font-size:11.5px;font-weight:900;
   border:1px solid rgba(255,122,24,.45);background:rgba(255,122,24,.15);color:var(--amber);cursor:pointer}
 .latestbtn[hidden]{display:none}
 /* ---------- 맨 위로 (플로팅 ↑) ---------- */
@@ -469,7 +469,7 @@ button,select{font-family:inherit;color:inherit}
 .gxmarks span.mid i{color:#ffe6a8}
 
 /* ---------- 연도별 보기 (2026 · 전체 누적) ---------- */
-.yearbar{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:9px 0 0;padding:0 0 2px;scrollbar-width:none}
+.yearbar{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:6px 0 0;padding:0 0 1px;scrollbar-width:none}
 .yearbar::-webkit-scrollbar{display:none}
 .yearbar .ylab{flex:0 0 auto;font-size:10px;font-weight:900;color:var(--tx3);letter-spacing:.02em;margin-right:1px}
 .yearbar button{flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:900;color:var(--tx2);
@@ -486,11 +486,10 @@ button,select{font-family:inherit;color:inherit}
 .pastbanner b{color:#fff}
 
 /* ---------- section head ---------- */
-.shead{display:flex;align-items:baseline;gap:8px;margin:20px 0 9px;flex-wrap:wrap}
+.shead{display:flex;align-items:baseline;gap:8px;margin:10px 0 7px;flex-wrap:wrap}
 .shead h2{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-.01em}
 .shead .n{font-size:11.5px;color:var(--tx3);font-weight:700}
 .shead .right{margin-left:auto;font-size:11px;color:var(--tx3)}
-
 /* ---------- result card ---------- */
 .rcard{background:linear-gradient(160deg,#1b2634,#121a24);border:1px solid var(--line2);
   border-radius:18px;padding:10px 11px 10px;margin-top:4px}
@@ -542,6 +541,13 @@ details.mini[open]>summary .chev{transform:rotate(90deg)}
 .note{margin-top:9px;font-size:11.5px;color:var(--tx2);background:rgba(74,210,255,.06);
   border-left:2px solid rgba(74,210,255,.5);padding:7px 9px;border-radius:0 8px 8px 0}
 .note b{color:var(--cyan);font-size:10.5px;letter-spacing:.04em}
+/* 2026-12-15 ③ 매치 프리뷰 긴 설명 — 기본은 1줄, `상세 기준 보기` 토글로 펼침 */
+.note.pvn .pvn1{margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.note.pvn.open .pvn1{display:block;overflow:visible}
+.pvntog{margin-top:4px;height:23px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.06);color:var(--tx2);font-family:inherit;font-size:9.5px;font-weight:900;
+  cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.note.pvn.open .pvntog{background:rgba(255,122,24,.16);border-color:rgba(255,122,24,.45);color:#ffd6b0}
 .nosheet{padding:16px;text-align:center;color:var(--amber);font-size:12.5px;font-weight:700;
   background:rgba(255,209,102,.07);border:1px dashed rgba(255,209,102,.35);border-radius:12px;margin-top:6px}
 
@@ -2525,6 +2531,14 @@ body.tb-open{overflow:hidden}
 .qbar i.neg{right:50%;background:linear-gradient(90deg,#ff5c5c,rgba(255,92,92,.4))}
 .qbar::after{content:'';position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:rgba(255,255,255,.2)}
 .qsorts{margin-bottom:8px}
+/* 2026-12-15 ⑦ 기준 미달 회원 — 같은 표에 이어 붙임(흐린 톤 + `+N주` 칩) */
+.rrow.outl{background:rgba(255,179,71,.035)}
+.rrow.outl .rk,.rrow.outl .nm .nn,.rrow.outl .wk,.rrow.outl .rec{color:var(--tx2)}
+.rrow.outl .bar i{background:linear-gradient(90deg,rgba(255,179,71,.42),rgba(255,122,24,.26))}
+.needchip{display:inline-block;font-style:normal;font-size:9px;font-weight:900;line-height:1.15;letter-spacing:-.02em;
+  padding:1.5px 5px;border-radius:999px;color:#ffe0a0;background:rgba(255,179,71,.14);
+  border:1px solid rgba(255,179,71,.4);white-space:nowrap;margin-left:2px}
+.needchip.soon{color:#0b0c14;background:linear-gradient(96deg,#ffd166,#ffb347);border-color:transparent}
 
 /* ④ 시즌 하이라이트 — 2026-12-11 승률 3탭과 맞춘 3카드(개인·팀장·쿼터) */
 .hlgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}
@@ -2622,6 +2636,12 @@ body.tb-open{overflow:hidden}
 #outRows .otile .prog{height:2px;margin-top:1px}
 /* ④ 쿼터별 득실차 — 승률 표와 같은 컴팩트 밀도 */
 .qhead,.qrow{grid-template-columns:26px minmax(0,1fr) 42px 60px;gap:5px;padding:2px 10px 4px}
+/* 2026-12-15 ⑥ 쿼터 4열 — 폭을 꽉 채우고 수치 확대 */
+.qrow .q4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:2px 0 1px}
+.qrow .q4 .qc{min-width:0;text-align:center;border-radius:6px;background:rgba(255,255,255,.04);padding:2px 0 3px}
+.qrow .q4 .qc em{display:block;font-style:normal;font-size:8.5px;font-weight:800;color:var(--tx3);line-height:1.1}
+.qrow .q4 .qc b{display:block;font-size:13px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.qrow .q4 .qc b.pos{color:var(--green)} .qrow .q4 .qc b.neg{color:#ff7a6a} .qrow .q4 .qc b.zero{color:var(--tx3)}
 .qhead{padding:4px 10px}
 .qrow .rk{font-size:12px}
 .qrow.p1 .rk,.qrow.p2 .rk,.qrow.p3 .rk{font-size:14px}
@@ -3049,8 +3069,6 @@ body.tb-open{overflow:hidden}
       <div id="memberRows"></div>
     </div>
 
-    <div class="shead"><h2>순위 외</h2><span class="n" id="cntOut"></span><span class="right" id="outRight">커트라인 미만</span></div>
-    <div class="ranklist"><div id="outRows"></div></div>
     <p class="hint" id="absentLine"></p>
 
     <details class="box" id="guestBox">
@@ -3076,7 +3094,7 @@ body.tb-open{overflow:hidden}
       <p class="hint" id="qmScope"></p>
       <div class="sortrow qsorts" id="qmSort" role="group" aria-label="쿼터 정렬"></div>
       <div class="ranklist">
-        <div class="qhead"><span>순위</span><span>선수</span><span>표본</span><span>평균 득실</span></div>
+        <div class="qhead"><span>순위</span><span>선수 · 쿼터</span><span>표본</span><span>평균 득실</span></div>
         <div id="qmRows"></div>
       </div>
       <p class="hint" id="qmNote"></p>
@@ -3445,7 +3463,7 @@ body.tb-open{overflow:hidden}
    데이터를 갱신할 때는 src/data.json 을 고친 뒤 build_site.py 로 다시 암호화해 배포하세요.
    (index.html 직접 수정 금지 — 다음 빌드에서 덮어써집니다)
    ============================================================================ */
-const ENC_DATA = {"v":1,"kdf":"PBKDF2-SHA256","iter":100000,"zip":"gzip","salt":"TvrVnkSKSMl+hAEMJ6CO6Q==","iv":"mfVAohIttEQSxl2wzD7LeQ==","ct":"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","mac":"XPVXmNj/+SvkgkKMFkM1qSG6gWyjMOkUEWODgnSSifc="};
+const ENC_DATA = {"v":1,"kdf":"PBKDF2-SHA256","iter":100000,"zip":"gzip","salt":"QMdtfEZHCo70EZeBbeGSBw==","iv":"xPAT2Z/k484c5YZ5tk+IvQ==","ct":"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","mac":"Q5K9SmfNhuHip4jl36VrZURYdT7zOK7YmgU1SiyszHs="};
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -4077,10 +4095,27 @@ function renderPreview() {
     <div class="pvsub">${esc(venueText(pv.venue || ''))} · ${(pv.teams || []).length === 2 ? '2파전(3경기)' : '3파전(팀당 2경기)'} · ${nP}명 — 아직 치르지 않은 경기입니다.
       아래 <b>최종 승률·순위·누적</b>은 <b>${LATEST.date} ${weekNo(LATEST.date)}주 확정</b> 기준 그대로입니다.</div>
     ${teams}
-    ${pv.note ? `<div class="note" style="margin-top:11px"><b>NOTE</b> ${esc(pv.note)}</div>` : ''}
+    ${pv.note ? pvNoteHtml(pv.note) : ''}
     <div class="pvmini">📌 예상은 경기 전 기록입니다. 결과가 반영되면 <b>주간 결과 카드</b>에 이 프리뷰가 함께 보존되어 실제 결과와 비교됩니다.</div>
   </div>`;
 }
+
+/* 2026-12-15 ③ 매치 프리뷰 긴 설명은 기본 1줄로 접고 `상세 기준 보기`로 펼칩니다 */
+function pvNoteHtml(note) {
+  var t = String(note == null ? '' : note).trim();
+  if (!t) return '';
+  return '<div class="note pvn"><b>NOTE</b><p class="pvn1">' + esc(t) + '</p>'
+    + '<button type="button" class="pvntog" aria-expanded="false">상세 기준 보기 ▾</button></div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('.pvntog') : null;
+  if (!b) return;
+  var box = b.closest('.note.pvn');
+  if (!box) return;
+  var open = box.classList.toggle('open');
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? '상세 기준 접기 ▴' : '상세 기준 보기 ▾';
+});
 
 /* ---------------- result card ---------------- */
 /* ▶ 경기 영상 보기 — 회차에 유튜브 링크(data.json `week.youtube`)가 있을 때만 */
@@ -4167,6 +4202,19 @@ function assignRanks(list, keyFn) {
 }
 /* 승률·출전 주수가 모두 같은지 — 표시 승률(소수 1자리)과 출전 주수로 비교합니다. */
 const rateTieKey = function (p) { return pct(p.rate) + '|' + p.weeks; };
+/* 2026-12-15 ⑦ 기준 미달 회원 행 — 정규 표에 이어 붙이고 `+N주` 칩으로 구분 */
+function outMemberRow(p, q, rank) {
+  const need = p.need || 0;
+  const prog = Math.min(100, Math.round(p.weeks / Math.max(1, ST.minWeeks) * 100));
+  return `<button class="rrow outl" data-person="${esc(p.name)}" aria-label="${esc(p.name)} 기준 미달 ${rank}번째 — 개인 전적 보기">
+    <span class="rk">${rank}</span>
+    <span class="nm"><span class="nn">${hl(p.name, q)}<i class="needchip${need === 1 ? ' soon' : ''}">${need === 1 ? '+1주' : need ? '+' + need + '주' : '기준 미달'}</i></span></span>
+    <span class="wk">${p.weeks}주</span>
+    <span class="rec">${p.w}승 ${p.l}패</span>
+    <span class="rt ${rateClass(p.rate)}">${pct(p.rate)}%</span>
+    <span class="bar"><i style="width:${Math.max(2, prog)}%"></i></span>
+  </button>`;
+}
 function memberRow(p, q, rank) {
   /* 2026-12-11 — 이름 아래 `팀장 N승 N패` 보조 줄은 뻤습니다(팀장 전적은 `팀장승률` 탭에서 한 번에). */
   return `<button class="rrow ${rank <= 3 ? 'p' + rank : ''}" data-person="${esc(p.name)}" aria-label="${esc(p.name)} ${p.joint ? '공동 ' : ''}${rank}위 개인 전적 보기"${p.joint ? ` title="공동 ${rank}위 — 승률·출전 주수가 같습니다(같은 등수 ${p.tieN}명)"` : ''}>
@@ -4196,7 +4244,7 @@ function renderRank() {
   if (RANKCAT === 'qm') { renderQm(bd); return; }
   const total = CHRONO.filter(w => !w.noSheet && w.date <= bd).length;
   $('#rankScope').textContent = ST.n ? `${yearTag()} · ${bd === LATEST.date ? '최종' : short(bd) + ' 기준'} · ${ST.n}주 누적` : '결과지 없음';
-  $('#rankCount').textContent = `${bd === LATEST.date ? '정규' : '순위권'} ${ST.regular.length} · 순위 외 ${ST.outsiders.length} · 게스트 ${ST.guests.length}`;
+  $('#rankCount').textContent = `${bd === LATEST.date ? '정규' : '순위권'} ${ST.regular.length} · 기준 미달 ${ST.outsiders.length} · 게스트 ${ST.guests.length}`;
   $('#hRank').textContent = RANKCAT === 'lead'
     ? (bd === LATEST.date ? '팀장 승률' : (ST.n ? `${ST.n}주차까지 팀장 승률` : '팀장 기록 없음'))
     : (bd === LATEST.date ? '최종 승률' : (ST.n ? `${ST.n}주차까지 승률` : '기록 없음'));
@@ -4205,7 +4253,6 @@ function renderRank() {
       <div class="row"><span class="pill">① 참여율 ${DATA.criteria.minRate}%↑</span><span class="pill">② 같은 승률이면 출전 주수 많은 선수</span><span class="pill">③ 그래도 같으면 공동 순위</span></div>
       <div class="legend"><span>승률이 같으면 <b>그 기간에 더 많이 나온 선수</b>가 위, 출전 주수까지 같으면 <b>같은 등수(공동)</b>로 적고 다음 등수를 건너뜁니다(예: 1·1·1·4).</span></div></div>
       <div class="legend"><span>팀장 전적은 <b>팀장승률</b> 탭</span><span>🔥 개근 표시는 개인 카드에서</span><span>이름을 누르면 개인 전적 카드</span></div>`;
-  $('#outRight').textContent = `${ST.minWeeks}주 미만`;
   $('#absentLine').innerHTML = DATA.absent.length ? `미출전 정회원 ${DATA.absent.length}명 · ${DATA.absent.map(esc).join(', ')}` : '';
   // 검색 필터
   const f = p => !Q || p.name.includes(Q);
@@ -4213,20 +4260,12 @@ function renderRank() {
   const regs = assignRanks(ST.regular, rateTieKey).filter(f);
   const outs = assignRanks(ST.outsiders, rateTieKey).filter(f);
   const gs = assignRanks(ST.guests, rateTieKey).filter(f);
-  $('#memberRows').innerHTML = regs.length ? regs.map(p => memberRow(p, Q, p.rank)).join('')
-    : `<div class="nores">${Q ? '해당 이름의 정규 순위 선수가 없습니다.' : `아직 ${ST.minWeeks}주를 채운 선수가 없습니다.`}</div>`;
-  $('#q').placeholder = `이름 검색 · ${bd === LATEST.date ? '정규' : '순위권'} ${ST.regular.length} · 순위 외 ${ST.outsiders.length} · 게스트 ${ST.guests.length}`;
-  $('#outRows').innerHTML = outs.length ? outs.map(p => {
-    const prog = Math.round(p.weeks / ST.minWeeks * 100);
-    const soon = p.need === 1;
-    return `<button class="otile" data-person="${esc(p.name)}">
-      <span class="rk${p.joint ? ' tie' : ''}">${p.rank}</span>
-      <span><span class="nn">${hl(p.name, Q)}</span>
-        <span class="meta">${p.weeks}주 · ${p.w}승 ${p.l}패 · ${pct(p.rate)}%</span>
-        <span class="prog"><i style="width:${prog}%"></i></span></span>
-      <span class="cond ${soon ? 'soon' : ''}">${p.note}</span></button>`;
-  }).join('') : `<div class="nores">${Q ? '해당 이름의 순위 외 선수가 없습니다.' : '순위 외 선수가 없습니다.'}</div>`;
-  $('#cntOut').textContent = `${outs.length}/${ST.outsiders.length}명`;
+  /* 2026-12-15 ⑦ `순위 외` 별도 박스를 없애고 정규 달성자 다음에 기준 미달 회원을 이어 붙입니다(+N주 칩) */
+  const regHtml = regs.map(p => memberRow(p, Q, p.rank));
+  const outHtml = outs.map(p => outMemberRow(p, Q, ST.regular.length + p.rank));
+  $('#memberRows').innerHTML = (regHtml.length || outHtml.length) ? regHtml.join('') + outHtml.join('')
+    : `<div class="nores">${Q ? '해당 이름의 선수가 없습니다.' : `아직 ${ST.minWeeks}주를 채운 선수가 없습니다.`}</div>`;
+  $('#q').placeholder = `이름 검색 · ${bd === LATEST.date ? '정규' : '순위권'} ${ST.regular.length} · 기준 미달 ${ST.outsiders.length} · 게스트 ${ST.guests.length}`;
   // 팀장 전적 — 컴팩트 리스트 (2026-12-11 `팀장승률` 탭)
   /* 2026-12-12 — ① 팀장 승률 내림차순 ② 같은 승률이면 팀장으로 더 많이 나온(주수가 많은) 선수 우선 ③ 공동 순위 */
   const leads = assignRanks(ST.regular.concat(ST.outsiders).filter(p => p.lead && f(p))
@@ -4462,7 +4501,7 @@ function paintProfBadge(name) {
   el.innerHTML = html;
   el.hidden = !html;
   const play = $('#mPlay');   /* 신발사이즈·장점·단점 블록도 저장 즉시 갱신 */
-  if (play) play.innerHTML = profExtraHtml(pf);
+  if (play) play.innerHTML = profExtraHtml(pf, name);
 }
 /* 신발사이즈(선택) → 정회원 가입일(선택) → 플레이 장점·단점 순서로 표시합니다. 비어 있는 항목은 그리지 않습니다. */
 function shoeHtml(pf) {
@@ -4500,8 +4539,19 @@ function todayIso() {
   const d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
-function profExtraHtml(pf) {
-  return shoeHtml(pf) + joinHtml(pf) + playStyleHtml(pf);
+/* 2026-12-15 ⑩ 정회원·게스트 전환 이력 — 정본에서 확인된 인원만 표시 */
+function roleHistoryOf(name) {
+  const map = (DATA && DATA.roleHistory) || {};
+  return map[name] || [];
+}
+function roleHistoryHtml(name) {
+  return roleHistoryOf(name).map(function (h) {
+    return '<div class="mshoe mjoin"><b>🔁 ' + esc(h.to) + ' 전환</b><span>' +
+      esc(String(h.date).slice(2).replace(/-/g, '.')) + (h.note ? ' <i>(' + esc(h.note) + ')</i>' : '') + '</span></div>';
+  }).join('');
+}
+function profExtraHtml(pf, name) {
+  return shoeHtml(pf) + joinHtml(pf) + roleHistoryHtml(name || (pf && pf.name) || '') + playStyleHtml(pf);
 }
 /* 장점·단점은 입력된 항목만 라인으로 표시합니다. 둘 다 비어 있으면 아무것도 그리지 않습니다. */
 function playStyleHtml(pf) {
@@ -4779,11 +4829,12 @@ function renderQm(date) {
   }).join('');
   const maxAbs = rows.reduce(function (m, r) { return Math.max(m, Math.abs(r.v)); }, 0) || 1;
   $('#qmRows').innerHTML = rows.length ? rows.map(function (r) {
-    const qs = avail.map(function (q) {
+    /* 2026-12-15 ⑥ 쿼터 수치를 4열로 펼쳐 오른쪽 빈 공간을 없애고 글씨를 키웁니다 */
+    const q4 = avail.map(function (q) {
       const v = qVal(r.r, String(q));
-      return q + 'Q ' + (v == null ? '—' : sgn(v));
-    }).join(' · ');
-    const all = qVal(r.r, 'all');
+      return '<span class="qc"><em>' + q + 'Q</em><b class="' + (v == null ? 'zero' : qCls(v)) + '">' +
+        (v == null ? '—' : sgn(v)) + '</b></span>';
+    }).join('');
     const barW = Math.max(2, Math.min(50, Math.abs(r.v) / maxAbs * 50));
     return '<button class="qrow' + (r.rank <= 3 ? ' p' + r.rank : '') + '" data-person="' + esc(r.name) + '" ' +
       'aria-label="' + esc(r.name) + ' ' + (r.joint ? '공동 ' : '') + r.rank + '위 쿼터별 평균 득실 ' + sgn(r.v) + ' — 개인 카드 열기"' +
@@ -4792,7 +4843,7 @@ function renderQm(date) {
       '<span class="nn">' + (r.r.captain ? '👑' : '') + esc(r.name) + '</span>' +
       '<span class="qn">' + r.n + '경기</span>' +
       '<span class="qv ' + qCls(r.v) + '">' + sgn(r.v) + '</span>' +
-      '<span class="meta">' + qs + (all == null ? '' : ' · 합계 ' + sgn(all)) + '</span>' +
+      '<span class="q4">' + q4 + '</span>' +
       '<span class="qbar"><i class="' + qCls(r.v) + '" style="width:' + barW.toFixed(1) + '%"></i></span>' +
       '</button>';
   }).join('') : '<div class="nores">쿼터 점수가 기록된 경기가 아직 없습니다.</div>';
@@ -5434,7 +5485,7 @@ function openPerson(name) {
   $('#mBody').innerHTML = `
     <div class="mname" id="mName">${esc(name)}</div>
     <div class="mprof" id="mProf"${profBits ? '' : ' hidden'}>${profBits}</div>
-    <div id="mPlay">${profExtraHtml(pf)}</div>
+    <div id="mPlay">${profExtraHtml(pf, name)}</div>
     <div class="mrank">${esc(rankLabel)}</div>
     ${badges.length ? `<div class="mbadges">${badges.map(b => `<span class="mbadge ${b.cls || ''}">${b.t}</span>`).join('')}</div>` : ''}
     <div class="mrate"><span class="big">${totalGames ? pct(p.rate) + '%' : '—'}</span><span class="lbl">${totalGames ? `승률 · ${p.w}승 ${p.l}패 / ${totalGames}경기` : '출전 경기 0 · 기록 없음'}</span></div>
@@ -7787,8 +7838,7 @@ function mpToast(msg) {
   clearTimeout(mpToast._t);
   if (msg) mpToast._t = setTimeout(function () { el.hidden = true; }, 2400);
 }
-/* 📱 세로 모드 안내 — 경기 진행 화면이 세로(innerHeight > innerWidth)일 때만 토스트로 3.5초 알립니다.
-   가로로 돌리면 남은 시간을 기다리지 않고 즉시 숨기고, 다시 세로로 돌리면 한 번 더 띄웁니다. */
+/* 📱 세로 모드 안내 — 2026-12-15 ④ 경기 진행 진입 팝업 제거 요청으로 토스트는 띄우지 않습니다. */
 const MP_ROT_MSG = '📱 가로 모드에 최적화되어 있습니다 (화면을 가로로 돌려 보세요)';
 let mpRotTimer = 0, mpRotIn = null;
 function mpRotPortrait() { return window.innerWidth > 0 && window.innerHeight > window.innerWidth; }
@@ -7809,7 +7859,6 @@ function mpRotSync(force) {
   const pg = document.getElementById('pg');
   if (!pg || pg.hidden || !PGS) { mpRotIn = null; mpRotHide(); return; }
   if (!mpRotPortrait()) { mpRotIn = false; mpRotHide(); return; }
-  if (force === true || mpRotIn !== true) { mpRotIn = true; mpRotShow(); return; }
   mpRotIn = true;
 }
 window.addEventListener('resize', function () { mpRotSync(); });
@@ -7858,7 +7907,7 @@ function pvStaticHtml(pv) {
   }).join('');
   const nP = (pv.teams || []).reduce(function (s, t) { return s + (t.roster || []).length; }, 0);
   return '<div class="pvsub">' + esc(pv.venue || '') + ' · ' + ((pv.teams || []).length === 2 ? '2파전(3경기)' : '3파전(팀당 2경기)') + ' · ' + nP + '명</div>' + teams +
-    (pv.note ? '<div class="note" style="margin-top:11px"><b>NOTE</b> ' + esc(pv.note) + '</div>' : '');
+    (pv.note ? pvNoteHtml(pv.note) : '');
 }
 function mpPvBadge(w) {
   if (!w || !w.date) return '';
@@ -8187,7 +8236,7 @@ function mpSaveAndGo() {
   mpCloseEditor();
   try { renderResult(); } catch (e) { }
   mpOpenProgress();
-  mpToast('📝 매치 프리뷰를 등록하고 경기 진행을 열었습니다');
+  /* 2026-12-15 ④ 경기 진행 진입 토스트 제거(사용자 요청) */
 }
 function mpDeletePreview() {
   const date = MPS ? MPS.date : null;
@@ -10134,6 +10183,15 @@ const TB_RULES = [
   { c: '파울', t: '언스포츠맨라이크 파울', d: '속공 상황에서 뒤에서 잡는 파울, 볼과 무관한 과도한 파울은 언스포츠맨라이크. 자유투 + 공격권.' },
   { c: '파울', t: '테크니컬 파울', d: '항의·욕설·지연 행위 등 스포츠맨십 위반. 상대 자유투 1개 + 공격권(리그별 상이).' },
   { c: '파울', t: '오펜시브 파울', d: '공격자가 밀기·팔꿈치·이동 스크린으로 파울을 범하면 상대 볼. 득점은 취소됩니다.' },
+  { c: '파울', t: '자유투 슈터', d: '슈터는 자유투 라인을 밟거나 넘으면 바이올레이션(득점 무효). 볼이 림에 닿을 때까지 라인 안쪽·페인트존으로 들어갈 수 없습니다. 슛 동작 파울이면 슈터 그대로, 아닌 파울은 지정 슈터가 던집니다.' },
+  { c: '파울', t: '자유투 라인 진입', d: '슈터를 뺀 선수는 볼이 림에 닿기 전에 페인트존·자유투 라인 안으로 들어오면 안 됩니다(파울 라인 위 발도 포함). 수비가 먼저 들어오면 득점이면 재투, 실패면 자유투 1개를 더 줍니다.' },
+  { c: '파울', t: '자유투 위치(slot)', d: '자유투 때 수비는 페인트존 옆 첫 칸(2명), 공격은 그 다음 칸에 섭니다. 볼이 림에 닿기 전에는 이 자리를 떠날 수 없고, 3점 라인 밖 선수는 림에 닿을 때까지 기다립니다.' },
+  { c: '파울', t: '노차징 에어리어', d: '림 아래 반원(반지름 1.25m) 안에서는 수비가 먼저 자리를 잡았어도 공격자 차지가 아니라 블로킹(또는 노콜)입니다. 단 공격자가 팔꿈치·발로 비정상 동작을 하면 공격자 파울입니다.' },
+  { c: '파울', t: 'U파울 2개', d: '언스포츠맨라이크 파울 2개면 퇴장(FIBA). 자유투와 공격권을 함께 주고, 속공 저지·볼과 무관한 과도한 파울이 기준입니다. 생활체육 리그는 대회 요강을 먼저 확인하세요.' },
+  { c: '수비', t: '실린더·수직 점프', d: '수비는 자기 실린더(몸 폭·높이) 안에서 수직으로 점프해 블록할 수 있습니다. 팔을 뻗거나 옆·앞으로 움직여 몸이 부딪히면 블로킹입니다.' },
+  { c: '수비', t: '무빙 스크린', d: '스크리너가 접촉 순간에도 움직이면 무빙 스크린(공격자 파울). 접촉 뒤에도 자리를 잡거나 밀면 파울이고, 스크린 당한 수비가 스크리너를 밀어내도 파울입니다.' },
+  { c: '수비', t: '바스켓 간섭', d: '볼이 림 위 가상 원통 안으로 내려가는 중에는 공·수 모두 건드릴 수 없습니다. 수비가 건드리면 골텐딩, 공격이 건드리면 오펜시브 바스켓 간섭 — 두 경우 모두 득점 인정입니다.' },
+  { c: '경기', t: '교대 소유권(애로우)', d: '경기 시작만 점프볼이고, 쿼터 시작·홀드(더블 드리블 동시 등) 상황은 애로우 방향으로 공격권을 줍니다. 공격권을 쓰면 애로우는 즉시 반대 방향으로 바뀝니다.' },
   { c: '수비', t: '차지 vs 블로킹', d: '수비가 먼저 자리를 잡고 움직이지 않으면 차지(공격자 파울), 늦게 들어와 부딪히면 블로킹. 발이 서 있고 몸이 정면일 때 차지에 유리.' },
   { c: '수비', t: '정당한 스크린', d: '스크리너는 발을 어깨 너비로 고정하고 접촉 전에 멈춰야 합니다. 움직이면 이동 스크린(공격자 파울).' },
   { c: '수비', t: '골텐딩·인터피어런스', d: '림으로 내려가는 볼을 건드리거나, 림·백보드를 흔들면 골텐딩(수비) / 오펜시브 인터피어런스(공격). 득점 인정.' },

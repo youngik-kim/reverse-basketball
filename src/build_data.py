@@ -445,6 +445,9 @@ for w in sorted(weeks, key=lambda x: x.get("date") or ""):
     w["year"], w["weekNo"] = y, _wn[y]
 print("연도:", ", ".join(f"{y} {_wn[y]}주차" for y in years))
 
+# ⑩ 정회원·게스트 전환 이력(정본에서 확인된 것만)
+ROLE_HISTORY = {}
+
 data = dict(
     team="리버스", teamEn="REVERSE", venue="부천JW스포츠센터",
     years=years,
@@ -457,6 +460,11 @@ data = dict(
                   tiebreak=["참석(출전) 주수", "공동 순위"],
                   text=f"전체 경기 수 40% 이상 참여자 정규 순위 집계 ({TOTAL_WEEKS}주 중 {MIN_WEEKS}주 이상) · 동률이면 더 많이 출전한 선수 우선, 그것까지 같으면 공동 순위"),
     members=members, outsiders=outsiders, absent=absent, guests=guests, weeks=weeks,
+    # 2026-12-15 ⑩ 정회원↔게스트 전환 이력 — 정본에서 확인된 인원만 넣습니다.
+    #   지금은 리버스 기록(reverse-records.md·reverse-guests.md·reverse-roster.md)에
+    #   전환일이 남아 있는 회원이 없어 비어 있습니다. 확인되면 아래 형식으로 추가하세요.
+    #   예) roleHistory={"이름": [dict(date="2026-12-19", to="정회원", frm="게스트", note="4주 출전 뒤 승격")]},
+    roleHistory=ROLE_HISTORY,
     attendance=dict(status=ATT_STATUS, override=ATT_OVERRIDE),
     leaders=[dict(name=p["name"], **p["lead"]) for p in members + outsiders if p["lead"]],
 )
