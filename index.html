@@ -2102,6 +2102,66 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg.pg-full .pgtbl .mpair i{font-size:0;flex:0 0 auto;width:1px;height:1.1em;background:currentColor;opacity:.45;border-radius:1px}
 #pg.pg-full .pgtbl .mpair .dot{width:.5em;height:.5em}
 #pg.pg-full .pgtbl th.mh{overflow:hidden;padding-top:.34em}
+/* ===== 휴식 표시 스타일 (2026-12-18) — 2안(좌우 팀 분리) · 3안(컬러 알약) · 4안(번호+이름) =====
+   1안(기존)은 위 .restl 그대로입니다. 글씨 크기는 --pg-fs-meta 에 비례(한계 px)하고,
+   칸이 좁아 넘치면 mpRestFit 이 접두어(`휴식`)를 숨기거나 글씨를 줄입니다. */
+.restl.rs1,.restl.rs2,.restl.rs3{color:var(--pg-tx);line-height:1}
+/* 2안 · 좌우 팀 분리 정렬 — 각 팀 칩을 자기 팀 점수칸 바로 위에 수직 정렬 */
+#pg .pgtbl .restl.rs1,#pg.pg-full .pgtbl .restl.rs1{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-items:stretch;
+  padding-bottom:.26em;margin-bottom:0;font-size:min(calc(var(--pg-fs-meta,9px) * 1.5),12px)}
+.restl.rs1 .rchip{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;height:1.9em;
+  border-radius:.5em;border:1px solid transparent;font-weight:900;letter-spacing:-.04em;line-height:1}
+.restl.rs1 .rchip .rct{display:block;min-width:0;padding:0 .26em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.restl.rs1 .rchip .rl-k{font-size:.86em;opacity:.9;margin-right:.16em}
+.restl.rs1 .rchip.rl-nok .rl-k{display:none}
+.restl.rs1 .rchip::after{content:"";position:absolute;left:50%;bottom:-.26em;width:.62em;height:.26em;transform:translateX(-50%);
+  clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.restl.rs1 .rchip.tone-none{background:transparent;border:1px dashed var(--pg-line2);color:var(--pg-tx3);font-weight:800}
+.restl.rs1 .rchip.tone-none::after{display:none}
+.restl .rchip.tone-w{background:linear-gradient(180deg,#ffffff,#dfe8f4);color:#182231;border-color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.restl .rchip.tone-w::after{background:#dfe8f4}
+.restl .rchip.tone-b{background:linear-gradient(180deg,#1b2432,#070b11);color:#f8fafd;border-color:#8b9ab0;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.restl .rchip.tone-b::after{background:#0b111a}
+.restl .rchip.tone-l{background:linear-gradient(180deg,#d6ff66,#a8e01f);color:#152009;border-color:#e6ff9a;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.restl .rchip.tone-l::after{background:#a8e01f}
+.restl .rchip.tone-r{background:linear-gradient(180deg,#ff8282,#d64040);color:#2b0808;border-color:#ffb3b3;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.restl .rchip.tone-r::after{background:#d64040}
+/* 3안 · 고대비 컬러 알약 배지 — 작은 `휴식` 태그 + 실버/골드 테두리 알약 */
+#pg .pgtbl .restl.rs2,#pg.pg-full .pgtbl .restl.rs2{display:flex;align-items:center;justify-content:center;gap:.24em;white-space:nowrap;
+  margin-bottom:2px;font-size:min(calc(var(--pg-fs-meta,9px) * 1.55),14px)}
+.restl.rs2 .rl-tag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:2.4em;padding:0 .34em;border-radius:.34em;
+  background:rgba(243,191,75,.15);border:1px solid rgba(243,191,75,.45);color:#f5c85d;font-size:.58em;font-weight:900;letter-spacing:-.03em;line-height:1}
+.restl.rs2 .rpill{flex:0 0 auto;display:inline-flex;align-items:center;gap:.2em;height:1.55em;padding:0 .42em 0 .3em;border-radius:999px;
+  border:1.5px solid transparent;font-weight:900;letter-spacing:-.03em;line-height:1}
+.restl.rs2 .rpill b{font-weight:900;line-height:1;display:block}
+.restl.rs2 .rpill .rpdot{width:.62em;height:.62em;border-radius:50%;flex:0 0 auto;box-sizing:border-box}
+.restl.rs2 .rpill.tone-w{background:linear-gradient(180deg,#ffffff,#dbe5f1);color:#111b2a;border-color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.restl.rs2 .rpill.tone-w .rpdot{background:#fff;border:.16em solid #1a2637}
+.restl.rs2 .rpill.tone-b{background:linear-gradient(180deg,#18212e,#05090e);color:#fff;border-color:#f2be45;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.restl.rs2 .rpill.tone-b .rpdot{background:#05090e;border:.13em solid #f1f5fb}
+.restl.rs2 .rpill.tone-l{background:linear-gradient(180deg,#d6ff66,#a8e01f);color:#152009;border-color:#e6ff9a;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.restl.rs2 .rpill.tone-l .rpdot{background:#132009;border:.12em solid #f6ffe1}
+.restl.rs2 .rpill.tone-r{background:linear-gradient(180deg,#ff8282,#d64040);color:#2b0808;border-color:#ffb3b3;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.restl.rs2 .rpill.tone-r .rpdot{background:#2b0808;border:.12em solid #ffe1e1}
+/* 4안 · 번호 + 이름 직관 표기 — 팀 색 점 + 번호 + 이름 2줄 */
+#pg .pgtbl .restl.rs3,#pg.pg-full .pgtbl .restl.rs3{display:flex;flex-direction:column;gap:.2em;margin-bottom:2px;
+  font-size:min(calc(var(--pg-fs-meta,9px) * 1.3),11px)}
+.restl.rs3 .rnr{display:flex;align-items:center;gap:.26em;min-width:0;height:1.5em;padding:0 .32em;border-radius:.36em;
+  border:1px solid transparent;font-weight:900;line-height:1;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+.restl.rs3 .rnr .rnd{width:.68em;height:.68em;border-radius:50%;flex:0 0 auto;box-sizing:border-box}
+.restl.rs3 .rnr .rnn{flex:0 0 auto;font-size:.96em}
+.restl.rs3 .rnr .rnm{min-width:0;flex:0 1 auto;overflow:visible}
+.restl.rs3 .rnr.tone-w{background:linear-gradient(90deg,rgba(233,241,252,.20),rgba(233,241,252,.07));border-color:rgba(235,243,253,.32);color:#f8fbff}
+.restl.rs3 .rnr.tone-w .rnd{border:.15em solid #f8fbff;background:transparent}
+.restl.rs3 .rnr.tone-b{background:#0a0f17;border-color:#4d5e77;color:#f8fafd;box-shadow:inset 2px 0 0 #f3bd45}
+.restl.rs3 .rnr.tone-b .rnd{background:#03060a;border:.12em solid #e6eef9}
+.restl.rs3 .rnr.tone-b .rnn{color:#ffd06a}
+.restl.rs3 .rnr.tone-l{background:rgba(200,255,61,.10);border-color:rgba(200,255,61,.45);color:#f4ffd9;box-shadow:inset 2px 0 0 #c8ff3d}
+.restl.rs3 .rnr.tone-l .rnd{background:#c8ff3d;border:.1em solid #efffc4}
+.restl.rs3 .rnr.tone-l .rnn{color:#d6ff66}
+.restl.rs3 .rnr.tone-r{background:rgba(255,107,107,.10);border-color:rgba(255,107,107,.5);color:#ffecec;box-shadow:inset 2px 0 0 #ff6b6b}
+.restl.rs3 .rnr.tone-r .rnd{background:#ff6b6b;border:.1em solid #ffd3d3}
+.restl.rs3 .rnr.tone-r .rnn{color:#ffa6a6}
 /* ── 오른쪽: 명단 — 팀 머리글 1줄 + 선수 행이 남는 높이를 똑같이 나눠 갖습니다 ── */
 #pg.pg-full .pgrosters{height:100%;min-height:0;display:flex;flex-direction:column;gap:5px}
 #pg.pg-full .pgrshead{flex:0 0 auto;gap:5px}
@@ -2185,6 +2245,7 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 #pg.pg-h .pgsetb{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
 #pg.pg-h .pgsrow{margin:0}
 #pg.pg-h .pgsseg button{height:27px;font-size:10.5px}
+.pgsseg button.rsdim{opacity:.5}
 #pg.pg-h .pgnote{grid-column:1/-1;margin:4px 0 0}
 .pgnote{margin:8px 0 0;font-size:10px;line-height:1.5;color:var(--pg-tx3);font-weight:700;word-break:keep-all}
 .pgnote b{color:var(--pg-tx2);font-weight:900}
@@ -8589,6 +8650,9 @@ function mpSyncPGS(s, m) {
   /* 쿼터 번호 표시 — 1안 고유 번호(1~4 / 5~8) · 2안 경기별(① 1~4 / ② 1~4), 각각 On/Off */
   s.qNum = !!s.qNum;
   s.qGame = !!s.qGame;
+  /* 휴식 표시 — 기본 ON(표시) · 1안 기존 / 2안 좌우 분리 / 3안 알약 / 4안 이름 (기기에 저장) */
+  s.restShow = s.restShow !== false;
+  s.restStyle = [0, 1, 2, 3].indexOf(s.restStyle) >= 0 ? s.restStyle : 0;
   if (!s.attend || typeof s.attend !== 'object') s.attend = {};
   m.teams.forEach(function (t) {
     const at = s.attend[t.team] || (s.attend[t.team] = {});
@@ -8767,15 +8831,95 @@ function mpRestSet(n, k) {
 function mpRestChip(team, nums) {
   return '<span class="rteam"><span class="dot ' + mpCls(team) + '"></span><b>' + nums.join('·') + '</b></span>';
 }
+/* 팀 이름 → 휴식 표시 색 톤 (화이트=w · 블랙=b · 형광=l · 레드=r) */
+function mpRestToneKey(team) {
+  return team === '화이트' ? 'w' : team === '블랙' ? 'b' : team === '형광' ? 'l' : team === '레드' ? 'r' : 'none';
+}
+/* 휴식 표시 (2026-12-18) — ON/OFF + 1안(기존)·2안(좌우 분리)·3안(알약)·4안(번호+이름).
+   s.restShow=false 면 통째로 숨기고, s.restStyle 1~3 이면 팀 색 칩·알약·이름줄로 그립니다. */
 function mpRestLine(m, s, gi, qi) {
+  if (s.restShow === false) return '';
   const slot = (gi * s.quarters) + qi;
   const A = m.teams[0], B = m.teams[1];
   const ra = mpRestSet(A.roster.length, slot), rb = mpRestSet(B.roster.length, slot);
-  if (!ra.length && !rb.length) return '<div class="restl none">휴식 없음 (5명)</div>';
-  if (ra.join(',') === rb.join(',') && A.roster.length === B.roster.length) {
-    return '<div class="restl">휴식 <b>' + ra.join(' · ') + '</b></div>';
+  const style = s.restStyle || 0;
+  if (style === 0) {
+    if (!ra.length && !rb.length) return '<div class="restl none">휴식 없음 (5명)</div>';
+    if (ra.join(',') === rb.join(',') && A.roster.length === B.roster.length) {
+      return '<div class="restl">휴식 <b>' + ra.join(' · ') + '</b></div>';
+    }
+    return '<div class="restl">휴식 ' + (ra.length ? mpRestChip(A.team, ra) : '') + (rb.length ? mpRestChip(B.team, rb) : '') + '</div>';
   }
-  return '<div class="restl">휴식 ' + (ra.length ? mpRestChip(A.team, ra) : '') + (rb.length ? mpRestChip(B.team, rb) : '') + '</div>';
+  const T = [
+    { team: A.team, nums: ra, roster: A.roster },
+    { team: B.team, nums: rb, roster: B.roster }
+  ];
+  if (style === 1) {   /* 2안 — 좌우 팀 분리 정렬 칩(각 팀 점수칸 바로 위) */
+    if (!ra.length && !rb.length) return '<div class="restl none">휴식 없음 (5명)</div>';
+    return '<div class="restl rs1" data-rs="1">' + T.map(function (t) {
+      const tone = t.nums.length ? 'tone-' + mpRestToneKey(t.team) : 'tone-none';
+      const txt = t.nums.length ? t.nums.join('·') + '번' : '없음';
+      return '<span class="rchip ' + tone + '"><span class="rct"><span class="rl-k">휴식 </span>' + txt + '</span></span>';
+    }).join('') + '</div>';
+  }
+  if (style === 2) {   /* 3안 — 휴식 태그 + 고대비 컬러 알약 배지 */
+    let pills = '';
+    T.forEach(function (t) {
+      if (!t.nums.length) return;
+      pills += '<span class="rpill tone-' + mpRestToneKey(t.team) + '"><i class="rpdot"></i><b>' + t.nums.join('·') + '</b></span>';
+    });
+    if (!pills) return '<div class="restl none">휴식 없음 (5명)</div>';
+    return '<div class="restl rs2" data-rs="2"><span class="rl-tag">휴식</span>' + pills + '</div>';
+  }
+  /* 4안 — 번호 + 이름 직관 표기 (2줄) */
+  let rows = '';
+  T.forEach(function (t) {
+    if (!t.nums.length) return;
+    const names = t.nums.map(function (n) { return t.roster[n - 1] || ''; }).join('·');
+    rows += '<div class="rnr tone-' + mpRestToneKey(t.team) + '"><i class="rnd"></i><span class="rnn">' + t.nums.join('·') +
+      '</span><span class="rnm">' + esc(names) + '</span></div>';
+  });
+  if (!rows) return '<div class="restl none">휴식 없음 (5명)</div>';
+  return '<div class="restl rs3" data-rs="3">' + rows + '</div>';
+}
+/* 휴식 표시 넘침 방지 — 2안은 접두어(`휴식`)를 포함해 넣어 보고 8.5px 미만으로 줄여야 하면 칩 전체의 접두어를 뺍니다.
+   그래도 칸을 넘으면 그 휴식줄의 글씨를 넘치지 않는 크기까지 줄입니다(같은 칸의 칩·줄이 같은 크기 유지). */
+function mpRestFit(pg) {
+  if (!pg) return;
+  const boxesOf = function (el, rs) {
+    if (rs === '1') return $$('.rct', el);
+    if (rs === '3') return $$('.rnr', el);
+    return [el];
+  };
+  $$('#pg .restl[data-rs]').forEach(function (el) {
+    el.style.fontSize = '';
+    const rs = el.getAttribute('data-rs');
+    if (rs === '1') {
+      const chips = $$('.rchip', el);
+      chips.forEach(function (c) { c.classList.remove('rl-nok'); });
+      const over = boxesOf(el, rs).some(function (b) { return b.clientWidth && b.scrollWidth > b.clientWidth + 0.5; });
+      if (over) {
+        let need = 999;
+        boxesOf(el, rs).forEach(function (b) {
+          if (!b.clientWidth || b.scrollWidth <= b.clientWidth + 0.5) return;
+          const base = parseFloat(getComputedStyle(b).fontSize) || 10;
+          need = Math.min(need, base * b.clientWidth / Math.max(1, b.scrollWidth));
+        });
+        if (need < 8.5) chips.forEach(function (c) { c.classList.add('rl-nok'); });
+      }
+    }
+    let fs = parseFloat(getComputedStyle(el).fontSize) || 10;
+    for (let i = 0; i < 16; i++) {
+      let ratio = 1;
+      boxesOf(el, rs).forEach(function (b) {
+        if (b.clientWidth && b.scrollWidth > b.clientWidth + 0.5) ratio = Math.min(ratio, b.clientWidth / b.scrollWidth);
+      });
+      if (ratio >= 1) break;
+      fs = Math.max(5.2, fs * Math.max(0.8, Math.min(0.96, ratio)));
+      el.style.fontSize = fs.toFixed(2) + 'px';
+      if (fs <= 5.2) break;
+    }
+  });
 }
 
 /* ---------------- 경기 진행: 렌더 ---------------- */
@@ -9231,6 +9375,18 @@ function mpSettingsHtml(m, s) {
     '<button type="button" data-pgqnum aria-pressed="' + (s.qNum ? 'true' : 'false') + '" title="1안 — 쿼터 칸에 고유 번호를 붙입니다(1경기 1~4 · 2경기 5~8, 3파전 8쿼터)">1안 고유 번호</button>' +
     '<button type="button" data-pgqgame aria-pressed="' + (s.qGame ? 'true' : 'false') + '" title="2안 — 경기별로 나눠 ① 1~4 / ② 1~4 로 표시합니다(칸 수가 모자라면 4칸씩 다음 줄)">2안 경기별 ①</button>' +
     '</div></div>' +
+    '<div class="pgsrow"><span class="pgsl">휴식 표시</span><div class="pgsseg">' +
+    '<button type="button" data-pgrestshow aria-pressed="' + (s.restShow !== false ? 'true' : 'false') + '" title="켜면 점수 칸 위에 휴식 표기를 보여 주고, 끄면 숨깁니다(기기에 저장)">' +
+    (s.restShow !== false ? '표시 ON' : '숨김 OFF') + '</button>' +
+    ['1안 기존', '2안 좌우', '3안 알약', '4안 이름'].map(function (lab, i) {
+      return '<button type="button" data-pgrest="' + i + '" aria-pressed="' + ((s.restStyle || 0) === i) + '"' +
+        (s.restShow === false ? ' class="rsdim"' : '') + ' title="' +
+        ['1안 — 기존 방식(휴식 ● 1 ○ 1·2)',
+         '2안 — 좌우 팀 분리 정렬: 화이트·블랙 칩을 각 팀 점수칸 바로 위에 수직 정렬',
+         '3안 — 고대비 컬러 알약 배지: 휴식 태그 + 실버/골드 테두리 알약',
+         '4안 — 번호 + 이름 직관 표기: 팀 색 점 · 번호 · 쉬는 선수 이름을 2줄로 표시'][i] + '">' + lab + '</button>';
+    }).join('') +
+    '</div></div>' +
     '<div class="pgsrow"><span class="pgsl">🎄 크리스마스</span><div class="pgsseg">' +
     '<button type="button" data-xmas="snow" aria-pressed="' + ((window.__xmas ? window.__xmas.get().snow : true) ? 'true' : 'false') + '" title="화면에 내리는 눈 효과(기기에 저장)">❄️ 눈 효과 ' + ((window.__xmas ? window.__xmas.get().snow : true) ? 'ON' : 'OFF') + '</button>' +
     '</div></div>' +
@@ -9590,6 +9746,8 @@ function mpTabFit(pg, body, s) {
       else pg.style.setProperty('--pg-fs-chip', '5.8px');
     }
   }
+  /* 휴식 표시 2~4안 — 칸 폭에 맞춰 접두어를 숨기거나 글씨를 줄입니다 */
+  mpRestFit(pg);
 }
 /* 폰트(이모지 포함)가 늦게 로드되어 글자 폭이 바뀌는 경우를 위해 한 번 더 맞춥니다 */
 let mpRefitT = 0, mpFontsHooked = false;
@@ -13456,6 +13614,26 @@ function mpPNGRun() {
       mpSavePGS();
       mpPaintProgress(true);
       mpToast(PGS.qGame ? '🔢 쿼터 번호 2안 ON — 경기별 ① 1~4 / ② 1~4' : '🔢 쿼터 번호 2안 OFF');
+      return;
+    }
+    /* 휴식 표시 — ON/OFF 토글 · 1안(기존)~4안 선택 (기기에 저장) */
+    const rsh = t.closest('[data-pgrestshow]');
+    if (rsh) {
+      PGS.restShow = PGS.restShow === false;
+      mpSavePGS();
+      mpPaintProgress(true);
+      mpToast(PGS.restShow ? '👁 휴식 표시 ON' : '휴식 표시 OFF — 점수 칸 위 휴식 표기를 숨깁니다');
+      return;
+    }
+    const rsb = t.closest('[data-pgrest]');
+    if (rsb) {
+      const v = Number(rsb.getAttribute('data-pgrest'));
+      if (!(v >= 0 && v <= 3)) return;
+      PGS.restStyle = v;
+      PGS.restShow = true;
+      mpSavePGS();
+      mpPaintProgress(true);
+      mpToast('휴식 표시 — ' + ['1안 기존', '2안 좌우 팀 분리', '3안 컬러 알약', '4안 번호+이름'][v]);
       return;
     }
     const lk = t.closest('[data-pglock]');
