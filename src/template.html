@@ -1575,15 +1575,13 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
   --pg-tx:#eef2f8;--pg-tx2:#b9c5d4;--pg-tx3:#8c9aad;--pg-acc:#ffc069;--pg-hi:#4fe08f;--pg-red:#ff8181;--pg-in:#232b36;
   --pg-row:rgba(255,255,255,.05)}
 /* 2026-12-12 — 밝은·🏀 코트·📄 페이퍼 테마를 빼고, 중간과 비슷한 눈부심 적은 중명도 다크 톤 3종을 넣었습니다.
-   최종 5종: 어두운(dark) · 중간(mid) · 네이비(navy) · 차콜(charcoal) · 포레스트(forest) */
+   2026-12-19 — 🌲 포레스트(forest)를 빼고 최종 4종: 어두운(dark) · 중간(mid) · 네이비(navy) · 차콜(charcoal).
+   저장값이 없거나 없어진 테마(light·court·paper·forest)는 불러올 때 중간(mid)으로 폴백합니다. */
 #pg.pg-navy{--pg-bg:#1b2740;--pg-card:#243352;--pg-card2:#2c3e60;--pg-line:rgba(168,198,255,.15);--pg-line2:rgba(168,198,255,.28);
   --pg-tx:#e9f0fb;--pg-tx2:#b6c6df;--pg-tx3:#8798b6;--pg-acc:#ffc069;--pg-hi:#4fe08f;--pg-red:#ff8181;--pg-in:#16203a;
   --pg-row:rgba(255,255,255,.05)}
 #pg.pg-charcoal{--pg-bg:#26292c;--pg-card:#31353a;--pg-card2:#3a3f45;--pg-line:rgba(255,255,255,.14);--pg-line2:rgba(255,255,255,.27);
   --pg-tx:#eef1f4;--pg-tx2:#bcc3cb;--pg-tx3:#8f979f;--pg-acc:#ffc069;--pg-hi:#54dd94;--pg-red:#ff8585;--pg-in:#202326;
-  --pg-row:rgba(255,255,255,.05)}
-#pg.pg-forest{--pg-bg:#1b2a24;--pg-card:#243630;--pg-card2:#2d423a;--pg-line:rgba(180,240,210,.15);--pg-line2:rgba(180,240,210,.28);
-  --pg-tx:#e9f5ee;--pg-tx2:#b3cbbf;--pg-tx3:#879f93;--pg-acc:#ffcf70;--pg-hi:#5fe3a0;--pg-red:#ff8383;--pg-in:#15231d;
   --pg-row:rgba(255,255,255,.05)}
 #pg.pg-tight .pgbody{gap:2px;padding:2px}
 #pg.pg-tight .pgbar{padding:2px 4px}
@@ -1725,7 +1723,7 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
 /* 팀 색상 가독성 — 점·컬러 상단선·배지 (어두운/중간/밝은 테마 공통, 화이트도 선명하게) */
 #pg{--c-white:#eef3fa;--c-black:#6f7f96;--c-lime:#c8ff3d}
 #pg.pg-mid{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d}
-#pg.pg-navy,#pg.pg-charcoal,#pg.pg-forest{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d}
+#pg.pg-navy,#pg.pg-charcoal{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d}
 #pg .dot.t-white{background:#f7faff;box-shadow:0 0 0 1.5px rgba(6,12,22,.9),inset 0 0 0 1px rgba(255,255,255,.65)}
 #pg .dot.t-black{background:#63738c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 #pg .dot.t-lime{background:#c8ff3d;box-shadow:0 0 0 1px rgba(70,105,0,.55),0 0 7px rgba(200,255,61,.5)}
@@ -1794,9 +1792,6 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
     --tw-pill:#edf2f7;--tw-pill2:#e2e8f0;--tw-pill-tx:#0f172a;--tw-pill-bd:rgba(15,23,42,.32)}
 #pg.pg-charcoal{--tb-bg:#131516;--tb-bg2:#202427;--tb-bd:rgba(226,232,240,.58);--tb-tx:#f4f6f8;
     --tw-bg:#2a2e32;--tw-bg2:#363b40;--tw-bd:rgba(203,213,225,.58);--tw-tx:#eef1f4;
-    --tw-pill:#edf2f7;--tw-pill2:#e2e8f0;--tw-pill-tx:#0f172a;--tw-pill-bd:rgba(15,23,42,.32)}
-#pg.pg-forest{--tb-bg:#0c1512;--tb-bg2:#182520;--tb-bd:rgba(180,240,210,.60);--tb-tx:#eaf7f0;
-    --tw-bg:#1e2f28;--tw-bg2:#2a3e35;--tw-bd:rgba(203,213,225,.58);--tw-tx:#e9f5ee;
     --tw-pill:#edf2f7;--tw-pill2:#e2e8f0;--tw-pill-tx:#0f172a;--tw-pill-bd:rgba(15,23,42,.32)}
 /* ○화이트·●블랙 이름 배지 — 2026-12-12: 알약(border-radius:999px) → 둥근 모서리 사각 박스(7px)
    · 우측 명단 머리글(.pgth) · 상단 팀 칩(.tm) · 하단 팀 순위(.pgs) 세 곳 모두 같은 규격
@@ -2539,8 +2534,8 @@ body.tb-open{overflow:hidden}
   #pg .pgs{border-top:1px solid #000!important}
   #pg .pgs .pgsr,#pg .pgs .pgsrank{background:transparent!important;box-shadow:none!important}
   #pg .dot{background:#fff!important;box-shadow:none!important;outline:1px solid #000!important;outline-offset:-1px!important}
-  /* 2026-12-12 — 테마 5종(어두운·중간·네이비·차콜·포레스트) 모두 흰 배경으로 인쇄 */
-  #pg.pg-light,#pg.pg-mid,#pg.pg-dark,#pg.pg-navy,#pg.pg-charcoal,#pg.pg-forest{background:#fff!important}
+  /* 2026-12-19 — 테마 4종(어두운·중간·네이비·차콜) 모두 흰 배경으로 인쇄 */
+  #pg.pg-light,#pg.pg-mid,#pg.pg-dark,#pg.pg-navy,#pg.pg-charcoal{background:#fff!important}
 }
 
 /* ====================================================================
@@ -7801,7 +7796,7 @@ const MP_SCALE_DEF = 2;                 /* 글씨 크기 기본값 — 크게(�
 /* 글씨 크기 배율 — 화면에 꽉 차는 크기(크게)를 기준으로 보통 82% · 작게 64% */
 const MP_FS_MULT = [0.78, 1, 1.22, 1.46];
 const MP_THEMES = [['dark', '🌙', '어두운'], ['mid', '🌤', '중간'], ['navy', '🌊', '네이비'],
-  ['charcoal', '🌑', '차콜'], ['forest', '🌲', '포레스트']];
+  ['charcoal', '🌑', '차콜']];
 const MP_THEME_IDS = MP_THEMES.map(function (t) { return t[0]; });
 /* 태블릿(넓은 화면) 판정 — 이 폭 이상 + 짧은 변 560px 이상이면 화면 꽉 채우기 모드 */
 const MP_TAB_MIN_W = 700;
@@ -8613,7 +8608,8 @@ function mpPGSInit(m) {
 function mpSyncPGS(s, m) {
   /* 글씨 크기·테마 — 저장값이 없으면 기본 크게, 잘못된 값은 보통 테마로 정리 */
   if (s.scale == null || s.scale < 0 || s.scale > 3) s.scale = MP_SCALE_DEF;
-  /* 2026-12-12 — 없어진 밝은(light)·코트(court)·페이퍼(paper) 저장값은 중간(mid)으로 폴백 */
+  /* 2026-12-12 — 없어진 밝은(light)·코트(court)·페이퍼(paper) 저장값은 중간(mid)으로 폴백
+     2026-12-19 — 없어진 포레스트(forest) 저장값도 중간(mid)으로 폴백 */
   if (MP_THEME_IDS.indexOf(s.theme) < 0) s.theme = 'mid';
   s.quarters = s.quarters === 4 ? 4 : 3;
   if (m.mode === 3) s.games = 3;
@@ -10585,13 +10581,12 @@ function mpPrint() {
 function mpPNGPalette(ink, theme) {
   if (ink) return { bg: '#ffffff', card: '#ffffff', card2: '#ffffff', line: '#000000',
     tx: '#000000', tx2: '#000000', tx3: '#000000', acc: '#000000', hi: '#000000', red: '#000000' };
-  /* 2026-12-12 — 테마 5종(어두운·중간·네이비·차콜·포레스트) 팔레트. 모르는 값은 어두운으로. */
+  /* 2026-12-19 — 테마 4종(어두운·중간·네이비·차콜) 팔레트. 모르는 값(옛 forest 포함)은 어두운으로. */
   const T = {
     dark: { bg: '#0b1220', card: '#1b2534', card2: '#121b28', line: '#33415a', tx: '#f8fafc', tx2: '#a3b2c6', tx3: '#6b7c93', acc: '#fbbf24', hi: '#4ade80', red: '#f87171' },
     mid: { bg: '#28303d', card: '#323c4c', card2: '#3b4657', line: '#4c586b', tx: '#eef2f8', tx2: '#b9c5d4', tx3: '#8c9aad', acc: '#ffc069', hi: '#4fe08f', red: '#ff8181' },
     navy: { bg: '#1b2740', card: '#243352', card2: '#2c3e60', line: '#3b4f72', tx: '#e9f0fb', tx2: '#b6c6df', tx3: '#8798b6', acc: '#ffc069', hi: '#4fe08f', red: '#ff8181' },
-    charcoal: { bg: '#26292c', card: '#31353a', card2: '#3a3f45', line: '#4a5057', tx: '#eef1f4', tx2: '#bcc3cb', tx3: '#8f979f', acc: '#ffc069', hi: '#54dd94', red: '#ff8585' },
-    forest: { bg: '#1b2a24', card: '#243630', card2: '#2d423a', line: '#3a5449', tx: '#e9f5ee', tx2: '#b3cbbf', tx3: '#879f93', acc: '#ffcf70', hi: '#5fe3a0', red: '#ff8383' }
+    charcoal: { bg: '#26292c', card: '#31353a', card2: '#3a3f45', line: '#4a5057', tx: '#eef1f4', tx2: '#bcc3cb', tx3: '#8f979f', acc: '#ffc069', hi: '#54dd94', red: '#ff8585' }
   };
   return T[theme] || T.dark;
 }
