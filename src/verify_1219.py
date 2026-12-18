@@ -6,9 +6,9 @@
 
 검사
   ① 입장 코드 복호화 · 예정 프리뷰 2026-12-19 카드 렌더
-  ② 정본 매치 프리뷰 카드 · 2파전 · 13명 (화이트 6 · 블랙 7)
-  ③ 팀별 예상 순위(화이트 1위·블랙 2위)와 평균 승률(58.3% · 38.0%)
-  ④ 명단 13명 전원 · 팀장(박광현·김영익) · 첫 출전 2명(이창열·허명원) ‘첫 출전’ 배지
+  ② 정본 매치 프리뷰 카드 · 2파전 · 12명 (화이트 6 · 블랙 6)
+  ③ 팀별 예상 순위(화이트 1위·블랙 2위)와 평균 승률(53.8% · 38.0%)
+  ④ 명단 12명 전원 · 팀장(박광현·김영익) · 첫 출전 2명(이창열·허명원) ‘첫 출전’ 배지
   ⑤ 기존 예정 프리뷰 상세에 예상 성적·NOTE(허명원·이창열 무출전 안내) 포함
   ⑥ 콘솔/JS 에러 0 · 가로 스크롤 0
 """
@@ -107,23 +107,23 @@ def run(pw):
     ok('① 예정 프리뷰 2026-12-19 · 최신 확정 2026-12-12',
        pr.get('hasPreview') and pr.get('pvDate') == '2026-12-19' and pr.get('latest') == '2026-12-12',
        {'pv': pr.get('pvDate'), 'latest': pr.get('latest')})
-    ok('② 정본 매치 프리뷰 카드 · 2파전 · 13명',
-       '정본 매치 프리뷰' in pr.get('badge', '') and '2파전' in pr.get('sub', '') and '13명' in pr.get('sub', ''),
+    ok('② 정본 매치 프리뷰 카드 · 2파전 · 12명',
+       '정본 매치 프리뷰' in pr.get('badge', '') and '2파전' in pr.get('sub', '') and '12명' in pr.get('sub', ''),
        {'badge': pr.get('badge'), 'sub': pr.get('sub')})
 
     teams = {t['team']: t for t in pr.get('teams', [])}
     w, b = teams.get('화이트'), teams.get('블랙')
-    ok('③ 화이트 예상 1위 · 평균 58.3% / 블랙 예상 2위 · 평균 38.0%',
-       w and b and '예상 1위' in w['avg'] and '58.3%' in w['avg']
+    ok('③ 화이트 예상 1위 · 평균 53.8% / 블랙 예상 2위 · 평균 38.0%',
+       w and b and '예상 1위' in w['avg'] and '53.8%' in w['avg']
        and '예상 2위' in b['avg'] and '38.0%' in b['avg'],
        {'화이트': w and w['avg'], '블랙': b and b['avg']})
-    ok('③ 예상 1위 화이트 표기(카드 요약)', '예상 1위' in pr.get('sub', '') and '화이트' in pr.get('sub', '') and '58.3%' in pr.get('sub', ''), pr.get('sub'))
+    ok('③ 예상 1위 화이트 표기(카드 요약)', '예상 1위' in pr.get('sub', '') and '화이트' in pr.get('sub', '') and '53.8%' in pr.get('sub', ''), pr.get('sub'))
 
     wnames = [c['name'] for c in (w or {}).get('chips', [])]
     bnames = [c['name'] for c in (b or {}).get('chips', [])]
-    exp_b = ['이정태', '정승혁', '김재민', '김영익', '이승훈', '유근우', '허명원']
-    exp_w = ['변정훈', '박광현', '김준성', '변동훈', '이창열', '나윤']
-    ok('④ 블랙 7명 명단 일치', bnames == exp_b, bnames)
+    exp_b = ['이정태', '정승혁', '김재민', '김영익', '이승훈', '유근우']
+    exp_w = ['변정훈', '박광현', '김준성', '변동훈', '이창열', '허명원']
+    ok('④ 블랙 6명 명단 일치', bnames == exp_b, bnames)
     ok('④ 화이트 6명 명단 일치', wnames == exp_w, wnames)
     ok('④ 팀장 박광현(화이트) · 김영익(블랙)',
        w and '박광현' in w['cap'] and any(c['name'] == '박광현' and c['crown'] for c in w['chips'])
@@ -132,11 +132,11 @@ def run(pw):
     wrates = {c['name']: c['rate'] for c in (w or {}).get('chips', [])}
     brates = {c['name']: c['rate'] for c in (b or {}).get('chips', [])}
     ok('④ 첫 출전 2명(이창열·허명원) 첫 출전 배지',
-       wrates.get('이창열') == '첫 출전' and brates.get('허명원') == '첫 출전',
-       {'이창열': wrates.get('이창열'), '허명원': brates.get('허명원')})
-    ok('④ 개인 승률 표시(나윤 76.2% · 이정태 63.2% · 김재민 0.0%)',
-       wrates.get('나윤') == '76.2%' and brates.get('이정태') == '63.2%' and brates.get('김재민') == '0.0%',
-       {'나윤': wrates.get('나윤'), '이정태': brates.get('이정태'), '김재민': brates.get('김재민')})
+       wrates.get('이창열') == '첫 출전' and wrates.get('허명원') == '첫 출전',
+       {'이창열': wrates.get('이창열'), '허명원': wrates.get('허명원'), '블랙': brates})
+    ok('④ 개인 승률 표시(박광현 60.9% · 이정태 63.2% · 김재민 0.0%)',
+       wrates.get('박광현') == '60.9%' and brates.get('이정태') == '63.2%' and brates.get('김재민') == '0.0%',
+       {'박광현': wrates.get('박광현'), '이정태': brates.get('이정태'), '김재민': brates.get('김재민')})
 
     orig = pr.get('orig', '')
     note = pr.get('note', '')
@@ -144,7 +144,9 @@ def run(pw):
        '기존 예정 프리뷰 보기 (2026-12-19)' in orig and '2승 1패 또는 3승 0패' in orig
        and '1승 2패 또는 0승 3패' in orig and '11주차' in orig,
        orig[:260])
-    ok('⑤ NOTE 허명원·이창열 리버스 기록 없음 안내', '허명원' in note and '이창열' in note and '11주차' in note, note[:220])
+    ok('⑤ NOTE 허명원·이창열 리버스 기록 없음 안내 · 6vs6·4명 평균',
+       '허명원' in note and '이창열' in note and '11주차' in note
+       and '블랙 6명' in note and '화이트 6명' in note and '4명' in note, note[:240])
     ok('⑥ 콘솔/JS 에러 0', not errs, errs[:3])
     ok('⑥ 가로 스크롤 없음(모바일 390)', pr.get('docW', 0) <= pr.get('winW', 0), {'docW': pr.get('docW'), 'winW': pr.get('winW')})
 

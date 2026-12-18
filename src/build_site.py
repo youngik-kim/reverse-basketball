@@ -98,9 +98,20 @@ def main():
             sys.exit("data.json 이 없고 src/data.enc.json 도 없습니다. src/build_data.py 로 데이터를 먼저 만드세요.")
         raw = io.open(plain_path, encoding="utf-8").read().strip()
         json.loads(raw)  # 형식 확인
-        enc = encrypt(raw.encode("utf-8"), code)
+        # 기존 암호문이 있으면 salt 를 그대로 재사용합니다 — 브라우저에 저장된
+        # 입장 코드 키(localStorage)가 salt 로 유도되므로, salt 가 바뀌면 사용자가
+        # 코드를 다시 입력해야 합니다. (IV 는 매 빌드 새로 만듭니다)
+        salt = None
+        if os.path.isfile(enc_path):
+            try:
+                old = json.load(io.open(enc_path, encoding="utf-8"))
+                if old.get("salt"):
+                    salt = b64d(old["salt"])
+            except Exception:
+                salt = None
+        enc = encrypt(raw.encode("utf-8"), code, salt=salt)
         io.open(enc_path, "w", encoding="utf-8").write(json.dumps(enc, ensure_ascii=False, separators=(",", ":")))
-        print("encrypted: %s (%d bytes plain)" % (os.path.relpath(enc_path, SITE), len(raw.encode("utf-8"))))
+        print("encrypted: %s (%d bytes plain · salt %s)" % (os.path.relpath(enc_path, SITE), len(raw.encode("utf-8")), "기존 값 유지" if salt else "새로 생성"))
     elif not os.path.isfile(enc_path):
         sys.exit("src/data.enc.json 이 없습니다.")
 
