@@ -8,7 +8,7 @@
   ① 입장 코드 복호화 · 예정 프리뷰 2026-12-19 카드 렌더
   ② 정본 매치 프리뷰 카드 · 2파전 · 13명 (화이트 6 · 블랙 7)
   ③ 팀별 예상 순위(화이트 1위·블랙 2위)와 평균 승률(58.3% · 38.0%)
-  ④ 명단 13명 전원 · 팀장(변정훈·이정태) · 첫 출전 2명(이창열·허명원) ‘첫 출전’ 배지
+  ④ 명단 13명 전원 · 팀장(박광현·김영익) · 첫 출전 2명(이창열·허명원) ‘첫 출전’ 배지
   ⑤ 기존 예정 프리뷰 상세에 예상 성적·NOTE(허명원·이창열 무출전 안내) 포함
   ⑥ 콘솔/JS 에러 0 · 가로 스크롤 0
 """
@@ -125,9 +125,9 @@ def run(pw):
     exp_w = ['변정훈', '박광현', '김준성', '변동훈', '이창열', '나윤']
     ok('④ 블랙 7명 명단 일치', bnames == exp_b, bnames)
     ok('④ 화이트 6명 명단 일치', wnames == exp_w, wnames)
-    ok('④ 팀장 변정훈(화이트) · 이정태(블랙)',
-       w and '변정훈' in w['cap'] and any(c['name'] == '변정훈' and c['crown'] for c in w['chips'])
-       and b and '이정태' in b['cap'] and any(c['name'] == '이정태' and c['crown'] for c in b['chips']),
+    ok('④ 팀장 박광현(화이트) · 김영익(블랙)',
+       w and '박광현' in w['cap'] and any(c['name'] == '박광현' and c['crown'] for c in w['chips'])
+       and b and '김영익' in b['cap'] and any(c['name'] == '김영익' and c['crown'] for c in b['chips']),
        {'화이트 cap': w and w['cap'], '블랙 cap': b and b['cap']})
     wrates = {c['name']: c['rate'] for c in (w or {}).get('chips', [])}
     brates = {c['name']: c['rate'] for c in (b or {}).get('chips', [])}
