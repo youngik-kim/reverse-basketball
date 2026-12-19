@@ -517,6 +517,7 @@ button,select{font-family:inherit;color:inherit}
 .dot.형광{background:var(--lime);box-shadow:0 0 8px rgba(200,255,61,.55)}
 .dot.화이트{background:#eef3fa}
 .dot.블랙{background:#46536a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.dot.레드{background:#ff5c5c;box-shadow:0 0 8px rgba(255,92,92,.45)}
 .standstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:5px;margin-top:7px}
 .sb{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:9px;padding:6px 7px}
 .sb .h{font-size:11.5px;font-weight:800;display:flex;gap:4px;align-items:center}
@@ -1722,17 +1723,20 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
   font-size:.92em;letter-spacing:-.02em}
 .pgsd.up{color:var(--pg-hi)} .pgsd.dn{color:var(--pg-red)}
 /* 팀 색상 가독성 — 점·컬러 상단선·배지 (어두운/중간/밝은 테마 공통, 화이트도 선명하게) */
-#pg{--c-white:#eef3fa;--c-black:#6f7f96;--c-lime:#c8ff3d}
-#pg.pg-mid{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d}
-#pg.pg-navy,#pg.pg-charcoal{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d}
+#pg{--c-white:#eef3fa;--c-black:#6f7f96;--c-lime:#c8ff3d;--c-red:#ff6b6b}
+#pg.pg-mid{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d;--c-red:#ff6b6b}
+#pg.pg-navy,#pg.pg-charcoal{--c-white:#eef3fa;--c-black:#8b9ab0;--c-lime:#c8ff3d;--c-red:#ff6b6b}
 #pg .dot.t-white{background:#f7faff;box-shadow:0 0 0 1.5px rgba(6,12,22,.9),inset 0 0 0 1px rgba(255,255,255,.65)}
 #pg .dot.t-black{background:#63738c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 #pg .dot.t-lime{background:#c8ff3d;box-shadow:0 0 0 1px rgba(70,105,0,.55),0 0 7px rgba(200,255,61,.5)}
+#pg .dot.t-red{background:#ff6b6b;box-shadow:0 0 0 1px rgba(160,20,20,.5),0 0 7px rgba(255,107,107,.45)}
 #pg.pg-mid .dot.t-white{background:#fff;box-shadow:0 0 0 1.5px rgba(6,12,22,.85)}
 #pg.pg-light .dot.t-white{background:#fff;box-shadow:0 0 0 1.5px rgba(15,23,42,.8)}
 #pg.pg-mid .dot.t-black{background:#8b9ab0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
 #pg.pg-light .dot.t-black{background:#334155;box-shadow:0 0 0 1px rgba(15,23,42,.45)}
 #pg.pg-light .dot.t-lime{background:#c8ff3d;box-shadow:0 0 0 1.5px rgba(60,92,0,.85)}
+#pg.pg-mid .dot.t-red{background:#ff7575;box-shadow:0 0 0 1.5px rgba(120,10,10,.7),0 0 7px rgba(255,117,117,.4)}
+#pg.pg-light .dot.t-red{background:#e2514a;box-shadow:0 0 0 1.5px rgba(160,20,20,.5)}
 /* 팀 이름 배지 — 색 테두리를 두른 작은 칩 */
 #pg .tm{display:inline-flex;align-items:center;gap:3px;padding:0 4px;border-radius:6px;
   background:var(--pg-card);box-shadow:inset 0 0 0 1px var(--c,var(--pg-line2));white-space:nowrap}
@@ -1811,6 +1815,9 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
   box-shadow:inset 0 0 0 1px var(--tw-pill-bd),0 1px 2px rgba(0,0,0,.28)}
 #pg .tnb-l{background:linear-gradient(180deg,rgba(200,255,61,.26),rgba(200,255,61,.10));color:var(--tnb-ltx);
   box-shadow:inset 0 0 0 1px var(--tnb-lbd),0 1px 2px rgba(0,0,0,.22)}
+/* 2026-12-19 — 레드 팀: 형광(.tnb-l)과 같은 둥근 사각 박스 규격, 붉은 틴트 + 밝은 글씨 */
+#pg .tnb-r{background:linear-gradient(180deg,rgba(255,107,107,.30),rgba(255,107,107,.10));color:#ffd6d2;
+  box-shadow:inset 0 0 0 1px rgba(255,107,107,.55),0 1px 2px rgba(0,0,0,.22)}
 #pg .tnb b{color:inherit;font-weight:900}
 #pg .tnb .pgsn{color:inherit;font-size:1em}
 #pg .tnb .dot{flex:0 0 auto}
@@ -1842,6 +1849,8 @@ body.locked .gate{display:flex;position:fixed;inset:0;z-index:300;align-items:ce
   box-shadow:inset 0 0 0 1px var(--tw-pill-bd),0 1px 2px rgba(0,0,0,.28)}
 #pg .tm.ton-l{background:linear-gradient(180deg,rgba(200,255,61,.26),rgba(200,255,61,.10));color:var(--tnb-ltx);
   box-shadow:inset 0 0 0 1px var(--tnb-lbd),0 1px 2px rgba(0,0,0,.22)}
+#pg .tm.ton-r{background:linear-gradient(180deg,rgba(255,107,107,.30),rgba(255,107,107,.10));color:#ffd6d2;
+  box-shadow:inset 0 0 0 1px rgba(255,107,107,.55),0 1px 2px rgba(0,0,0,.22)}
 #pg .pggh2 .tm{font-size:12.5px;font-weight:900}
 #pg .pgtbl .mpair .tm{padding:.13em var(--tnb-px)}
 #pg.pg-full .pggh2 .tm{font-size:1em}
@@ -2319,6 +2328,7 @@ body.tb-open{overflow:hidden}
 .tbtok.t형광{background:#c8ff3d;color:#1c2603;box-shadow:0 0 0 2px rgba(8,13,20,.92),0 3px 10px rgba(0,0,0,.5)}
 .tbtok.t블랙{background:#2b3444;color:#eef4ff;box-shadow:0 0 0 2px #eef4ff,0 3px 10px rgba(0,0,0,.5)}
 .tbtok.t화이트{background:#eef2f8;color:#10151f;box-shadow:0 0 0 2px rgba(8,13,20,.92),0 3px 10px rgba(0,0,0,.5)}
+.tbtok.t레드{background:#ff5a5a;color:#2a0608;box-shadow:0 0 0 2px rgba(8,13,20,.92),0 3px 10px rgba(0,0,0,.5)}
 .tbtok.ball{background:transparent;box-shadow:none;font-size:calc(var(--tb-tok,38px)*1.02);filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
 .tbfoot{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 12px 10px;
   border-top:1px solid rgba(255,255,255,.08);font-size:9.5px;font-weight:800;color:#8fa0b8}
@@ -2330,6 +2340,7 @@ body.tb-open{overflow:hidden}
 .tbfoot .dot.t형광{background:#c8ff3d;box-shadow:0 0 0 1px rgba(8,13,20,.6)}
 .tbfoot .dot.t화이트{background:#eef2f8;box-shadow:0 0 0 1px rgba(8,13,20,.6)}
 .tbfoot .dot.t블랙{background:#2b3444;box-shadow:0 0 0 1px rgba(238,244,255,.85)}
+.tbfoot .dot.t레드{background:#ff5a5a;box-shadow:0 0 0 1px rgba(8,13,20,.6)}
 /* ---------- 🏀 작전판 4탭 (2026-12-04 · 스텝백 5탭 중 전술·규칙·수비·공격만 이식) ---------- */
 .tbpane{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .tbpane[hidden]{display:none}
@@ -3489,6 +3500,7 @@ body.tb-open{overflow:hidden}
     <i data-tbteam="화이트"><span class="dot t화이트"></span>화이트 5명</i>
     <i data-tbteam="블랙"><span class="dot t블랙"></span>블랙 5명</i>
     <i data-tbteam="형광"><span class="dot t형광"></span>형광 5명</i>
+    <i data-tbteam="레드"><span class="dot t레드"></span>레드 5명</i>
     <i>🏀 공</i>
     <span class="hint">선수 말·공은 그냥 끌어 옮기고, <b>빈 코트를 그으면 바로 선</b>이 그려집니다</span>
   </div>
@@ -7854,12 +7866,33 @@ function togglePick(name) {
 const MPV_KEY = 'reverse-match-preview-v1';
 const MPP_KEY = 'reverse-match-progress-v1';
 const MP_TEAMS = { 3: ['화이트', '블랙', '형광'], 2: ['블랙', '화이트'] };
+/* 2026-12-19 — 2파전 팀 색상 4종(블랙·화이트·형광·레드). 편집 시트의 ◀ ▶ 버튼으로 그 팀 색을 바꿉니다
+   (팀이 둘뿐이라 상대 팀 색을 건너뛰고, ◀/▶ 는 팔레트 순서대로 이전/다음 자유 색으로 이동).
+   3파전은 기존대로 ◀ ▶ 가 팀 순서 이동이고 색은 화이트·블랙·형광 3종입니다. */
+const MP_TEAMS2 = ['블랙', '화이트', '형광', '레드'];
+/* 2파전 편집 카드의 팀 이름 선택지 — 2파전은 4색(MP_TEAMS2), 3파전은 3색 */
+function mpTeamNames(mode) { return mode === 2 ? MP_TEAMS2 : MP_TEAMS[mode]; }
+/* 2파전 ◀(-1)/▶(1) — 현재 색에서 그 방향으로 옆 색을 건너뛰며 상대 팀 색이 아닌 다음 색 */
+function mpTwoNextColor(p, slot, dir) {
+  const cur = p.teams[slot] ? p.teams[slot].team : '';
+  const used = {};
+  p.teams.forEach(function (t, i) { if (i !== slot) used[t.team] = 1; });
+  const pool = MP_TEAMS2, step = dir < 0 ? -1 : 1;
+  let idx = pool.indexOf(cur);
+  if (idx < 0) idx = step > 0 ? -1 : 0;
+  for (let k = 1; k <= pool.length; k++) {
+    const n = pool[((idx + step * k) % pool.length + pool.length) % pool.length];
+    if (!used[n] && n !== cur) return n;
+  }
+  return '';
+}
 const MP_TONE = {
   '화이트': ['#eef2f8', '#10151f', '#c3ccdb'],
   '블랙': ['#141922', '#eef2f8', '#4a5468'],
-  '형광': ['#1f2b06', '#e6ff7a', '#7ea61a']
+  '형광': ['#1f2b06', '#e6ff7a', '#7ea61a'],
+  '레드': ['#3a1116', '#ffd9dc', '#a3323c']
 };
-const MP_DOT = { '화이트': '#e8edf5', '블랙': '#57637a', '형광': '#c8ff3d' };
+const MP_DOT = { '화이트': '#e8edf5', '블랙': '#57637a', '형광': '#c8ff3d', '레드': '#ff5c5c' };
 const MP_LIMIT = { 3: { min: 3, max: 6 }, 2: { min: 5, max: 8 } };
 const MP_FS = ['작게', '보통', '크게', '꽉차게'];
 const MP_SCALE_DEF = 2;                 /* 글씨 크기 기본값 — 크게(작게·보통·크게·꽉차게 4단계) */
@@ -7939,14 +7972,14 @@ function mpLoad() {
 function mpPersist() { if (MPS) mpSaveItem(MPS); }
 function mpId(m) { return (m.date || '') + '|' + m.mode; }
 function mpToday() { return (PREVIEW && PREVIEW.date) || (LATEST && LATEST.date) || ''; }
-function mpCls(team) { return team === '화이트' ? 't-white' : team === '블랙' ? 't-black' : 't-lime'; }
+function mpCls(team) { return team === '화이트' ? 't-white' : team === '블랙' ? 't-black' : team === '레드' ? 't-red' : 't-lime'; }
 /* 테마별 팀 색 토큰 — 점·테두리·상단선에 함께 씁니다 */
-function mpTeamVar(team) { return team === '화이트' ? 'var(--c-white)' : team === '블랙' ? 'var(--c-black)' : 'var(--c-lime)'; }
+function mpTeamVar(team) { return team === '화이트' ? 'var(--c-white)' : team === '블랙' ? 'var(--c-black)' : team === '레드' ? 'var(--c-red)' : 'var(--c-lime)'; }
 /* 2026-12-11 — 블랙/화이트 팀 표면 톤 클래스(팀 머리글·팀 칩·팀 순위 막대 공통) */
-function mpToneCls(team) { return team === '블랙' ? 'ton-b' : team === '화이트' ? 'ton-w' : 'ton-l'; }
+function mpToneCls(team) { return team === '블랙' ? 'ton-b' : team === '화이트' ? 'ton-w' : team === '레드' ? 'ton-r' : 'ton-l'; }
 /* 2026-12-11(3차)·12-12 — 블랙·화이트·형광 팀 이름을 같은 사각 박스 배지(.tnb)로 감쌉니다 */
 function mpNamePill(team, inner) {
-  const c = team === '화이트' ? 'tnb-w' : team === '블랙' ? 'tnb-b' : 'tnb-l';
+  const c = team === '화이트' ? 'tnb-w' : team === '블랙' ? 'tnb-b' : team === '레드' ? 'tnb-r' : 'tnb-l';
   return '<span class="tnb ' + c + '">' + inner + '</span>';
 }
 /* 팀 이름 배지 — 색 테두리를 두른 칩 */
@@ -8208,7 +8241,7 @@ function mpMsg(t) {
 }
 function mpEditorTeams() {
   if (!MPE) return '';
-  const lim = MP_LIMIT[MPE.mode], names = MP_TEAMS[MPE.mode];
+  const lim = MP_LIMIT[MPE.mode], names = mpTeamNames(MPE.mode), isTwo = MPE.mode === 2;
   const cols = MPE.teams.map(function (t, i) {
     const tone = MP_TONE[t.team] || MP_TONE['블랙'];
     const n = t.roster.length, bad = n < lim.min || n > lim.max;
@@ -8222,13 +8255,21 @@ function mpEditorTeams() {
     const capOpts = ['<option value="">👑 팀장 없음</option>'].concat(t.roster.map(function (nm) {
       return '<option value="' + esc(nm) + '"' + (t.cap === nm ? ' selected' : '') + '>' + esc(nm) + '</option>';
     })).join('');
+    /* 2026-12-19 — 2파전은 ◀ ▶ 가 팀 순서가 아니라 그 팀 색상(블랙·화이트·형광·레드)을 바꿉니다(상대 팀 색 건너뜀) */
+    const altL = isTwo ? mpTwoNextColor(MPE, i, -1) : '';
+    const altR = isTwo ? mpTwoNextColor(MPE, i, 1) : '';
+    const mvL = isTwo
+      ? '<button type="button" class="mpeArrow" data-mpcol="' + i + ':-1" aria-label="' + esc(t.team) + ' 팀 색상 바꾸기' + (altL ? ' — ' + esc(altL) : '') + '" title="' + (altL ? '팀 색상 바꾸기 → ' + esc(altL) : '팀 색상 바꾸기') + '">◀</button>'
+      : '<button type="button" class="mpeArrow" data-mpmove="' + i + '" data-dir="-1" aria-label="팀 앞으로">◀</button>';
+    const mvR = isTwo
+      ? '<button type="button" class="mpeArrow" data-mpcol="' + i + ':1" aria-label="' + esc(t.team) + ' 팀 색상 바꾸기' + (altR ? ' — ' + esc(altR) : '') + '" title="' + (altR ? '팀 색상 바꾸기 → ' + esc(altR) : '팀 색상 바꾸기') + '">▶</button>'
+      : '<button type="button" class="mpeArrow" data-mpmove="' + i + '" data-dir="1" aria-label="팀 뒤로">▶</button>';
     return '<div class="mpeTeam" style="--tone:' + tone[2] + '">' +
-      '<div class="mpeTh">' +
-      '<button type="button" class="mpeArrow" data-mpmove="' + i + '" data-dir="-1" aria-label="팀 앞으로">◀</button>' +
+      '<div class="mpeTh">' + mvL +
       '<select class="mpeSel" data-mpcolor="' + i + '" aria-label="팀 색 선택">' +
       names.map(function (c) { return '<option value="' + c + '"' + (c === t.team ? ' selected' : '') + '>' + c + '</option>'; }).join('') +
       '</select>' +
-      '<button type="button" class="mpeArrow" data-mpmove="' + i + '" data-dir="1" aria-label="팀 뒤로">▶</button></div>' +
+      mvR + '</div>' +
       '<span class="mpeCnt' + (bad ? ' bad' : '') + '">' + n + '/' + lim.max + '명</span>' +
       '<div class="mpeRows">' + rows + '</div>' +
       '<label class="mpeCap"><select data-mpcap="' + i + '" aria-label="' + esc(t.team) + ' 팀장">' + capOpts + '</select></label>' +
@@ -8278,7 +8319,7 @@ function mpEditorBodyHtml() {
   return '<h3 class="ptitle" id="mpTitle">📝 매치 프리뷰 ' + (mpItemFor(MPE.date) ? '수정하기' : '등록하기') + '</h3>' +
     (mpWeekConfirmed(MPE.date) && mpCanonFor(MPE.date)
       ? '<p class="plead" style="color:#ffb347;font-weight:900">⚠️ ' + esc(MPE.date) + '은(는) 경기 결과가 확정된 주차입니다 — 화면에는 <b>서버 정본 매치 프리뷰</b>가 우선 표시됩니다.</p>' : '') +
-    '<p class="plead">팀별 인원을 구성하면 예상 순위·평균 승률이 계산되고, 경기 진행 화면에서 바로 점수를 적을 수 있습니다. 팀 이름과 순서는 바꿀 수 있습니다.</p>' +
+    '<p class="plead">팀별 인원을 구성하면 예상 순위·평균 승률이 계산되고, 경기 진행 화면에서 바로 점수를 적을 수 있습니다. 팀 이름과 순서는 바꿀 수 있고, 2파전은 <b>◀ ▶</b>로 팀 색상(<b>블랙 · 화이트 · 형광 · 레드</b>)을 바꿉니다.</p>' +
     '<div class="mpDateRow"><span class="lb">경기일</span>' +
     '<input class="mpeDate" id="mpDate" type="date" value="' + esc(MPE.date) + '" aria-label="경기일"></div>' +
     '<div class="mpHistBox"><div class="mpHistT">📅 매치 프리뷰 이력<span>' + hist.length + '건 · 최신순</span></div>' +
@@ -8288,14 +8329,19 @@ function mpEditorBodyHtml() {
     '<div class="tseg" id="mpMode">' +
     '<button type="button" data-mpmode="3" aria-pressed="' + (mode === 3) + '">3파전</button>' +
     '<button type="button" data-mpmode="2" aria-pressed="' + (mode === 2) + '">2파전</button></div>' +
-    '<p class="tnote">' + mode + '파전 → <b>' + MP_TEAMS[mode].join(' · ') + '</b> · 팀 순서 변경 가능(◀ ▶)</p></div>' +
+    '<p class="tnote">' + (mode === 2
+      ? '2파전 → <b>블랙 · 화이트 · 형광 · 레드</b> 중 2팀 · <b>◀ ▶</b>로 팀 색상 변경'
+      : '3파전 → <b>' + MP_TEAMS[3].join(' · ') + '</b> · 팀 순서 변경 가능(◀ ▶)') + '</p></div>' +
     '<div class="tsec"><div class="tsecT">2 · 쿼터 수</div>' +
     '<div class="tseg" id="mpQuarters">' +
     '<button type="button" data-mpquarters="3" aria-pressed="' + (qn === 3) + '">1~3Q</button>' +
     '<button type="button" data-mpquarters="4" aria-pressed="' + (qn === 4) + '">1~4Q</button></div>' +
     '<p class="tnote">경기 진행 화면에서 점수 칸을 쿼터 수만큼 만듭니다. 2파전은 쿼터마다 쉬는 순서가 자동으로 표시됩니다.</p></div>' +
     '<div class="tsec"><div class="tsecT">3 · 팀 구성<span class="tcnt"><b>' + total + '</b>명</span></div>' +
-    mpEditorTeams() + '</div>' +
+    mpEditorTeams() +
+    '<p class="tnote" id="mpTeamRule">' + (mode === 2
+      ? '<b>◀ ▶</b>로 팀 색상(<b>블랙 · 화이트 · 형광 · 레드</b>)을 바꿉니다. 상대 팀과 같은 색상은 건너뜁니다.'
+      : '<b>◀ ▶</b>로 팀 순서를 바꿉니다.') + '</p></div>' +
     '<div class="tsec"><div class="tsecT">4 · 선수 추가<span class="tcnt">추가할 팀 선택</span></div>' +
     '<div class="mpeTargets">' + targets + '</div>' +
     '<label class="psearch" for="mpQ"><span aria-hidden="true">🔍</span>' +
@@ -8517,6 +8563,19 @@ function mpViewHtml(date) {
     }
     const mb = t.closest('[data-mpmode]');
     if (mb) { mpSetMode(Number(mb.getAttribute('data-mpmode')) === 2 ? 2 : 3); mpRenderEditor(); return; }
+    /* 2026-12-19 — 2파전 팀 색상 변경: 각 팀 카드의 ◀ ▶ 를 누르면 상대 팀 색을 건너뛰고 팔레트의 이전/다음 색으로 바뀝니다 */
+    const mcol = t.closest('[data-mpcol]');
+    if (mcol && MPE) {
+      const v = mcol.getAttribute('data-mpcol').split(':');
+      const ci = Number(v[0]), dir = Number(v[1]) < 0 ? -1 : 1;
+      const next = mpTwoNextColor(MPE, ci, dir);
+      if (next && MPE.teams[ci] && MPE.teams[ci].team !== next) {
+        MPE.teams[ci].team = next;
+        mpMsg('');
+        mpRenderEditor();
+      }
+      return;
+    }
     const qb = t.closest('[data-mpquarters]');
     if (qb) { MPE.quarters = Number(qb.getAttribute('data-mpquarters')) === 4 ? 4 : 3; mpRenderEditor(); return; }
     const clr = t.closest('[data-mpclear]');
@@ -10003,17 +10062,34 @@ document.addEventListener('fullscreenchange', function () {
    · 모든 조작은 pointer 이벤트 + touch-action:none — 페이지 스크롤과 간섭하지 않습니다.
    · 저장하지 않습니다(이 화면 안에서만). 닫아도 이번 세션의 배치는 유지됩니다. */
 const TB_TN = { 3: ['화이트', '블랙', '형광'], 2: ['화이트', '블랙'] };
+/* 2026-12-19 — 2파전 작전판 팀은 지금 진행/예정인 2파전 매치 프리뷰의 팀 색(화이트·블랙·형광·레드)을 따라갑니다.
+   프리뷰가 없거나 3파전이면 기존 기본값(2파전 화이트·블랙 / 3파전 화이트·블랙·형광) 그대로입니다. */
+function tbTeamNames() {
+  if (TB.mode === 2) {
+    try {
+      const m = (typeof MPS !== 'undefined' && MPS) ? MPS : (typeof mpCurrentItem === 'function' ? mpCurrentItem() : null);
+      if (m && m.mode === 2 && (m.teams || []).length === 2) {
+        const ns = m.teams.map(function (t) { return t.team; });
+        if (ns.every(function (n) { return MP_TEAMS2.indexOf(n) >= 0; })) return ns;
+      }
+    } catch (e) { }
+    return TB_TN[2];
+  }
+  return TB_TN[3];
+}
 const TB_PRESET = {
   half: {
     '화이트': [[.50, .30], [.28, .22], [.72, .22], [.20, .46], [.80, .46]],
     '블랙': [[.50, .13], [.32, .32], [.68, .32], [.24, .52], [.76, .52]],
     '형광': [[.50, .62], [.26, .72], [.74, .72], [.20, .88], [.80, .88]],
+    '레드': [[.50, .50], [.30, .58], [.70, .58], [.22, .74], [.78, .74]],
     'ball': [.50, .40]
   },
   full: {
     '화이트': [[.18, .50], [.24, .28], [.24, .72], [.31, .20], [.31, .80]],
     '블랙': [[.50, .50], [.44, .30], [.56, .70], [.42, .18], [.58, .82]],
     '형광': [[.82, .50], [.76, .30], [.88, .70], [.70, .18], [.94, .82]],
+    '레드': [[.36, .50], [.44, .70], [.56, .30], [.48, .84], [.52, .16]],
     'ball': [.36, .50]
   }
 };
@@ -10039,17 +10115,27 @@ function tbLoad() {
 function tbResetToks() {
   const pre = TB_PRESET[TB.court] || TB_PRESET.half;
   TB.pos = {};
-  TB_TN[TB.mode].forEach(function (t) {
+  tbTeamNames().forEach(function (t) {
     (pre[t] || []).forEach(function (xy, i) { TB.pos[t + ':' + (i + 1)] = { x: xy[0], y: xy[1] }; });
   });
   const b = pre['ball'] || [.5, .5];
   TB.pos['ball'] = { x: b[0], y: b[1] };
 }
+/* 저장된 배치에 지금 팀 색 토큰이 없으면(예: 2파전 팀 색을 형광·레드로 바꾼 프리뷰) 그 팀만 기본 위치로 채웁니다 */
+function tbEnsureToks() {
+  const pre = TB_PRESET[TB.court] || TB_PRESET.half;
+  tbTeamNames().forEach(function (t) {
+    let has = false;
+    for (let i = 1; i <= 5; i++) if (TB.pos[t + ':' + i]) has = true;
+    if (!has) (pre[t] || []).forEach(function (xy, i) { TB.pos[t + ':' + (i + 1)] = { x: xy[0], y: xy[1] }; });
+  });
+  if (!TB.pos['ball']) { const b = pre['ball'] || [.5, .5]; TB.pos['ball'] = { x: b[0], y: b[1] }; }
+}
 function tbToks() {
   const box = $('#tbToks');
   if (!box) return;
   let html = '';
-  TB_TN[TB.mode].forEach(function (t) {
+  tbTeamNames().forEach(function (t) {
     for (let i = 1; i <= 5; i++) {
       html += '<button type="button" class="tbtok t' + t + '" data-tb="' + t + ':' + i + '" aria-label="' + t + ' ' + i + '번 선수">' + i + '</button>';
     }
@@ -10082,7 +10168,7 @@ function tbSync() {
   $$('#tbFootTeams i').forEach(function (el) {
     const t = el.getAttribute('data-tbteam');
     if (!t) return;
-    if (TB_TN[TB.mode].indexOf(t) < 0) el.setAttribute('hidden', ''); else el.removeAttribute('hidden');
+    if (tbTeamNames().indexOf(t) < 0) el.setAttribute('hidden', ''); else el.removeAttribute('hidden');
   });
   const cv = $('#tbLineCv');
   if (cv) cv.classList.toggle('tbmove', TB.tool === 'eraser');
@@ -10253,6 +10339,7 @@ function tbOpen() {
   const el = $('#tbScreen');
   if (!el) return;
   if (!tbLoad() && !Object.keys(TB.pos).length) tbResetToks();
+  tbEnsureToks();
   el.hidden = false;
   el.classList.add('open');
   TB.open = true;
@@ -10493,7 +10580,7 @@ const TB_OFF = [
     lines: [[[.44, .18], [.40, .36]], [[.56, .18], [.70, .28]], [[.50, .06], [.24, .22]]] }
 ];
 function tbApplySet(def) {
-  const team = TB_TN[TB.mode][0];
+  const team = tbTeamNames()[0];
   const pre = TB_PRESET[TB.court] ? TB_PRESET[TB.court][team] : null;
   TB.pos = {};
   /* 반코트 좌표는 그대로, 올코트일 때는 오른쪽 절반으로 옮겨 그립니다 */
@@ -10660,7 +10747,7 @@ function mpPNGPalette(ink, theme) {
   };
   return T[theme] || T.dark;
 }
-const MP_PNG_TEAM = { '화이트': '#e8edf5', '블랙': '#8b98ad', '형광': '#c8ff3d' };
+const MP_PNG_TEAM = { '화이트': '#e8edf5', '블랙': '#8b98ad', '형광': '#c8ff3d', '레드': '#ff6b6b' };
 /* 팀 점 — 원본은 팀 색, 잉크절약은 빈 원/검은 원/이중 원으로 구분 */
 function mpPNGDot(g, x, y, r, team, ink, line) {
   g.save();
@@ -10673,6 +10760,7 @@ function mpPNGDot(g, x, y, r, team, ink, line) {
     g.strokeStyle = '#000000'; g.lineWidth = 1.8; g.stroke();
     if (team === '블랙') { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#000000'; g.fill(); }
     else if (team === '형광') { g.beginPath(); g.arc(x, y, r - 2.3, 0, 7); g.fillStyle = '#000000'; g.fill(); }
+    else if (team === '레드') { g.beginPath(); g.arc(x, y, r - 2.4, 0, 7); g.strokeStyle = '#000000'; g.lineWidth = 1.6; g.stroke(); }
   }
   g.restore();
 }
