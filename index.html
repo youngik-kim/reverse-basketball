@@ -6324,6 +6324,33 @@ function pairTable() {
   CHRONO.forEach(function (w) {
     const st = {};
     (w.standings || []).forEach(function (s) { st[s.team] = s; });
+    /* 2026-12-19 — 전적 예외(partial)가 있는 주차는 경기별 실제 출전 명단으로 짝 전적을 셀니다 */
+    if (w.partial && Object.keys(w.partial).length) {
+      (w.games || []).forEach(function (g, gi) {
+        const gno = gi + 1;
+        [g.a, g.b].forEach(function (tm) {
+          const base = (w.rosters || {})[tm] || [];
+          const extra = [];
+          Object.keys(w.partial).forEach(function (pn) {
+            if (base.indexOf(pn) >= 0) return;
+            const pg = w.partial[pn].games || [];
+            if (pg.some(function (p) { return p[0] === gno && p[1] === tm; })) extra.push(pn);
+          });
+          const ns = base.concat(extra).filter(function (nm) { return wkPlayedGame(w, nm, gno, tm); });
+          const won = g.a === tm ? g.as_ > g.bs : g.bs > g.as_;
+          for (let i = 0; i < ns.length; i++) {
+            for (let j = i + 1; j < ns.length; j++) {
+              const k = pkey(ns[i], ns[j]);
+              const o = PAIR_TBL.get(k) || { w: 0, g: 0 };
+              if (won) o.w += 1;
+              o.g += 1;
+              PAIR_TBL.set(k, o);
+            }
+          }
+        });
+      });
+      return;
+    }
     Object.keys(w.rosters || {}).forEach(function (team) {
       const ns = (w.rosters[team] || []).slice().sort();
       const s = st[team] || { w: 0, l: 0 };
