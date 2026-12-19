@@ -8,7 +8,8 @@
   - **3파전은 기존대로** ◀ ▶ 가 팀 순서(좌/우) 이동입니다.
   - **형광·레드 팀 2파전 전 화면 적용** — 점수표 헤더 칩(`.tm.ton-l` / `.tm.ton-r`) · 팀 전적 박스 배지(`.tnb-l` / `.tnb-r` · `--c-lime` / `--c-red`) · 승리팀 점(`.dot.t-lime` / `.dot.t-red`) · 명단 머리글 · 휴식 표시 1~4안(형광=`tone-l` · 레드=`tone-r` 색 톤 — 1안은 `dot.t-lime`/`dot.t-red`) · 매치 프리뷰 카드 점(`.dot.레드`) · 사진 저장 PNG(컬러 `#ff6b6b` · 잉크절약 흑백도 레드 구분)까지 같은 스타일로 적용됩니다.
   - **작전판 연동** — 2파전 작전판 팀이 지금 진행/예정인 2파전 매치 프리뷰의 팀 색(예: 형광·레드)을 따라갑니다. 레드 선수 말(`.tbtok.t레드`)·범례·프리셋 추가, 3파전은 기존 화이트·블랙·형광 그대로이며 전술 `📍 보드에 배치`도 그 팀 색으로 놓입니다.
-- **검증** — `python3 src/verify_1219_2p_color.py` (Playwright 1280×900 · 360×800 터치) **로컬 101/101 PASS** · 콘솔/JS 에러 0 · 가로 스크롤 0 · 입장 salt `6Hv6mM4Lw0cf90G0arLRJg==` 유지(기존 세션 저장값으로 코드 재입력 없이 열림) · 평문 실명 0건(46명)·코드 미노출. 스크린샷 `screens/reverse-1219-2p-color/`. 로컬 `index.html` SHA-256 `6d8cbb4c0e19ac28ae7363214b6ef2a40d997b6b2b6a4748fe6cc5449d6cec33`.
+- **검증** — `python3 src/verify_1219_2p_color.py` (Playwright 1280×900 · 360×800 터치) **로컬 101/101 · 라이브 101/101 PASS** · 콘솔/JS 에러 0 · 가로 스크롤 0 · 입장 salt `6Hv6mM4Lw0cf90G0arLRJg==` 유지(기존 세션 저장값으로 코드 재입력 없이 열림) · 평문 실명 0건(46명)·코드 미노출. 스크린샷 `screens/reverse-1219-2p-color/`. 라이브 SHA-256: `index.html` `6d8cbb4c0e19ac28ae7363214b6ef2a40d997b6b2b6a4748fe6cc5449d6cec33` (로컬과 동일).
+- **백업** — `youngik-kim/basketball-records` 비공개 정본(`reverse/reverse-canonical.json`)의 `data.json` 해시(`5a907290…`)가 현재 `src/data.json`과 일치하고 `build_canonical.py --check-only` 리버스·스텝백 모두 PASS — 이번 변경은 화면 코드만이라 정본 데이터 변경 없음.
 
 # 🏀 리버스 홈페이지 — 2026-12-19 12주차 경기 결과 반영 (화이트 3승 0패 우승 · 정규 18명 · 게스트 22명)
 
