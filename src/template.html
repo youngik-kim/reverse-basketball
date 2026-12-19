@@ -865,6 +865,7 @@ details.box>summary .cnt{font-size:11px;font-weight:700;color:var(--tx3)}
 .mweek .res{font-size:11px;font-weight:800;color:var(--tx2);text-align:right}
 .mweek .gl{grid-column:2 / -1;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums;margin-top:-1px}
 .mweek .gl .w{color:var(--green)} .mweek .gl .l{color:#ff8a6a}
+.mweek .gl .ovn{color:#f2c14e;font-weight:700}
 /* 2026-12-03 — 최근 5주 승률 추세 그래프(SVG) + Best 5 조합 */
 .mtrend{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:8px 9px 5px}
 .mtrend svg{display:block;width:100%;height:auto}
@@ -3795,6 +3796,14 @@ function venueText(v) {
     .replace(/\s*·\s*팀장\s*없음/g, '').trim();
 }
 
+/* 2026-12-19 — 주차별 전적 예외(partial): 한 주에 일부 경기만 출전(조기퇴근)했거나 경기 중 팀을 옮긴 선수.
+   `{이름: {w, l, games: [[경기번호, 팀], …], note}}` — 없으면 그 주 팀 성적(standings)을 그대로 씁니다. */
+function wkPartial(w, nm) { return (w && w.partial && w.partial[nm]) || null; }
+function wkPlayedGame(w, nm, gno, team) {
+  const ov = wkPartial(w, nm);
+  if (!ov || !ov.games) return true;
+  return ov.games.some(function (p) { return p[0] === gno && p[1] === team; });
+}
 /* 그 주차까지의 누적 기록 계산 (weeks 로스터 기반) */
 function computeAsOf(date) {
   const ws = CHRONO.filter(w => w.date <= date && !w.noSheet);
@@ -3807,8 +3816,10 @@ function computeAsOf(date) {
       for (const nm of names) {
         let s = map.get(nm);
         if (!s) { s = { name: nm, w: 0, l: 0, weeks: new Set(), lw: 0, ll: 0, lweeks: 0 }; map.set(nm, s); }
-        s.w += st.w; s.l += st.l; s.weeks.add(w.date);
-        if (st.cap === nm) { s.lw += st.w; s.ll += st.l; s.lweeks++; }
+        const ov = wkPartial(w, nm);
+        const rw = ov ? ov.w : st.w, rl = ov ? ov.l : st.l;
+        s.w += rw; s.l += rl; s.weeks.add(w.date);
+        if (st.cap === nm) { s.lw += rw; s.ll += rl; s.lweeks++; }
       }
     }
   }
@@ -4805,7 +4816,7 @@ function qDiffMap(weeks) {
   const map = new Map();
   let games = 0;
   weeks.forEach(function (w) {
-    (w.quarters || []).forEach(function (m) {
+    (w.quarters || []).forEach(function (m, qi) {
       const qs = (m.qs || []).slice().sort(function (a, b) { return a[0] - b[0]; });
       if (!qs.length) return;
       games++;
@@ -4815,9 +4826,19 @@ function qDiffMap(weeks) {
         pts.a[q[0]] = q[1] - pa; pts.b[q[0]] = q[2] - pb;
         pa = q[1]; pb = q[2];
       });
+      const gno = qi + 1;
       [['a', m.a], ['b', m.b]].forEach(function (pair) {
         const mine = pts[pair[0]], opp = pts[pair[0] === 'a' ? 'b' : 'a'];
-        ((w.rosters || {})[pair[1]] || []).forEach(function (nm) {
+        const base = (w.rosters || {})[pair[1]] || [];
+        /* 2026-12-19 — 그 경기에 다른 팀으로 뛴 선수(partial)는 그 팀 기준으로 합산 */
+        const extra = [];
+        Object.keys(w.partial || {}).forEach(function (pn) {
+          if (base.indexOf(pn) >= 0) return;
+          const pg = (w.partial[pn].games || []);
+          if (pg.some(function (p) { return p[0] === gno && p[1] === pair[1]; })) extra.push(pn);
+        });
+        base.concat(extra).forEach(function (nm) {
+          if (!wkPlayedGame(w, nm, gno, pair[1])) return;
           let r = map.get(nm);
           if (!r) { r = { name: nm, per: {}, tot: { sum: 0, n: 0 }, n: 0, dates: new Set() }; map.set(nm, r); }
           r.n++; r.dates.add(w.date);
@@ -4948,7 +4969,8 @@ function potmCalc(month) {
       ((w.rosters || {})[s.team] || []).forEach(function (nm) {
         let a = agg.get(nm);
         if (!a) { a = { name: nm, w: 0, l: 0, weeks: 0, teams: {}, caps: 0, last: '' }; agg.set(nm, a); }
-        a.w += s.w; a.l += s.l; a.weeks++;
+        const ov = wkPartial(w, nm);
+        a.w += ov ? ov.w : s.w; a.l += ov ? ov.l : s.l; a.weeks++;
         a.teams[s.team] = (a.teams[s.team] || 0) + 1;
         if (s.cap === nm) a.caps++;
         if (w.date > a.last) a.last = w.date;
@@ -5448,11 +5470,26 @@ function openPerson(name) {
     for (const [team, names] of Object.entries(w.rosters)) {
       if (!names.includes(name)) continue;
       const s2 = w.standings.find(x => x.team === team) || { w: 0, l: 0, cap: '' };
-      const gs = w.games.filter(g => g.a === team || g.b === team).map(g => {
-        const mine = g.a === team ? g.as_ : g.bs, opp = g.a === team ? g.bs : g.as_;
-        return { opp: g.a === team ? g.b : g.a, mine: mine, opp_: opp, win: mine > opp };
-      });
-      wk.push({ date: w.date, team: team, tw: s2.w, tl: s2.l, cap: s2.cap === name, games: gs });
+      const ov = wkPartial(w, name);
+      let gs, tw0 = s2.w, tl0 = s2.l, tmLab = team;
+      if (ov && ov.games) {
+        /* 일부 경기만 출전·팀 이동(partial) — 그 선수가 실제로 뛴 경기만 */
+        gs = ov.games.map(p => {
+          const g = w.games[p[0] - 1];
+          const mine = g.a === p[1] ? g.as_ : g.bs, opp = g.a === p[1] ? g.bs : g.as_;
+          return { opp: g.a === p[1] ? g.b : g.a, mine: mine, opp_: opp, win: mine > opp };
+        });
+        tw0 = ov.w; tl0 = ov.l;
+        const ts = []; ov.games.forEach(p => { if (ts.indexOf(p[1]) < 0) ts.push(p[1]); });
+        tmLab = ts.join('→');
+      } else {
+        gs = w.games.filter(g => g.a === team || g.b === team).map(g => {
+          const mine = g.a === team ? g.as_ : g.bs, opp = g.a === team ? g.bs : g.as_;
+          return { opp: g.a === team ? g.b : g.a, mine: mine, opp_: opp, win: mine > opp };
+        });
+      }
+      wk.push({ date: w.date, team: team, teamLab: tmLab, tw: tw0, tl: tl0, cap: s2.cap === name, games: gs,
+                ovNote: ov && ov.note ? ov.note : '' });
     }
   }
   /* 정회원(정규·순위 외·미출전) / 게스트 구분 배지 */
@@ -5509,10 +5546,14 @@ function openPerson(name) {
       Object.keys(w.rosters).forEach(function (t) { if (w.rosters[t].indexOf(nm0) >= 0) myTeam = t; });
       if (!myTeam) return;
       const sd = w.standings.find(function (x) { return x.team === myTeam; }) || { w: 0, l: 0 };
+      const ov0 = wkPartial(w, nm0);
       w.rosters[myTeam].forEach(function (other) {
         if (other === nm0) return;
+        const ovo = wkPartial(w, other);
+        var rw = sd.w, rl = sd.l;
+        if (ovo) { rw = ovo.w; rl = ovo.l; } else if (ov0) { rw = ov0.w; rl = ov0.l; }
         const o = map.get(other) || { name: other, weeks: 0, w: 0, l: 0 };
-        o.weeks += 1; o.w += sd.w; o.l += sd.l;
+        o.weeks += 1; o.w += rw; o.l += rl;
         map.set(other, o);
       });
     });
@@ -5560,9 +5601,9 @@ function openPerson(name) {
     <div class="msec">주차별 기록</div>
     ${wk.length ? wk.map(w => `<div class="mweek">
         <span class="dt">${short(w.date)}</span>
-        <span class="tm"><span class="dot ${esc(w.team)}"></span>${esc(w.team)}${w.cap ? ' <span style="color:var(--gold)">👑</span>' : ''}</span>
-        <span class="res">${w.tw}승 ${w.tl}패 ${Math.round(w.tw / 2 * 100)}%</span>
-        <span class="gl">${w.games.map(g => `<span class="${g.win ? 'w' : 'l'}">${g.win ? '승' : '패'}</span> vs ${esc(g.opp)} ${g.mine}:${g.opp_}`).join(' · ')}</span>
+        <span class="tm"><span class="dot ${esc(w.team)}"></span>${esc(w.teamLab || w.team)}${w.cap ? ' <span style="color:var(--gold)">👑</span>' : ''}</span>
+        <span class="res">${w.tw}승 ${w.tl}패 ${(w.tw + w.tl) ? Math.round(w.tw / (w.tw + w.tl) * 100) : 0}%</span>
+        <span class="gl">${w.games.map(g => `<span class="${g.win ? 'w' : 'l'}">${g.win ? '승' : '패'}</span> vs ${esc(g.opp)} ${g.mine}:${g.opp_}`).join(' · ')}${w.ovNote ? ` <span class="ovn">· ${esc(w.ovNote)}</span>` : ''}</span>
       </div>`).join('') : '<div class="mempty">해당 주차까지 출전 기록이 없습니다.</div>'}
     ${p.lead ? `<div class="msec">팀장 전적</div><div class="mempty" style="color:var(--tx2)">${p.lead.weeks}주 팀장 · ${p.lead.w}승 ${p.lead.l}패 (${pct(p.lead.rate)}%)</div>` : ''}`;
   lastFocus = document.activeElement;
@@ -6308,7 +6349,8 @@ function personTotals(name) {
     Object.keys(wk.rosters || {}).forEach(function (t) {
       if ((wk.rosters[t] || []).indexOf(name) >= 0) {
         const s = st[t] || { w: 0, l: 0 };
-        w += s.w; g += s.w + s.l;
+        const ov = wkPartial(wk, name);
+        w += ov ? ov.w : s.w; g += ov ? ov.w + ov.l : s.w + s.l;
       }
     });
   });
@@ -6899,8 +6941,9 @@ function togglePick(name) {
       Object.keys(ros).forEach(function (team) {
         var st = (w.standings || []).filter(function (s) { return s.team === team; })[0] || { w: 0, l: 0 };
         (ros[team] || []).forEach(function (n) {
+          var ov = wkPartial(w, n);
           var o = m[n] || (m[n] = { w: 0, l: 0 });
-          o.w += (st.w || 0); o.l += (st.l || 0);
+          o.w += (ov ? ov.w : (st.w || 0)); o.l += (ov ? ov.l : (st.l || 0));
         });
       });
     });

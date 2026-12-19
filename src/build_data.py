@@ -241,8 +241,33 @@ for b in week_blocks:
                     qs.append([int(sm2.group(1)), int(sm2.group(2)), int(sm2.group(3))])
             if qs:
                 quarters.append(dict(a=mm.group(1), b=mm.group(2), qs=qs))
-    weeks.append(dict(date=date, title=title, venue=venue, noLeader=no_leader, youtube=youtube,
-                      standings=standings, games=games, rosters=rosters, note=note, quarters=quarters))
+    # 전적 예외(선택) — 한 주에 일부 경기만 뛰었거나(조기퇴근) 경기 중 팀을 옮긴 선수
+    #   `- **전적 예외**: 이름 — 1G·2G 화이트(조기퇴근) / 이름 — 1G·2G 블랙 · 3G 화이트(팀 변경)`
+    #   경기 번호(1G…)와 그 경기에 뛴 팀을 읽어 승·패를 직접 셉니다 → {이름: {w, l, games:[[번호, 팀],…], note}}
+    partial = {}
+    pm = re.search(r"\*\*전적 예외\*\*: (.+)", body)
+    if pm:
+        for part in [x.strip() for x in pm.group(1).split(" / ")]:
+            pname = clean(part.split("—")[0])
+            pgs = []
+            for gm_ in re.finditer(r"((?:\dG(?:·\dG)*))\s*(화이트|블랙|형광)", part):
+                for gn in re.findall(r"(\d)G", gm_.group(1)):
+                    pgs.append([int(gn), gm_.group(2)])
+            pw = pl = 0
+            for gn, tm in pgs:
+                g_ = games[gn - 1]
+                mine, opp = (g_["as_"], g_["bs"]) if g_["a"] == tm else (g_["bs"], g_["as_"])
+                if mine > opp:
+                    pw += 1
+                else:
+                    pl += 1
+            partial[pname] = dict(w=pw, l=pl, games=pgs,
+                                  note=clean(part.split("—", 1)[1]) if "—" in part else "")
+    _wk = dict(date=date, title=title, venue=venue, noLeader=no_leader, youtube=youtube,
+               standings=standings, games=games, rosters=rosters, note=note, quarters=quarters)
+    if partial:
+        _wk["partial"] = partial
+    weeks.append(_wk)
 
 weeks.sort(key=lambda x: x["date"], reverse=True)
 
@@ -309,13 +334,18 @@ calc = {}
 week_detail = {}
 for wk in weeks:
     twl = {s["team"]: (s["w"], s["l"]) for s in wk["standings"]}
+    for pn in (wk.get("partial") or {}):
+        if not any(pn in names for names in wk["rosters"].values()):
+            errors.append(f"전적 예외 {pn}: {wk['date']} 명단에 없음")
     for team, names in wk["rosters"].items():
         for nm in names:
             c = calc.setdefault(nm, {"w": 0, "l": 0, "weeks": []})
-            c["w"] += twl[team][0]
-            c["l"] += twl[team][1]
+            ov = (wk.get("partial") or {}).get(nm)
+            rw, rl = (ov["w"], ov["l"]) if ov else (twl[team][0], twl[team][1])
+            c["w"] += rw
+            c["l"] += rl
             detail = {"date": wk["date"], "label": label(wk["date"]), "team": team,
-                      "tw": twl[team][0], "tl": twl[team][1]}
+                      "tw": rw, "tl": rl}
             if team in [s["team"] for s in wk["standings"] if s["cap"] == nm]:
                 detail["cap"] = True
             week_detail.setdefault(nm, []).append(detail)
